@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignNode Together</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ISL interpreter</p>
+          <h1>SignNode <span>Together</span></h1>
+        </div>
+        <div class="connection-pill" id="connectionStatus" data-state="idle">Offline</div>
+      </header>
+
+      <section class="call-layout" aria-label="Video call">
+        <div class="video-stage">
+          <div class="video-tile remote-tile">
+            <div class="tile-label">Remote signer</div>
+            <div class="empty-video" id="remotePlaceholder">Waiting for a second person to join</div>
+            <video id="remoteVideo" autoplay playsinline></video>
+            <div class="subtitle" id="subtitle">No prediction yet</div>
+          </div>
+          <div class="video-tile local-tile">
+            <div class="tile-label">You</div>
+            <video id="localVideo" autoplay muted playsinline></video>
+            <div class="camera-message" id="cameraMessage">Camera is off</div>
+          </div>
+        </div>
+
+        <aside class="control-panel">
+          <div>
+            <p class="eyebrow">Private room</p>
+            <h2>Start a conversation</h2>
+            <p class="muted">Share the room code with one other person. Media stays peer to peer.</p>
+          </div>
+          <label for="roomId">Room code</label>
+          <input id="roomId" value="demo-room" autocomplete="off" maxlength="48" />
+          <div class="button-row">
+            <button id="joinButton" class="primary">Join room</button>
+            <button id="leaveButton" class="secondary" disabled>End call</button>
+          </div>
+          <div class="status-box" id="detailStatus">Ready to connect</div>
+          <div class="control-grid">
+            <button id="cameraButton" class="control" disabled>Camera <strong id="cameraState">Off</strong></button>
+            <button id="micButton" class="control" disabled>Microphone <strong id="micState">Off</strong></button>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

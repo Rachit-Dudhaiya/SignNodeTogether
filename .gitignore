@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Generated ML artifacts and datasets
+backend/data/*
+backend/models/*
+!backend/data/.gitkeep
+!backend/models/.gitkeep
+*.csv
+*.p
+*.pkl
+*.joblib
+
+# OS/editor
+.DS_Store
+.vscode/*.log
