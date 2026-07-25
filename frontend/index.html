@@ -32,17 +32,27 @@
         </div>
 
         <aside class="control-panel">
-          <div>
-            <p class="eyebrow">Private room</p>
-            <h2>Start a conversation</h2>
-            <p class="muted">Share the room code with one other person. Media stays peer to peer.</p>
+          <!-- Username input card -->
+          <div class="username-input">
+            <p class="eyebrow">Sign in</p>
+            <h2>Choose Username</h2>
+            <p class="muted">Enter a username to connect and see online users.</p>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+              <label for="username">Username</label>
+              <input id="username" placeholder="Enter username..." autocomplete="off" maxlength="32" />
+              <button id="create-user" class="primary" style="margin-top: 6px;">Join Connection</button>
+            </div>
           </div>
-          <label for="roomId">Room code</label>
-          <input id="roomId" value="demo-room" autocomplete="off" maxlength="48" />
-          <div class="button-row">
-            <button id="joinButton" class="primary">Join room</button>
-            <button id="leaveButton" class="secondary" disabled>End call</button>
+
+          <!-- Active Users list, hidden until logged in -->
+          <div id="usersListContainer" style="display: none;">
+            <p class="eyebrow">Online users</p>
+            <h2>Active Signers</h2>
+            <p class="muted">Select an active user to initiate a peer-to-peer call.</p>
+            <ul id="allusers" class="users-list"></ul>
+            <button id="end-call-btn" class="primary" style="display: none; background: #e54b4b; color: white; border: none; margin-top: 14px;">End Call</button>
           </div>
+
           <div class="status-box" id="detailStatus">Ready to connect</div>
           <div class="control-grid">
             <button id="cameraButton" class="control" disabled>Camera <strong id="cameraState">Off</strong></button>
@@ -51,6 +61,7 @@
         </aside>
       </section>
     </main>
-    <script type="module" src="./app.js"></script>
+    <script src="./js/socket.io.js"></script>
+    <script src="./js/main.js"></script>
   </body>
 </html>

@@ -1,0 +1,203 @@
+[
+    {
+        "label": "base64",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "base64",
+        "description": "base64",
+        "detail": "base64",
+        "documentation": {}
+    },
+    {
+        "label": "binascii",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "binascii",
+        "description": "binascii",
+        "detail": "binascii",
+        "documentation": {}
+    },
+    {
+        "label": "io",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "io",
+        "description": "io",
+        "detail": "io",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "FastAPI",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "WebSocket",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "WebSocketDisconnect",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Image",
+        "importPath": "PIL",
+        "description": "PIL",
+        "isExtraImport": true,
+        "detail": "PIL",
+        "documentation": {}
+    },
+    {
+        "label": "UnidentifiedImageError",
+        "importPath": "PIL",
+        "description": "PIL",
+        "isExtraImport": true,
+        "detail": "PIL",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "health",
+        "kind": 2,
+        "importPath": "backend.app.main",
+        "description": "backend.app.main",
+        "peekOfCode": "def health() -> dict[str, str | bool]:\n    return {\"status\": \"ok\", \"model_available\": predictor.available}\ndef decode_frame(data_url: str) -> bytes:\n    if not isinstance(data_url, str) or \",\" not in data_url:\n        raise ValueError(\"Frame must be a base64 data URL\")\n    header, encoded = data_url.split(\",\", 1)\n    if not header.startswith(\"data:image/jpeg;base64\"):\n        raise ValueError(\"Only base64 JPEG data URLs are supported\")\n    try:\n        return base64.b64decode(encoded, validate=True)",
+        "detail": "backend.app.main",
+        "documentation": {}
+    },
+    {
+        "label": "decode_frame",
+        "kind": 2,
+        "importPath": "backend.app.main",
+        "description": "backend.app.main",
+        "peekOfCode": "def decode_frame(data_url: str) -> bytes:\n    if not isinstance(data_url, str) or \",\" not in data_url:\n        raise ValueError(\"Frame must be a base64 data URL\")\n    header, encoded = data_url.split(\",\", 1)\n    if not header.startswith(\"data:image/jpeg;base64\"):\n        raise ValueError(\"Only base64 JPEG data URLs are supported\")\n    try:\n        return base64.b64decode(encoded, validate=True)\n    except (binascii.Error, ValueError) as exc:\n        raise ValueError(\"Frame contains invalid base64 data\") from exc",
+        "detail": "backend.app.main",
+        "documentation": {}
+    },
+    {
+        "label": "validate_jpeg",
+        "kind": 2,
+        "importPath": "backend.app.main",
+        "description": "backend.app.main",
+        "peekOfCode": "def validate_jpeg(frame: bytes) -> None:\n    if len(frame) > 2_000_000:\n        raise ValueError(\"Frame exceeds the 2 MB limit\")\n    try:\n        with Image.open(io.BytesIO(frame)) as image:\n            if image.format != \"JPEG\":\n                raise ValueError(\"Frame is not a JPEG image\")\n    except (UnidentifiedImageError, OSError) as exc:\n        raise ValueError(\"Frame is not a readable JPEG image\") from exc\n@app.websocket(\"/ws/interpreter\")",
+        "detail": "backend.app.main",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "backend.app.main",
+        "description": "backend.app.main",
+        "peekOfCode": "app = FastAPI(title=\"ISL Interpreter API\", version=\"0.1.0\")\npredictor = ModelPredictor(os.getenv(\"ISL_MODEL_PATH\"))\n@app.get(\"/health\")\ndef health() -> dict[str, str | bool]:\n    return {\"status\": \"ok\", \"model_available\": predictor.available}\ndef decode_frame(data_url: str) -> bytes:\n    if not isinstance(data_url, str) or \",\" not in data_url:\n        raise ValueError(\"Frame must be a base64 data URL\")\n    header, encoded = data_url.split(\",\", 1)\n    if not header.startswith(\"data:image/jpeg;base64\"):",
+        "detail": "backend.app.main",
+        "documentation": {}
+    },
+    {
+        "label": "predictor",
+        "kind": 5,
+        "importPath": "backend.app.main",
+        "description": "backend.app.main",
+        "peekOfCode": "predictor = ModelPredictor(os.getenv(\"ISL_MODEL_PATH\"))\n@app.get(\"/health\")\ndef health() -> dict[str, str | bool]:\n    return {\"status\": \"ok\", \"model_available\": predictor.available}\ndef decode_frame(data_url: str) -> bytes:\n    if not isinstance(data_url, str) or \",\" not in data_url:\n        raise ValueError(\"Frame must be a base64 data URL\")\n    header, encoded = data_url.split(\",\", 1)\n    if not header.startswith(\"data:image/jpeg;base64\"):\n        raise ValueError(\"Only base64 JPEG data URLs are supported\")",
+        "detail": "backend.app.main",
+        "documentation": {}
+    },
+    {
+        "label": "Prediction",
+        "kind": 6,
+        "importPath": "backend.app.model_inference",
+        "description": "backend.app.model_inference",
+        "peekOfCode": "class Prediction:\n    label: str\n    confidence: float | None = None\nclass ModelPredictor:\n    def __init__(self, model_path: str | None = None):\n        self.model_path = model_path\n        self.available = False\n    def predict(self, features: list[float]) -> Prediction:\n        if not self.available:\n            return Prediction(label=\"model_unavailable\")",
+        "detail": "backend.app.model_inference",
+        "documentation": {}
+    },
+    {
+        "label": "ModelPredictor",
+        "kind": 6,
+        "importPath": "backend.app.model_inference",
+        "description": "backend.app.model_inference",
+        "peekOfCode": "class ModelPredictor:\n    def __init__(self, model_path: str | None = None):\n        self.model_path = model_path\n        self.available = False\n    def predict(self, features: list[float]) -> Prediction:\n        if not self.available:\n            return Prediction(label=\"model_unavailable\")\n        raise NotImplementedError(\"Load the trained ISL model before enabling inference\")",
+        "detail": "backend.app.model_inference",
+        "documentation": {}
+    },
+    {
+        "label": "pad_hand_landmarks",
+        "kind": 2,
+        "importPath": "backend.app.vision_pipeline",
+        "description": "backend.app.vision_pipeline",
+        "peekOfCode": "def pad_hand_landmarks(hands: list[list[tuple[float, float, float]]]) -> list[float]:\n    \"\"\"Return two hands in stable order, padding missing hands with zeroes.\"\"\"\n    vector: list[float] = []\n    for hand_index in range(2):\n        landmarks = hands[hand_index] if hand_index < len(hands) else []\n        for landmark in landmarks[:LANDMARKS_PER_HAND]:\n            vector.extend(float(value) for value in landmark[:COORDINATES_PER_LANDMARK])\n        vector.extend([0.0] * (VALUES_PER_HAND - len(landmarks[:LANDMARKS_PER_HAND]) * COORDINATES_PER_LANDMARK))\n    return vector\ndef validate_feature_vector(vector: list[float]) -> None:",
+        "detail": "backend.app.vision_pipeline",
+        "documentation": {}
+    },
+    {
+        "label": "validate_feature_vector",
+        "kind": 2,
+        "importPath": "backend.app.vision_pipeline",
+        "description": "backend.app.vision_pipeline",
+        "peekOfCode": "def validate_feature_vector(vector: list[float]) -> None:\n    if len(vector) != FEATURE_COUNT:\n        raise ValueError(f\"Expected {FEATURE_COUNT} numeric values, received {len(vector)}\")\n    if not all(isinstance(value, (int, float)) for value in vector):\n        raise ValueError(\"Feature vector must contain only numeric values\")",
+        "detail": "backend.app.vision_pipeline",
+        "documentation": {}
+    },
+    {
+        "label": "LANDMARKS_PER_HAND",
+        "kind": 5,
+        "importPath": "backend.app.vision_pipeline",
+        "description": "backend.app.vision_pipeline",
+        "peekOfCode": "LANDMARKS_PER_HAND = 21\nCOORDINATES_PER_LANDMARK = 3\nVALUES_PER_HAND = LANDMARKS_PER_HAND * COORDINATES_PER_LANDMARK\nFEATURE_COUNT = VALUES_PER_HAND * 2\ndef pad_hand_landmarks(hands: list[list[tuple[float, float, float]]]) -> list[float]:\n    \"\"\"Return two hands in stable order, padding missing hands with zeroes.\"\"\"\n    vector: list[float] = []\n    for hand_index in range(2):\n        landmarks = hands[hand_index] if hand_index < len(hands) else []\n        for landmark in landmarks[:LANDMARKS_PER_HAND]:",
+        "detail": "backend.app.vision_pipeline",
+        "documentation": {}
+    },
+    {
+        "label": "COORDINATES_PER_LANDMARK",
+        "kind": 5,
+        "importPath": "backend.app.vision_pipeline",
+        "description": "backend.app.vision_pipeline",
+        "peekOfCode": "COORDINATES_PER_LANDMARK = 3\nVALUES_PER_HAND = LANDMARKS_PER_HAND * COORDINATES_PER_LANDMARK\nFEATURE_COUNT = VALUES_PER_HAND * 2\ndef pad_hand_landmarks(hands: list[list[tuple[float, float, float]]]) -> list[float]:\n    \"\"\"Return two hands in stable order, padding missing hands with zeroes.\"\"\"\n    vector: list[float] = []\n    for hand_index in range(2):\n        landmarks = hands[hand_index] if hand_index < len(hands) else []\n        for landmark in landmarks[:LANDMARKS_PER_HAND]:\n            vector.extend(float(value) for value in landmark[:COORDINATES_PER_LANDMARK])",
+        "detail": "backend.app.vision_pipeline",
+        "documentation": {}
+    },
+    {
+        "label": "VALUES_PER_HAND",
+        "kind": 5,
+        "importPath": "backend.app.vision_pipeline",
+        "description": "backend.app.vision_pipeline",
+        "peekOfCode": "VALUES_PER_HAND = LANDMARKS_PER_HAND * COORDINATES_PER_LANDMARK\nFEATURE_COUNT = VALUES_PER_HAND * 2\ndef pad_hand_landmarks(hands: list[list[tuple[float, float, float]]]) -> list[float]:\n    \"\"\"Return two hands in stable order, padding missing hands with zeroes.\"\"\"\n    vector: list[float] = []\n    for hand_index in range(2):\n        landmarks = hands[hand_index] if hand_index < len(hands) else []\n        for landmark in landmarks[:LANDMARKS_PER_HAND]:\n            vector.extend(float(value) for value in landmark[:COORDINATES_PER_LANDMARK])\n        vector.extend([0.0] * (VALUES_PER_HAND - len(landmarks[:LANDMARKS_PER_HAND]) * COORDINATES_PER_LANDMARK))",
+        "detail": "backend.app.vision_pipeline",
+        "documentation": {}
+    },
+    {
+        "label": "FEATURE_COUNT",
+        "kind": 5,
+        "importPath": "backend.app.vision_pipeline",
+        "description": "backend.app.vision_pipeline",
+        "peekOfCode": "FEATURE_COUNT = VALUES_PER_HAND * 2\ndef pad_hand_landmarks(hands: list[list[tuple[float, float, float]]]) -> list[float]:\n    \"\"\"Return two hands in stable order, padding missing hands with zeroes.\"\"\"\n    vector: list[float] = []\n    for hand_index in range(2):\n        landmarks = hands[hand_index] if hand_index < len(hands) else []\n        for landmark in landmarks[:LANDMARKS_PER_HAND]:\n            vector.extend(float(value) for value in landmark[:COORDINATES_PER_LANDMARK])\n        vector.extend([0.0] * (VALUES_PER_HAND - len(landmarks[:LANDMARKS_PER_HAND]) * COORDINATES_PER_LANDMARK))\n    return vector",
+        "detail": "backend.app.vision_pipeline",
+        "documentation": {}
+    }
+]
