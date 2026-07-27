@@ -1,10 +1,13 @@
 {
-    "name": "signnode-together",
-    "private": true,
-    "scripts": {
-        "dev": "concurrently \"python -m uvicorn backend.app.main:app --reload\" \"npm run dev --prefix signaling\" \"python -m http.server 5173 --directory frontend\" "
-    },  
-    "devDependencies": {
-        "concurrently": "^9.0.0"
-    }
+  "name": "sign-node-together",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:signaling\" \"npm run dev:frontend\"",
+    "dev:backend": ".\\backend\\venv\\Scripts\\python -m uvicorn app.main:app --port 8000 --app-dir backend",
+    "dev:signaling": "npm run dev --prefix signaling",
+    "dev:frontend": "python -m http.server 5173 --directory frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
 }
