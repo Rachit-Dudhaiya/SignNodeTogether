@@ -8,7 +8,7 @@ Indian Sign Language interpreter with a two-person peer-to-peer video call. The 
 
 Camera and microphone media are exchanged directly between browsers through WebRTC. The signaling service only forwards JSON negotiation messages. The browser sends interpreter frames to FastAPI over a separate WebSocket.
 
-## Quick start
+## Manually start
 
 ### Signaling service
 
@@ -36,6 +36,15 @@ In a third terminal:
 ```powershell
 cd frontend
 python -m http.server 5173
+```
+
+## Quick start
+
+in a terminal:
+
+```
+npm install
+npm run dev
 ```
 
 Open `http://localhost:5173` in two browser windows and join the same room code. Camera and microphone permission are required.

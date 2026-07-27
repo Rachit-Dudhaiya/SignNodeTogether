@@ -1,0 +1,10 @@
+{
+    "name": "signnode-together",
+    "private": true,
+    "scripts": {
+        "dev": "concurrently \"python -m uvicorn backend.app.main:app --reload\" \"npm run dev --prefix signaling\" \"python -m http.server 5173 --directory frontend\" "
+    },  
+    "devDependencies": {
+        "concurrently": "^9.0.0"
+    }
+}
