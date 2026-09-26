@@ -28,28 +28,49 @@ class ModelPredictor:
             except Exception as e:
                 print(f"Error loading model: {e}")
 
-    def normalize_landmarks(self, hand_landmarks):
-        """Normalize landmarks relative to the wrist."""
-        landmarks = [[lm.x, lm.y, lm.z] for lm in hand_landmarks.landmark]
-        base_x, base_y, base_z = landmarks[0]
+    def extract_features(self, multi_hand_landmarks):
+        # Sort hands by wrist x coordinate (left to right in the image)
+        hands_data = []
+        for hand in multi_hand_landmarks:
+            wrist_x = hand.landmark[0].x
+            hands_data.append((wrist_x, hand))
+        hands_data.sort(key=lambda x: x[0])
         
-        normalized = []
-        max_val = 0.0
+        # Take up to 2 hands
+        hands_to_process = [h[1] for h in hands_data[:2]]
         
-        for x, y, z in landmarks:
-            nx = x - base_x
-            ny = y - base_y
-            nz = z - base_z
-            normalized.append([nx, ny, nz])
-            max_val = max(max_val, abs(nx), abs(ny), abs(nz))
+        # Global bounding box across all processed hands
+        all_x = []
+        all_y = []
+        for hand in hands_to_process:
+            all_x.extend([lm.x for lm in hand.landmark])
+            all_y.extend([lm.y for lm in hand.landmark])
             
-        if max_val > 0:
-            for i in range(len(normalized)):
-                normalized[i][0] /= max_val
-                normalized[i][1] /= max_val
-                normalized[i][2] /= max_val
+        if not all_x:
+            return [0.0] * 126
+            
+        min_x = min(all_x)
+        min_y = min(all_y)
+        max_x = max(all_x)
+        max_y = max(all_y)
+        
+        scale = max(max_x - min_x, max_y - min_y)
+        if scale < 1e-6:
+            scale = 1.0
+            
+        features = []
+        for i in range(2):
+            if i < len(hands_to_process):
+                hand = hands_to_process[i]
+                for lm in hand.landmark:
+                    features.append((lm.x - min_x) / scale)
+                    features.append((lm.y - min_y) / scale)
+                    features.append(lm.z)
+            else:
+                # Pad missing hand with zeros
+                features.extend([0.0] * 63)
                 
-        return [val for point in normalized for val in point]
+        return features
 
     def process_frame(self, frame_bytes: bytes):
         try:
@@ -60,13 +81,19 @@ class ModelPredictor:
             results = self.hands.process(img_np)
 
             if results.multi_hand_landmarks:
-                # Use the first hand detected to determine gesture
-                hand_landmarks = results.multi_hand_landmarks[0]
-                
                 if self.model:
-                    features = self.normalize_landmarks(hand_landmarks)
-                    prediction = self.model.predict([features])[0]
-                    return {"status": "success", "hands_detected": len(results.multi_hand_landmarks), "gesture": str(prediction)}
+                    features = self.extract_features(results.multi_hand_landmarks)
+                    
+                    # Use predict_proba for confidence thresholding
+                    probabilities = self.model.predict_proba([features])[0]
+                    max_prob = max(probabilities)
+                    best_class_idx = np.argmax(probabilities)
+                    prediction = self.model.classes_[best_class_idx]
+                    
+                    if max_prob > 0.4:
+                        return {"status": "success", "hands_detected": len(results.multi_hand_landmarks), "gesture": str(prediction)}
+                    else:
+                        return {"status": "success", "hands_detected": len(results.multi_hand_landmarks), "gesture": "Unrecognized"}
                 else:
                     return {"status": "success", "hands_detected": len(results.multi_hand_landmarks), "gesture": "Model not trained yet"}
             
