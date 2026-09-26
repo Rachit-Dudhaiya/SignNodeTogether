@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISL Learning Hub – SignNodeTogether</title>
+    <meta name="description" content="Master Indian Sign Language with interactive step-by-step 3D guides, high-contrast visual cues, and real-time AI camera feedback." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+
+    <!-- ===== APP NAVBAR ===== -->
+    <nav class="navbar">
+      <a href="./index.html" class="navbar-brand">SignNodeTogether</a>
+      <div class="navbar-links">
+        <a href="./dashboard.html">Dashboard</a>
+        <a href="./app.html">Video Call</a>
+        <a href="./isl-learn.html" class="active">ISL Learn</a>
+        <a href="./profile.html">Profile</a>
+      </div>
+      <div class="navbar-right">
+        <a href="./app.html" class="btn btn--primary btn--sm">Live Communicate</a>
+        <div class="nav-user">
+          <div class="nav-avatar">RD</div>
+          <div class="nav-user-info">
+            <div class="nav-user-name">Rachit Dudhaiya</div>
+            <div class="nav-user-tier">Student Tier</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== LEARN HERO ===== -->
+    <section class="learn-hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span>#</span> Interactive Curriculum
+        </div>
+        <h1 style="font-size:clamp(28px,4vw,48px);color:white;margin-bottom:12px;">ISL Learning Hub</h1>
+        <p style="color:rgba(255,255,255,0.8);font-size:16px;max-width:560px;margin-bottom:12px;">Master Indian Sign Language with interactive step-by-step 3D guides, high-contrast visual cues, and real-time AI camera feedback.</p>
+        <p style="color:rgba(255,255,255,0.6);font-size:13px;display:flex;align-items:center;gap:6px;">✅ Aligned with ISLRTC National Curriculum</p>
+      </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <section class="section--sm">
+      <div class="container">
+
+        <!-- Progress Card -->
+        <div class="learn-progress-card">
+          <div class="progress-ring-wrap">
+            <div class="progress-ring">
+              <svg viewBox="0 0 90 90" width="90" height="90">
+                <circle class="ring-bg" cx="45" cy="45" r="35"/>
+                <circle class="ring-fill" cx="45" cy="45" r="35"/>
+              </svg>
+              <div class="ring-pct">
+                <span class="val">68%</span>
+                <span class="lbl">Mastery</span>
+              </div>
+            </div>
+            <span class="progress-level">Intermediate</span>
+          </div>
+          <div>
+            <h3 style="margin-bottom:6px;">Your ISL Progress</h3>
+            <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Consistent daily verification keeps hand accuracy and wrist trajectory sharp.</p>
+            <div class="progress-stats">
+              <div class="prog-stat">
+                <span class="val">48</span>
+                <span class="lbl">Signs Mastered</span>
+              </div>
+              <div class="prog-stat">
+                <span class="val">14</span>
+                <span class="lbl">In Progress</span>
+              </div>
+              <div class="prog-stat">
+                <span class="val">7 <span class="streak">🔥</span></span>
+                <span class="lbl">Day Streak</span>
+              </div>
+            </div>
+          </div>
+          <div class="progress-actions">
+            <button class="btn btn--primary btn--sm">📋 Take Daily Skill Quiz</button>
+            <button class="btn btn--secondary btn--sm">↩ Practice Weak Signs (3)</button>
+            <div class="next-review">
+              <span style="color:var(--muted);font-weight:400;">Next review unlocked</span>
+              <span>Today, 6:00 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="learn-search-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" type="search" id="sign-search" placeholder="Search signs (e.g., Namaste, A-Z, Help, Thank You)..." />
+          </div>
+          <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterHand('all',this)">All Handshapes</button>
+            <button class="filter-btn" onclick="filterHand('one',this)">One-Hand</button>
+            <button class="filter-btn" onclick="filterHand('two',this)">Two-Hand</button>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="learn-tabs">
+          <button class="learn-tab active" onclick="switchTab('all',this)">All (120)</button>
+          <button class="learn-tab" onclick="switchTab('alpha',this)">Alphabet (26)</button>
+          <button class="learn-tab" onclick="switchTab('numbers',this)">Numbers (10)</button>
+          <button class="learn-tab" onclick="switchTab('greet',this)">Greetings (15)</button>
+          <button class="learn-tab" onclick="switchTab('common',this)">Common Words (35)</button>
+          <button class="learn-tab" onclick="switchTab('daily',this)">Daily Conversation (24)</button>
+          <button class="learn-tab" onclick="switchTab('emergency',this)">Emergency Signs (10)</button>
+        </div>
+
+        <!-- Sign Cards -->
+        <div class="sign-cards">
+          <!-- Card 1 -->
+          <div class="sign-card">
+            <div class="sign-card-img">
+              🙏
+              <div class="sign-card-tags">
+                <span class="sign-card-tag">Greetings</span>
+                <span class="sign-card-tag">Two-Handed</span>
+              </div>
+              <span class="sign-card-status status--mastered">Mastered ★</span>
+            </div>
+            <div class="sign-card-body">
+              <div class="sign-card-title">
+                <h3>Namaste</h3>
+                <span class="sign-devanagari">नमस्ते</span>
+              </div>
+              <p class="sign-card-desc">Flat palms pressed together along chest midline with a gentle forward head tilt acknowledging the recipient.</p>
+              <div class="sign-accuracy">
+                <span>Accuracy Score</span>
+                <span class="acc-val acc-val--blue">96% Confirmed</span>
+              </div>
+              <div class="acc-bar"><div class="acc-fill acc-fill--blue" style="width:96%"></div></div>
+              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="sign-card">
+            <div class="sign-card-img">
+              ✊
+              <div class="sign-card-tags">
+                <span class="sign-card-tag">Alphabet</span>
+                <span class="sign-card-tag">1-Hand</span>
+              </div>
+              <span class="sign-card-status status--practicing">Practicing 85%</span>
+            </div>
+            <div class="sign-card-body">
+              <div class="sign-card-title">
+                <h3>Letter A</h3>
+                <span class="sign-devanagari">अक्षर ए</span>
+              </div>
+              <p class="sign-card-desc">Fist closed facing forward with thumb pressed upright beside index knuckle. Keep wrist firm and pose alignment.</p>
+              <div class="sign-accuracy">
+                <span>Thumb Angle</span>
+                <span class="acc-val acc-val--orange">85% Thumb Angle</span>
+              </div>
+              <div class="acc-bar"><div class="acc-fill acc-fill--orange" style="width:85%"></div></div>
+              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="sign-card">
+            <div class="sign-card-img">
+              🙌
+              <div class="sign-card-tags">
+                <span class="sign-card-tag">Greetings</span>
+                <span class="sign-card-tag">1-Hand</span>
+              </div>
+              <span class="sign-card-status status--mastered">Mastered ★</span>
+            </div>
+            <div class="sign-card-body">
+              <div class="sign-card-title">
+                <h3>Dhanyavaad</h3>
+                <span class="sign-devanagari">धन्यवाद</span>
+              </div>
+              <p class="sign-card-desc">Fingertips touch the chin then glide outward smoothly toward recipient accompanied by outward motion.</p>
+              <div class="sign-accuracy">
+                <span>Accuracy Score</span>
+                <span class="acc-val acc-val--blue">92% Confirmed</span>
+              </div>
+              <div class="acc-bar"><div class="acc-fill acc-fill--blue" style="width:92%"></div></div>
+              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="sign-card">
+            <div class="sign-card-img">
+              🤝
+              <div class="sign-card-tags">
+                <span class="sign-card-tag">Common</span>
+                <span class="sign-card-tag">Two-Handed</span>
+              </div>
+              <span class="sign-card-status status--new">New</span>
+            </div>
+            <div class="sign-card-body">
+              <div class="sign-card-title">
+                <h3>Friend</h3>
+                <span class="sign-devanagari">मित्र / दोस्त</span>
+              </div>
+              <p class="sign-card-desc">Both index fingers hook together once, switch positions, and link again to signify the reciprocal bond.</p>
+              <div class="sign-accuracy">
+                <span>Status</span>
+                <span class="acc-val" style="color:var(--muted);">Not Attempted Yet</span>
+              </div>
+              <div class="acc-bar"><div class="acc-fill acc-fill--blue" style="width:0%"></div></div>
+              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
+            </div>
+          </div>
+          <!-- Card 5 -->
+          <div class="sign-card">
+            <div class="sign-card-img">
+              👍
+              <div class="sign-card-tags">
+                <span class="sign-card-tag">Emergency</span>
+                <span class="sign-card-tag">Two-Handed</span>
+              </div>
+              <span class="sign-card-status status--practicing">Practicing 60%</span>
+            </div>
+            <div class="sign-card-body">
+              <div class="sign-card-title">
+                <h3>Help</h3>
+                <span class="sign-devanagari" style="color:var(--orange);">सहायता / मदद</span>
+              </div>
+              <p class="sign-card-desc">Place closed fist thumb-up onto flat non-dominant palm, then lift both hands upward in unison.</p>
+              <div class="sign-accuracy">
+                <span>Upward Trajectory</span>
+                <span class="acc-val acc-val--orange">60% Accuracy</span>
+              </div>
+              <div class="acc-bar"><div class="acc-fill acc-fill--orange" style="width:60%"></div></div>
+              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
+            </div>
+          </div>
+          <!-- Card 6 -->
+          <div class="sign-card">
+            <div class="sign-card-img">
+              👪
+              <div class="sign-card-tags">
+                <span class="sign-card-tag">Daily</span>
+                <span class="sign-card-tag">Two-Handed</span>
+              </div>
+              <span class="sign-card-status status--mastered">Mastered ★</span>
+            </div>
+            <div class="sign-card-body">
+              <div class="sign-card-title">
+                <h3>Family</h3>
+                <span class="sign-devanagari">परिवार</span>
+              </div>
+              <p class="sign-card-desc">Both hands form open arcs starting from center, drawing an enclosed circle outwards symbolizing enclosure shape.</p>
+              <div class="sign-accuracy">
+                <span>Enclosure Shape</span>
+                <span class="acc-val acc-val--blue">94% Confirmed</span>
+              </div>
+              <div class="acc-bar"><div class="acc-fill acc-fill--blue" style="width:94%"></div></div>
+              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linguistic Tip -->
+        <div class="learn-cta" style="margin-top:32px;">
+          <span class="learn-cta-icon">💡</span>
+          <div class="learn-cta-text">
+            <h4>LINGUISTIC ISL TIP &nbsp;·&nbsp; Non-Manual Signals (NMS)</h4>
+            <p>Remember: In Indian Sign Language, facial expressions, eyebrow raises, and head tilt determine grammatical question tone, negation, and emotional nuance. Always practice with head visibility.</p>
+          </div>
+          <a href="#" class="btn btn--secondary btn--sm">Explore NMS Guide</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">SignNodeTogether</div>
+          <p class="footer-copy">© 2024 Sanketak ISL Platform. Empowering the Deaf community through technology.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">Contact Us</a>
+          <a href="#">Accessibility Statement</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function switchTab(tab, el) {
+        document.querySelectorAll('.learn-tab').forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+      }
+      function filterHand(hand, el) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+      }
+      // Search filter
+      document.getElementById('sign-search').addEventListener('input', function() {
+        const q = this.value.toLowerCase();
+        document.querySelectorAll('.sign-card').forEach(card => {
+          const txt = card.textContent.toLowerCase();
+          card.style.display = txt.includes(q) ? '' : 'none';
+        });
+      });
+    </script>
+  </body>
+</html>

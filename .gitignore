@@ -14416,3 +14416,78 @@ backend/venv/Lib/site-packages/tqdm-4.70.0.dist-info/top_level.txt
 backend/venv/Lib/site-packages/tqdm-4.70.0.dist-info/WHEEL
 backend/venv/Lib/site-packages/tqdm-4.70.0.dist-info/licenses/LICENCE
 backend/venv/Scripts/tqdm.exe
+backend/venv/Lib/site-packages/joblib-1.4.2.dist-info/INSTALLER
+backend/venv/Lib/site-packages/joblib-1.4.2.dist-info/LICENSE.txt
+backend/venv/Lib/site-packages/joblib-1.4.2.dist-info/METADATA
+backend/venv/Lib/site-packages/joblib-1.4.2.dist-info/RECORD
+backend/venv/Lib/site-packages/joblib-1.4.2.dist-info/REQUESTED
+backend/venv/Lib/site-packages/joblib-1.4.2.dist-info/top_level.txt
+backend/venv/Lib/site-packages/joblib-1.4.2.dist-info/WHEEL
+backend/venv/Lib/site-packages/scikit_learn-1.4.2.dist-info/COPYING
+backend/venv/Lib/site-packages/scikit_learn-1.4.2.dist-info/INSTALLER
+backend/venv/Lib/site-packages/scikit_learn-1.4.2.dist-info/METADATA
+backend/venv/Lib/site-packages/scikit_learn-1.4.2.dist-info/RECORD
+backend/venv/Lib/site-packages/scikit_learn-1.4.2.dist-info/REQUESTED
+backend/venv/Lib/site-packages/scikit_learn-1.4.2.dist-info/top_level.txt
+backend/venv/Lib/site-packages/scikit_learn-1.4.2.dist-info/WHEEL
+backend/venv/Lib/site-packages/sklearn/_build_utils/openmp_helpers.py
+backend/venv/Lib/site-packages/sklearn/_build_utils/pre_build_helpers.py
+backend/venv/Lib/site-packages/sklearn/ensemble/_hist_gradient_boosting/_bitset.pxd
+backend/venv/Lib/site-packages/sklearn/ensemble/_hist_gradient_boosting/tests/test_bitset.py
+backend/venv/Lib/site-packages/sklearn/ensemble/_hist_gradient_boosting/tests/test_monotonic_contraints.py
+backend/venv/Lib/site-packages/sklearn/linear_model/_sgd_fast.pxd
+backend/venv/Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_argkmin.pxd
+backend/venv/Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_base.pxd
+backend/venv/Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_datasets_pair.pxd
+backend/venv/Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_middle_term_computer.pxd
+backend/venv/Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_radius_neighbors.pxd
+backend/venv/Lib/site-packages/sklearn/tests/random_seed.py
+backend/venv/Lib/site-packages/sklearn/utils/_estimator_html_repr.css
+backend/venv/Lib/site-packages/sklearn/utils/_estimator_html_repr.py
+backend/venv/Lib/site-packages/sklearn/utils/_joblib.py
+backend/venv/Lib/site-packages/sklearn/utils/_seq_dataset.pxd
+backend/venv/Lib/site-packages/sklearn/utils/_weight_vector.pxd
+backend/venv/Lib/site-packages/sklearn/utils/tests/test_cython_templating.py
+backend/venv/Lib/site-packages/sklearn/utils/tests/test_estimator_html_repr.py
+backend/venv/Lib/site-packages/sklearn/utils/tests/test_utils.py
+backend/venv/Lib/site-packages/tqdm/_dist_ver.py
+backend/venv/Lib/site-packages/tqdm-4.66.4.dist-info/entry_points.txt
+backend/venv/Lib/site-packages/tqdm-4.66.4.dist-info/INSTALLER
+backend/venv/Lib/site-packages/tqdm-4.66.4.dist-info/LICENCE
+backend/venv/Lib/site-packages/tqdm-4.66.4.dist-info/METADATA
+backend/venv/Lib/site-packages/tqdm-4.66.4.dist-info/RECORD
+backend/venv/Lib/site-packages/tqdm-4.66.4.dist-info/REQUESTED
+backend/venv/Lib/site-packages/tqdm-4.66.4.dist-info/top_level.txt
+backend/venv/Lib/site-packages/tqdm-4.66.4.dist-info/WHEEL
+img/About us.png
+img/Dashboard - Sanketak Style.png
+img/Home.png
+img/How to Use Tool.png
+img/ISL Basic.png
+img/ISL Learn - Sanketak Style.png
+img/Profile & Settings - Sanketak Style.png
+img/Sign In - Sanketak.png
+img/Sign Up - Sanketak.png
+frontend/assets/img/about-hero.jpg
+frontend/assets/img/avatar.jpg
+frontend/assets/img/basics-abcd.jpg
+frontend/assets/img/basics-class.jpg
+frontend/assets/img/basics-namaste.jpg
+frontend/assets/img/community.jpg
+frontend/assets/img/dash-sensor.jpg
+frontend/assets/img/hero-home.jpg
+frontend/assets/img/howto-perform.jpg
+frontend/assets/img/learn-dhanyavaad.jpg
+frontend/assets/img/learn-family.jpg
+frontend/assets/img/learn-friend.jpg
+frontend/assets/img/learn-help.jpg
+frontend/assets/img/learn-letter-a.jpg
+frontend/assets/img/learn-namaste.jpg
+frontend/assets/img/lesson-hello.jpg
+frontend/assets/img/lesson-help.jpg
+frontend/assets/img/lesson-namaste.jpg
+frontend/assets/img/lesson-thankyou.jpg
+frontend/assets/img/origin.jpg
+frontend/assets/img/team-ananya.jpg
+frontend/assets/img/team-priya.jpg
+frontend/assets/img/team-rohan.jpg

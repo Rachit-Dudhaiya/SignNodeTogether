@@ -50,20 +50,21 @@
         "documentation": {}
     },
     {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
         "label": "numpy",
         "kind": 6,
         "isExtraImport": true,
         "importPath": "numpy",
         "description": "numpy",
         "detail": "numpy",
-        "documentation": {}
-    },
-    {
-        "label": "Image",
-        "importPath": "PIL",
-        "description": "PIL",
-        "isExtraImport": true,
-        "detail": "PIL",
         "documentation": {}
     },
     {
@@ -100,28 +101,35 @@
         "documentation": {}
     },
     {
-        "label": "solutions",
-        "importPath": "mediapipe",
-        "description": "mediapipe",
+        "label": "vision",
+        "importPath": "mediapipe.tasks.python",
+        "description": "mediapipe.tasks.python",
         "isExtraImport": true,
-        "detail": "mediapipe",
+        "detail": "mediapipe.tasks.python",
         "documentation": {}
     },
     {
-        "label": "solutions",
-        "importPath": "mediapipe",
-        "description": "mediapipe",
+        "label": "vision",
+        "importPath": "mediapipe.tasks.python",
+        "description": "mediapipe.tasks.python",
         "isExtraImport": true,
-        "detail": "mediapipe",
+        "detail": "mediapipe.tasks.python",
         "documentation": {}
     },
     {
-        "label": "os",
-        "kind": 6,
+        "label": "BaseOptions",
+        "importPath": "mediapipe.tasks.python.core.base_options",
+        "description": "mediapipe.tasks.python.core.base_options",
         "isExtraImport": true,
-        "importPath": "os",
-        "description": "os",
-        "detail": "os",
+        "detail": "mediapipe.tasks.python.core.base_options",
+        "documentation": {}
+    },
+    {
+        "label": "BaseOptions",
+        "importPath": "mediapipe.tasks.python.core.base_options",
+        "description": "mediapipe.tasks.python.core.base_options",
+        "isExtraImport": true,
+        "detail": "mediapipe.tasks.python.core.base_options",
         "documentation": {}
     },
     {
@@ -139,23 +147,6 @@
         "description": "pathlib",
         "isExtraImport": true,
         "detail": "pathlib",
-        "documentation": {}
-    },
-    {
-        "label": "Path",
-        "importPath": "pathlib",
-        "description": "pathlib",
-        "isExtraImport": true,
-        "detail": "pathlib",
-        "documentation": {}
-    },
-    {
-        "label": "pickle",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "pickle",
-        "description": "pickle",
-        "detail": "pickle",
         "documentation": {}
     },
     {
@@ -249,7 +240,7 @@
         "kind": 6,
         "importPath": "backend.app.model_inference",
         "description": "backend.app.model_inference",
-        "peekOfCode": "class ModelPredictor:\n    def __init__(self):\n        self.mp_hands = solutions.hands\n        # 1. Lower detection confidence slightly and enable static mode for isolated frames\n        self.hands = self.mp_hands.Hands(\n            static_image_mode=True,       # Set to True if frames are intermittent over WebSocket\n            max_num_hands=2,\n            model_complexity=1,           # 0 = Lite, 1 = Full\n            min_detection_confidence=0.3, # Lowered from 0.5 to catch dimmer frames\n            min_tracking_confidence=0.3",
+        "peekOfCode": "class ModelPredictor:\n    def __init__(self):\n        model_path = os.path.join(os.path.dirname(__file__), '..', 'models', 'hand_landmarker.task')\n        options = vision.HandLandmarkerOptions(\n            base_options=BaseOptions(model_asset_path=model_path),\n            running_mode=vision.RunningMode.IMAGE,\n            num_hands=2,\n            min_hand_detection_confidence=0.3,\n            min_hand_presence_confidence=0.3,\n            min_tracking_confidence=0.3,",
         "detail": "backend.app.model_inference",
         "documentation": {}
     },
@@ -308,20 +299,11 @@
         "documentation": {}
     },
     {
-        "label": "ModelPredictor",
-        "kind": 6,
-        "importPath": "backend.models.train_classifier",
-        "description": "backend.models.train_classifier",
-        "peekOfCode": "class ModelPredictor:\n    def __init__(self):\n        self.base_dir = Path(__file__).resolve().parent.parent\n        self.model_path = self.base_dir / \"models\" / \"gesture_model.pkl\"\n        # Initialize MediaPipe Hands\n        self.mp_hands = solutions.hands\n        self.hands = self.mp_hands.Hands(\n            static_image_mode=True,\n            max_num_hands=1,\n            min_detection_confidence=0.3",
-        "detail": "backend.models.train_classifier",
-        "documentation": {}
-    },
-    {
-        "label": "normalize_landmarks",
+        "label": "extract_features",
         "kind": 2,
         "importPath": "backend.train_model",
         "description": "backend.train_model",
-        "peekOfCode": "def normalize_landmarks(hand_landmarks):\n    \"\"\"Normalize landmarks relative to the wrist to make the model invariant to position and scale.\"\"\"\n    # Convert to list of [x, y, z]\n    landmarks = [[lm.x, lm.y, lm.z] for lm in hand_landmarks.landmark]\n    # Base is the wrist (landmark 0)\n    base_x, base_y, base_z = landmarks[0]\n    normalized = []\n    max_val = 0.0\n    for x, y, z in landmarks:\n        nx = x - base_x",
+        "peekOfCode": "def extract_features(multi_hand_landmarks):\n    \"\"\"Extract and normalize features for up to 2 hands using a global bounding box.\"\"\"\n    # Sort hands by wrist x coordinate (left to right in the image)\n    hands_data = []\n    for hand in multi_hand_landmarks:\n        landmarks = getattr(hand, \"landmark\", hand)\n        wrist_x = landmarks[0].x\n        hands_data.append((wrist_x, landmarks))\n    hands_data.sort(key=lambda x: x[0])\n    # Take up to 2 hands",
         "detail": "backend.train_model",
         "documentation": {}
     },
@@ -330,7 +312,7 @@
         "kind": 2,
         "importPath": "backend.train_model",
         "description": "backend.train_model",
-        "peekOfCode": "def main():\n    data_dir = os.path.join(os.path.dirname(__file__), 'data', 'indian')\n    models_dir = os.path.join(os.path.dirname(__file__), 'models')\n    os.makedirs(models_dir, exist_ok=True)\n    mp_hands = mp.solutions.hands\n    hands = mp_hands.Hands(\n        static_image_mode=True, \n        max_num_hands=1, \n        min_detection_confidence=0.5\n    )",
+        "peekOfCode": "def main():\n    data_dir = os.path.join(os.path.dirname(__file__), 'data', 'indian')\n    models_dir = os.path.join(os.path.dirname(__file__), 'models')\n    os.makedirs(models_dir, exist_ok=True)\n    landmarker_model_path = os.path.join(models_dir, 'hand_landmarker.task')\n    landmarker_options = vision.HandLandmarkerOptions(\n        base_options=BaseOptions(model_asset_path=landmarker_model_path),\n        running_mode=vision.RunningMode.IMAGE,\n        num_hands=2,\n        min_hand_detection_confidence=0.5,",
         "detail": "backend.train_model",
         "documentation": {}
     }

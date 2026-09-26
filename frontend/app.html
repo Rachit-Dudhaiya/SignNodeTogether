@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Video Call – SignNodeTogether</title>
+    <meta name="description" content="Peer-to-peer encrypted WebRTC video call with real-time ISL detection, subtitles, and sign language transcription." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+
+    <!-- ===== APP NAVBAR ===== -->
+    <nav class="navbar">
+      <a href="./index.html" class="navbar-brand">SignNodeTogether</a>
+      <div class="navbar-links">
+        <a href="./dashboard.html">Dashboard</a>
+        <a href="./app.html" class="active">Video Call</a>
+        <a href="./isl-learn.html">ISL Learn</a>
+        <a href="./profile.html">Profile</a>
+      </div>
+      <div class="navbar-right">
+        <a href="./app.html" class="btn btn--primary btn--sm">Live Communicate</a>
+        <div class="nav-user">
+          <div class="nav-avatar">RD</div>
+          <div class="nav-user-info">
+            <div class="nav-user-name">Rachit Dudhaiya</div>
+            <div class="nav-user-tier">Student Tier</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="call-page">
+      <header class="call-topbar">
+        <div class="call-topbar-brand">
+          <p class="eyebrow-call">ISL interpreter</p>
+          <h1>SignNode <span>Together</span></h1>
+        </div>
+        <div class="connection-pill" id="connectionStatus" data-state="idle">Offline</div>
+      </header>
+
+      <section class="call-layout" aria-label="Video call">
+        <!-- VIDEO AREA -->
+        <div class="video-stage">
+          <div class="video-tile remote-tile">
+            <div class="tile-label">Remote signer</div>
+            <div class="empty-video" id="remotePlaceholder">Waiting for a second person to join</div>
+            <video id="remoteVideo" autoplay playsinline></video>
+            <div class="subtitle" id="subtitle">No prediction yet</div>
+          </div>
+          <div class="video-tile local-tile">
+            <div class="tile-label">You</div>
+            <video id="localVideo" autoplay muted playsinline></video>
+            <div class="camera-message" id="cameraMessage">Camera is off</div>
+          </div>
+        </div>
+
+        <!-- CONTROL PANEL -->
+        <aside class="control-panel">
+          <!-- Username input card -->
+          <div class="username-input">
+            <p class="eyebrow" style="color:var(--blue);">Sign in</p>
+            <h2>Choose Username</h2>
+            <p class="text-muted">Enter a username to connect and see online users.</p>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+              <label for="username">Username</label>
+              <input id="username" placeholder="Enter username..." autocomplete="off" maxlength="32" />
+              <button id="create-user" class="cp-btn-primary" style="margin-top:6px;">Join Connection</button>
+            </div>
+          </div>
+
+          <!-- Active Users list -->
+          <div id="usersListContainer" style="display:none;">
+            <p class="eyebrow" style="color:var(--blue);">Online users</p>
+            <h2>Active Signers</h2>
+            <p class="text-muted">Select an active user to initiate a peer-to-peer call.</p>
+            <ul id="allusers" class="users-list"></ul>
+            <button id="end-call-btn" class="cp-btn-primary" style="display:none;background:#EF4444;margin-top:14px;">End Call</button>
+          </div>
+
+          <div class="status-box" id="detailStatus">Ready to connect</div>
+          <div class="control-grid">
+            <button id="cameraButton" class="control" disabled>Camera <strong id="cameraState">Off</strong></button>
+            <button id="micButton" class="control" disabled>Microphone <strong id="micState">Off</strong></button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./js/socket.io.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

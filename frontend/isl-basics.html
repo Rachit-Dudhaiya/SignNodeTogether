@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn ISL Basics – SignNodeTogether</title>
+    <meta name="description" content="Essential Indian Sign Language letters and everyday signs calibrated for camera practice." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+
+    <!-- ===== PUBLIC NAVBAR ===== -->
+    <nav class="navbar">
+      <a href="./index.html" class="navbar-brand">SignNodeTogether</a>
+      <div class="navbar-links">
+        <a href="./isl-basics.html" class="active">ISL Basics</a>
+        <a href="./how-to-use.html">How to Use Tool</a>
+        <a href="./about.html">About Us</a>
+      </div>
+      <div class="navbar-right">
+        <a href="./signin.html" class="btn btn--secondary btn--sm">Sign In</a>
+        <a href="./signin.html?redirect=app.html" class="btn btn--primary btn--sm">Try Detection Tool</a>
+      </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>Learn ISL Basics</h1>
+          <p style="color:rgba(255,255,255,0.9);font-weight:500;font-size:17px;">Essential Indian Sign Language letters and everyday signs calibrated for camera practice.</p>
+          <div class="hero-actions">
+            <a href="./signin.html?redirect=app.html" class="btn btn--orange">🎯 Try Detection Tool</a>
+            <a href="#alphabet" class="btn btn--ghost">📖 Alphabet Cards</a>
+          </div>
+        </div>
+        <div style="background:#1E3A8A;border-radius:16px;padding:20px;text-align:center;">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;">
+            <div style="background:white;border-radius:8px;padding:12px 8px;text-align:center;">
+              <div style="font-size:28px;font-weight:800;color:var(--blue);">A</div>
+            </div>
+            <div style="background:white;border-radius:8px;padding:12px 8px;text-align:center;">
+              <div style="font-size:28px;font-weight:800;color:var(--blue);">B</div>
+            </div>
+            <div style="background:white;border-radius:8px;padding:12px 8px;text-align:center;">
+              <div style="font-size:28px;font-weight:800;color:var(--blue);">C</div>
+            </div>
+            <div style="background:white;border-radius:8px;padding:12px 8px;text-align:center;">
+              <div style="font-size:28px;font-weight:800;color:var(--blue);">D</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+            <p style="color:rgba(255,255,255,0.8);font-size:11px;margin:0;">A: Left fist, right index touches thumb</p>
+            <p style="color:rgba(255,255,255,0.8);font-size:11px;margin:0;">B: Both hands open, palms facing viewer</p>
+            <p style="color:rgba(255,255,255,0.8);font-size:11px;margin:0;">C: Both hands form a 'C' shape</p>
+            <p style="color:rgba(255,255,255,0.8);font-size:11px;margin:0;">D: Left hand 'D', right index touches it</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TWO-HANDED ALPHABET ===== -->
+    <section id="alphabet" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Two-Handed Alphabet</p>
+          <h2 style="text-transform:uppercase;letter-spacing:1px;">Two-Handed Alphabet</h2>
+          <p>Foundational ISL hand configurations for letters A to D.</p>
+        </div>
+        <div class="alphabet-grid">
+          <div class="alphabet-card">
+            <div class="alpha-icon">✊</div>
+            <div class="alpha-letter">A</div>
+            <h3>Letter A</h3>
+            <p>Left fist up with right index touching the thumb tip.</p>
+            <button class="test-btn" onclick="openTestModal('A')">📷 Test 'A'</button>
+          </div>
+          <div class="alphabet-card">
+            <div class="alpha-icon">🖐</div>
+            <div class="alpha-letter">B</div>
+            <h3>Letter B</h3>
+            <p>Both hands open, palms facing outward horizontally.</p>
+            <button class="test-btn" onclick="openTestModal('B')">📷 Test 'B'</button>
+          </div>
+          <div class="alphabet-card">
+            <div class="alpha-icon">🫴</div>
+            <div class="alpha-letter">C</div>
+            <h3>Letter C</h3>
+            <p>Both hands curved into C-shapes facing each other.</p>
+            <button class="test-btn" onclick="openTestModal('C')">📷 Test 'C'</button>
+          </div>
+          <div class="alphabet-card">
+            <div class="alpha-icon">👆</div>
+            <div class="alpha-letter">D</div>
+            <h3>Letter D</h3>
+            <p>Left index loop formed with right index gently touching.</p>
+            <button class="test-btn" onclick="openTestModal('D')">📷 Test 'D'</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EVERYDAY SIGNS ===== -->
+    <section class="section" style="background:var(--surface);">
+      <div class="container">
+        <div class="everyday-split">
+          <div>
+            <div style="background:var(--blue-mid);border-radius:16px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:80px;">🏫</div>
+          </div>
+          <div>
+            <h2>Everyday Signs</h2>
+            <p style="color:var(--muted);margin-bottom:24px;">Standard polite greetings commonly used across India.</p>
+            <div class="sign-list">
+              <div class="sign-item">
+                <div class="sign-icon">🙏</div>
+                <div class="sign-info">
+                  <h4>Namaste / Hello</h4>
+                  <p>Palms together at chest level with a gentle nod.</p>
+                </div>
+                <span class="sign-hand">Bilateral</span>
+              </div>
+              <div class="sign-item">
+                <div class="sign-icon">😊</div>
+                <div class="sign-info">
+                  <h4>Thank You (Dhanyavaad)</h4>
+                  <p>Dominant palm touches chin then moves gently forward.</p>
+                </div>
+                <span class="sign-hand">One Hand</span>
+              </div>
+              <div class="sign-item">
+                <div class="sign-icon">🤲</div>
+                <div class="sign-info">
+                  <h4>Help (Sahayata)</h4>
+                  <p>Dominant thumbs-up lifted gently by the flat base palm.</p>
+                </div>
+                <span class="sign-hand">Two Hands</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VOCABULARY ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Foundational Vocabulary</p>
+          <h2>Essential Daily Signs to Get Started</h2>
+          <p>Practice these three universal everyday signs to begin your Indian Sign Language journey.</p>
+        </div>
+        <div class="vocab-grid">
+          <div class="vocab-card">
+            <div class="vocab-card-img">🙏</div>
+            <div class="vocab-body">
+              <div class="vocab-tag">Greeting &amp; Respect</div>
+              <h3>Namaste (Greetings)</h3>
+              <p>Both flat palms pressed together along midline in front of the chest, accompanied by a polite head nod and pleasant expression.</p>
+            </div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-card-img">😊</div>
+            <div class="vocab-body">
+              <div class="vocab-tag vocab-tag--orange">Politeness &amp; Gratitude</div>
+              <h3>Dhanyavaad (Thank You)</h3>
+              <p>Open flat dominant palm touches the chin or lips gently, then moves smoothly outward towards the listener with a sincere smile.</p>
+            </div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-card-img">🤝</div>
+            <div class="vocab-body">
+              <div class="vocab-tag vocab-tag--green">Inclusivity &amp; Connection</div>
+              <h3>Mitra / Friend</h3>
+              <p>Interlocking the curved index fingers of both hands, symbolizing mutual bond, unity, shared respect, and community companionship.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-banner">
+      <span class="cta-badge">Ready to Communicate Without Barriers</span>
+      <h2>Ready to Start Signing?</h2>
+      <p>Open the live camera detection tool now and test your first gesture with instantaneous audio playback.</p>
+      <div class="cta-banner-actions">
+        <a href="./signin.html?redirect=app.html" class="btn btn--secondary btn--lg">Open Live Detection Tool</a>
+        <a href="#" class="btn btn--ghost btn--lg">Download Quick Guide (PDF)</a>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">SignNodeTogether</div>
+          <p class="footer-copy">© 2024 Sanketak ISL Platform. Empowering the Deaf community through technology.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">Contact Us</a>
+          <a href="#">Accessibility Statement</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function openTestModal(letter) {
+        alert(`Opening camera test for Letter "${letter}".\nThis would activate the ISL detection camera feed.`);
+      }
+    </script>
+  </body>
+</html>

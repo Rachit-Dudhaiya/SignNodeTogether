@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account – SignNodeTogether</title>
+    <meta name="description" content="Create your SignNodeTogether account and start using Indian Sign Language detection in seconds." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+
+    <main class="auth-page" style="padding-top:60px;">
+      <!-- Top icon -->
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:24px;border:4px solid white;box-shadow:var(--shadow-md);">🤟</div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;width:100%;max-width:440px;">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <span class="auth-logo-icon">🤟</span>
+            SingNodeTogether
+          </div>
+          <h1 class="auth-title">Create an account</h1>
+          <p class="auth-subtitle">Start using Indian Sign Language detection in seconds</p>
+
+          <form id="signup-form" onsubmit="handleSignUp(event)">
+            <div class="form-group">
+              <label class="form-label" for="fullname">Full Name</label>
+              <input class="form-input" type="text" id="fullname" placeholder="Enter a Full Name" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email address</label>
+              <input class="form-input" type="email" id="email" placeholder="name@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="password">Password</label>
+              <div class="form-input-wrap">
+                <input class="form-input" type="password" id="password" placeholder="·········" autocomplete="new-password" required />
+                <span class="form-input-icon" onclick="togglePwd('password')">👁</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirm">Confirm Password</label>
+              <div class="form-input-wrap">
+                <input class="form-input" type="password" id="confirm" placeholder="·········" autocomplete="new-password" required />
+                <span class="form-input-icon" onclick="togglePwd('confirm')">👁</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+              <label class="form-checkbox">
+                <input type="checkbox" id="terms" required />
+                I agree to the <a href="#" style="color:var(--blue);font-weight:500;">Terms of Service</a> and <a href="#" style="color:var(--blue);font-weight:500;">Privacy Policy</a>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full btn--lg" id="signup-btn">
+              Create account →
+            </button>
+          </form>
+
+          <div style="margin-top:24px;text-align:center;font-size:14px;color:var(--muted);">
+            Already have an account? <a href="./signin.html" style="font-weight:600;color:var(--blue);">Sign in</a>
+          </div>
+        </div>
+
+        <div class="auth-security-note" style="margin-top:20px;">
+          ✅ No software downloads required • Runs instantly in browser
+        </div>
+      </div>
+    </main>
+
+    <script>
+      function togglePwd(id) {
+        const inp = document.getElementById(id);
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      }
+      function handleSignUp(e) {
+        e.preventDefault();
+        const pwd = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm').value;
+        if (pwd !== confirm) { alert('Passwords do not match.'); return; }
+        const btn = document.getElementById('signup-btn');
+        btn.textContent = 'Creating account…';
+        btn.disabled = true;
+        setTimeout(() => { window.location.href = './dashboard.html'; }, 1200);
+      }
+    </script>
+  </body>
+</html>

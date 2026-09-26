@@ -3,65 +3,203 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SignNode Together</title>
+    <title>SignNodeTogether – Bridging the Gap with Indian Sign Language</title>
+    <meta name="description" content="Empowering communication through cutting-edge technology. Our AI-driven platform makes learning and translating ISL accessible to everyone, everywhere." />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <header class="topbar">
+
+    <!-- ===== SHARED NAVBAR (Public) ===== -->
+    <nav class="navbar" id="publicNav">
+      <a href="./index.html" class="navbar-brand">SignNodeTogether</a>
+      <div class="navbar-links">
+        <a href="./isl-basics.html" id="nav-isl">ISL Basics</a>
+        <a href="./how-to-use.html" id="nav-how">How to Use Tool</a>
+        <a href="./about.html" id="nav-about">About Us</a>
+      </div>
+      <div class="navbar-right">
+        <a href="./signin.html" class="btn btn--secondary btn--sm">Sign In</a>
+        <a href="./signin.html?redirect=app.html" class="btn btn--primary btn--sm">Try Detection Tool</a>
+      </div>
+      <button class="navbar-hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1>Bridging the Gap with<br>Indian Sign Language</h1>
+          <p>Empowering communication through cutting-edge technology. Our AI-driven platform makes learning and translating ISL accessible to everyone, everywhere.</p>
+          <div class="hero-actions">
+            <a href="./signin.html?redirect=app.html" class="btn btn--orange btn--lg">
+              <span>🎯</span> Try ISL Detection in Browser
+            </a>
+            <a href="./isl-basics.html" class="btn btn--ghost btn--lg">Learn ISL Basics</a>
+          </div>
+        </div>
         <div>
-          <p class="eyebrow">ISL interpreter</p>
-          <h1>SignNode <span>Together</span></h1>
-        </div>
-        <div class="connection-pill" id="connectionStatus" data-state="idle">Offline</div>
-      </header>
-
-      <section class="call-layout" aria-label="Video call">
-        <div class="video-stage">
-          <div class="video-tile remote-tile">
-            <div class="tile-label">Remote signer</div>
-            <div class="empty-video" id="remotePlaceholder">Waiting for a second person to join</div>
-            <video id="remoteVideo" autoplay playsinline></video>
-            <div class="subtitle" id="subtitle">No prediction yet</div>
-          </div>
-          <div class="video-tile local-tile">
-            <div class="tile-label">You</div>
-            <video id="localVideo" autoplay muted playsinline></video>
-            <div class="camera-message" id="cameraMessage">Camera is off</div>
+          <div class="hero-img-card" style="border-radius:16px;overflow:hidden;">
+            <img src="./assets/img/hero-home.jpg" alt="Person performing Indian Sign Language gesture" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;" />
           </div>
         </div>
+      </div>
+    </section>
 
-        <aside class="control-panel">
-          <!-- Username input card -->
-          <div class="username-input">
-            <p class="eyebrow">Sign in</p>
-            <h2>Choose Username</h2>
-            <p class="muted">Enter a username to connect and see online users.</p>
-            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
-              <label for="username">Username</label>
-              <input id="username" placeholder="Enter username..." autocomplete="off" maxlength="32" />
-              <button id="create-user" class="primary" style="margin-top: 6px;">Join Connection</button>
+    <!-- ===== LEARN THE BASICS ===== -->
+    <section class="home-lessons">
+      <div class="container">
+        <div class="lessons-header">
+          <div>
+            <h2>Learn the Basics</h2>
+            <p class="text-muted" style="margin:0;">Master fundamental signs to start your journey into Indian Sign Language today.</p>
+          </div>
+          <a href="./isl-basics.html">View All Lessons →</a>
+        </div>
+        <div class="lesson-cards">
+          <div class="lesson-card">
+            <div class="lesson-thumb">
+              <img src="./assets/img/lesson-hello.jpg" alt="Hello sign in ISL" class="lesson-thumb-img" />
+              <span class="lesson-duration">1:12</span>
+            </div>
+            <div class="lesson-progress"><div class="lesson-progress-bar" style="width:100%"></div></div>
+            <div class="lesson-body">
+              <h3>Hello</h3>
+              <p>The universal greeting to start any conversation.</p>
             </div>
           </div>
-
-          <!-- Active Users list, hidden until logged in -->
-          <div id="usersListContainer" style="display: none;">
-            <p class="eyebrow">Online users</p>
-            <h2>Active Signers</h2>
-            <p class="muted">Select an active user to initiate a peer-to-peer call.</p>
-            <ul id="allusers" class="users-list"></ul>
-            <button id="end-call-btn" class="primary" style="display: none; background: #e54b4b; color: white; border: none; margin-top: 14px;">End Call</button>
+          <div class="lesson-card">
+            <div class="lesson-thumb">
+              <img src="./assets/img/lesson-thankyou.jpg" alt="Thank You sign in ISL" class="lesson-thumb-img" />
+              <span class="lesson-duration">0:43</span>
+            </div>
+            <div class="lesson-progress"><div class="lesson-progress-bar" style="width:60%"></div></div>
+            <div class="lesson-body">
+              <h3>Thank You</h3>
+              <p>Express gratitude with this essential gesture.</p>
+            </div>
           </div>
-
-          <div class="status-box" id="detailStatus">Ready to connect</div>
-          <div class="control-grid">
-            <button id="cameraButton" class="control" disabled>Camera <strong id="cameraState">Off</strong></button>
-            <button id="micButton" class="control" disabled>Microphone <strong id="micState">Off</strong></button>
+          <div class="lesson-card">
+            <div class="lesson-thumb">
+              <img src="./assets/img/lesson-namaste.jpg" alt="Namaste sign in ISL" class="lesson-thumb-img" />
+              <span class="lesson-duration">1:30</span>
+            </div>
+            <div class="lesson-progress"><div class="lesson-progress-bar" style="width:30%"></div></div>
+            <div class="lesson-body">
+              <h3>Namaste</h3>
+              <p>The traditional Indian respect gesture in ISL.</p>
+            </div>
           </div>
-        </aside>
-      </section>
-    </main>
-    <script src="./js/socket.io.js"></script>
-    <script src="./js/main.js"></script>
+          <div class="lesson-card">
+            <div class="lesson-thumb">
+              <img src="./assets/img/lesson-help.jpg" alt="Help sign in ISL" class="lesson-thumb-img" />
+              <span class="lesson-duration">1:05</span>
+            </div>
+            <div class="lesson-progress"><div class="lesson-progress-bar" style="width:0%"></div></div>
+            <div class="lesson-body">
+              <h3>Help</h3>
+              <p>An important sign for providing or seeking support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW TO USE ===== -->
+    <section class="section" style="background:var(--surface);">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">How It Works</p>
+          <h2>How to Use Our Detection Tool</h2>
+          <p>Get started with real-time translation in just four simple steps. No app downloads required.</p>
+        </div>
+        <div class="how-steps">
+          <div class="how-step card" style="background:var(--white);">
+            <div class="how-step-num" style="background:var(--blue-light);color:var(--blue);">1</div>
+            <h3>Open in Browser</h3>
+            <p>Navigate to our tool on any modern desktop or mobile browser.</p>
+            <div class="how-step-icon">🌐</div>
+          </div>
+          <div class="how-step card--blue card" style="color:white;">
+            <div class="how-step-num" style="background:rgba(255,255,255,0.2);color:white;">2</div>
+            <h3 style="color:white;">Grant Camera Permissions</h3>
+            <p style="color:rgba(255,255,255,0.8);">Securely enable your webcam. We process all video locally — your privacy is our priority.</p>
+            <div class="how-step-icon">📷</div>
+          </div>
+          <div class="how-step card" style="background:var(--white);position:relative;overflow:hidden;">
+            <div class="how-step-num" style="background:var(--blue-light);color:var(--blue);">3</div>
+            <h3>Perform Signs</h3>
+            <p>Stand about 3–5 feet from your webcam and perform your ISL gestures clearly.</p>
+          </div>
+          <div class="how-step card--orange card" style="color:white;">
+            <div class="how-step-num" style="background:rgba(255,255,255,0.2);color:white;">4</div>
+            <h3 style="color:white;">Real-time Translation</h3>
+            <p style="color:rgba(255,255,255,0.8);">Watch as your gestures are instantly converted into text and voice.</p>
+            <div class="how-step-icon" style="font-size:28px;">🌐A</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT SPLIT ===== -->
+    <section class="about-split container">
+      <div style="border-radius:16px;overflow:hidden;aspect-ratio:4/3;">
+        <img src="./assets/img/about-hero.jpg" alt="Team collaborating on sign language technology" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+      <div>
+        <h2>Communication is a Human Right</h2>
+        <p style="color:var(--muted);font-size:15px;line-height:1.7;">For millions in the Indian Deaf community, the digital world often feels out of reach. SignNodeTogether was born from a vision to break these barriers, creating a bridge between the hearing and the Deaf through real-time AI interpretation.</p>
+        <div class="about-checks">
+          <div class="about-check">Culturally Nuanced Translation for ISL</div>
+          <div class="about-check">Free & Accessible Educational Resources</div>
+          <div class="about-check">Community-Driven Platform Growth</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-banner">
+      <span class="cta-badge">Ready to Communicate Without Barriers</span>
+      <h2>Ready to Start Signing?</h2>
+      <p>Open the live camera detection tool now and test your first gesture with instantaneous audio playback.</p>
+      <div class="cta-banner-actions">
+        <a href="./signin.html?redirect=app.html" class="btn btn--secondary btn--lg">Open Live Detection Tool</a>
+        <a href="#" class="btn btn--ghost btn--lg">Download Quick Guide (PDF)</a>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">SignNodeTogether</div>
+          <p class="footer-copy">© 2024 Sanketak ISL Platform. Empowering the Deaf community through technology.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">Contact Us</a>
+          <a href="#">Accessibility Statement</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Hamburger menu
+      document.getElementById('hamburger').onclick = function() {
+        const links = document.querySelector('.navbar-links');
+        links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+        links.style.flexDirection = 'column';
+        links.style.position = 'absolute';
+        links.style.top = '64px';
+        links.style.left = '0';
+        links.style.right = '0';
+        links.style.background = 'white';
+        links.style.padding = '12px 24px';
+        links.style.borderBottom = '1px solid #E5E7EB';
+        links.style.zIndex = '200';
+      };
+    </script>
   </body>
 </html>

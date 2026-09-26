@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:signaling\" \"npm run dev:frontend\"",
-    "dev:backend": ".\\backend\\venv\\Scripts\\python -m uvicorn app.main:app --port 8000 --app-dir backend",
+    "dev:backend": ".\\backend\\venv\\Scripts\\python -m uvicorn app.main:app --port 8000 --app-dir backend --reload",
     "dev:signaling": "npm run dev --prefix signaling",
-    "dev:frontend": "python -m http.server 5173 --directory frontend"
+    "dev:frontend": "npx serve frontend -p 5173 --no-clipboard"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "serve": "^14.2.3"
   }
 }

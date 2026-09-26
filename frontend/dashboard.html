@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard – SignNodeTogether</title>
+    <meta name="description" content="Your personal ISL dashboard with real-time sensor feeds, weekly progress, communication pipelines, and recent sessions." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+
+    <!-- ===== APP NAVBAR ===== -->
+    <nav class="navbar">
+      <a href="./index.html" class="navbar-brand">SignNodeTogether</a>
+      <div class="navbar-links">
+        <a href="./dashboard.html" class="active" id="nav-dash">Dashboard</a>
+        <a href="./app.html" id="nav-call">Video Call</a>
+        <a href="./isl-learn.html" id="nav-learn">ISL Learn</a>
+        <a href="./profile.html" id="nav-profile">Profile</a>
+      </div>
+      <div class="navbar-right">
+        <a href="./app.html" class="btn btn--primary btn--sm">Live Communicate</a>
+        <div class="nav-user">
+          <div class="nav-avatar">RD</div>
+          <div class="nav-user-info">
+            <div class="nav-user-name">Rachit Dudhaiya</div>
+            <div class="nav-user-tier">Student Tier</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== DASHBOARD HERO ===== -->
+    <section class="dash-hero">
+      <div class="dash-hero-inner">
+        <div>
+          <div class="dash-status">
+            <span class="dash-status-dot"></span>
+            # Active Session • WASM v2.4 (126 Landmark Core)
+          </div>
+          <h1>Welcome back, Aarav!</h1>
+          <p>Empowering barrier-free conversation through real-time Indian Sign Language recognition. Convert ISL gestures seamlessly into synthesized speech, or capture dialogue directly to visual text.</p>
+          <div class="dash-actions">
+            <a href="./app.html" class="btn btn--orange btn--lg">Start Live Communication →</a>
+            <button class="btn btn--ghost">⚙ Calibrate Camera</button>
+          </div>
+        </div>
+        <div class="sensor-card">
+          <div class="sensor-topbar">
+            <div class="sensor-label">
+              <span>📡</span> Real-time Sensor Feeds
+            </div>
+            <span class="sensor-latency">Latency 18ms</span>
+          </div>
+          <div class="sensor-feed">🤲</div>
+          <div class="sensor-bottom">
+            <span class="sensor-stat"><span class="dot"></span> 30 FPS Stream</span>
+            <span class="sensor-stat">2 Hand Skeletals Active</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:10px;">
+            <span class="sensor-stat" style="font-size:10px;">📷 HD Wide-Angle</span>
+            <span class="sensor-stat" style="font-size:10px;">🔊 Stereo Beamforming</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="dash-stats">
+      <div class="container">
+        <div class="text-center" style="margin-bottom:32px;">
+          <p class="eyebrow">Performance &amp; Engagement</p>
+          <h2>Your Weekly Progress at a Glance</h2>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon">💬</div>
+            <div class="stat-value">42</div>
+            <div class="stat-label">Total Sessions</div>
+            <div class="stat-sub">↑ +8 this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="color:#EA580C;">✋</div>
+            <div class="stat-value" style="color:#EA580C;">1,840</div>
+            <div class="stat-label">Signs Detected</div>
+            <div class="stat-sub" style="color:var(--muted);">98.2% avg landmark accuracy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏱</div>
+            <div class="stat-value">14.5 <small style="font-size:18px;">hrs</small></div>
+            <div class="stat-label">Comm. Time</div>
+            <div class="stat-sub">⭐ Top 10% active student</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🎓</div>
+            <div class="stat-value">68%</div>
+            <div class="stat-label">ISL Mastery (Grade A)</div>
+            <div class="stat-sub" style="color:var(--muted);">Intermediate Fluent</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PIPELINES ===== -->
+    <section class="dash-pipelines">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;">
+          <div>
+            <p class="eyebrow">Communication Engines</p>
+            <h2 style="margin:0;">Select an Optimized Pipeline</h2>
+          </div>
+          <span style="font-size:13px;color:var(--muted);">4 Modes Ready</span>
+        </div>
+        <div class="pipeline-cards">
+          <div class="pipeline-card">
+            <div class="pipeline-icon">🤟</div>
+            <h3>Sign → Text</h3>
+            <p>Camera captures continuous ISL handshapes and finger-spelling, decoding them to live structured subtitles.</p>
+            <a href="./app.html" class="pipeline-link">Open Subtitle Feed →</a>
+          </div>
+          <div class="pipeline-card">
+            <div class="pipeline-icon">🗣️</div>
+            <h3>Text → Speech</h3>
+            <p>Type natural phrases to generate fluid, warm Indian English or Hindi audio for non-signing peers.</p>
+            <a href="#" class="pipeline-link pipeline-link--orange">Launch Vocalizer →</a>
+          </div>
+          <div class="pipeline-card">
+            <div class="pipeline-icon">👂</div>
+            <h3>Speech → Text</h3>
+            <p>Captures incoming spoken dialogue and converts it instantly to synchronized visual text and ISL glossing guides.</p>
+            <a href="#" class="pipeline-link pipeline-link--green">Start Listener →</a>
+          </div>
+          <div class="pipeline-card">
+            <div class="pipeline-icon">📹</div>
+            <h3>Video Call</h3>
+            <p>Peer-to-peer encrypted WebRTC calls with built-in bidirectional sign transcription and auto-captioning.</p>
+            <a href="./app.html" class="pipeline-link">Create Room →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SESSIONS + ACCURACY ===== -->
+    <section style="padding-bottom:48px;">
+      <div class="container">
+        <div class="dash-bottom">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;">
+              <div>
+                <h3 style="margin:0 0 4px;">Recent Sessions</h3>
+                <p class="text-muted" style="font-size:13px;margin:0;">Transcripts and detection breakdowns from your recent conversations</p>
+              </div>
+              <a href="#" style="font-size:14px;font-weight:500;color:var(--blue);">View All →</a>
+            </div>
+            <div class="card sessions-list">
+              <div class="session-item">
+                <div class="session-icon">👥</div>
+                <div class="session-info">
+                  <div class="session-title">Academic Group Discussion <span class="session-type">Live Call</span></div>
+                  <div class="session-meta">Today, 2:15 PM &nbsp;•&nbsp; 24 min &nbsp;•&nbsp; <span style="color:var(--blue);font-weight:500;">148 signs recognized</span></div>
+                </div>
+                <span class="session-status">Completed</span>
+                <button class="session-btn">View Details</button>
+              </div>
+              <div class="session-item">
+                <div class="session-icon" style="background:#FEF3C7;">🏥</div>
+                <div class="session-info">
+                  <div class="session-title">Dr. Nair Consultation <span class="session-type">Audio &amp; Sign</span></div>
+                  <div class="session-meta">Yesterday, 11:30 AM &nbsp;•&nbsp; 18 min &nbsp;•&nbsp; <span style="color:var(--blue);font-weight:500;">92 signs recognized</span></div>
+                </div>
+                <span class="session-status">Completed</span>
+                <button class="session-btn">View Details</button>
+              </div>
+              <div class="session-item">
+                <div class="session-icon" style="background:#D1FAE5;">📚</div>
+                <div class="session-info">
+                  <div class="session-title">Quick Practice: Alphabet A–D <span class="session-type">Tutor Lab</span></div>
+                  <div class="session-meta">2 days ago &nbsp;•&nbsp; 10 min &nbsp;•&nbsp; <span style="color:var(--blue);font-weight:500;">65 signs practiced</span></div>
+                </div>
+                <span style="font-size:12px;font-weight:600;color:var(--blue);">Practiced</span>
+                <button class="session-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="accuracy-card">
+              <div class="accuracy-header">
+                <h3>Weekly Accuracy</h3>
+                <span class="accuracy-isl">ISL Benchmark</span>
+              </div>
+              <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">Gesture Recognition Rate</p>
+              <div class="accuracy-value">98.2%</div>
+              <div class="bar-chart">
+                <div class="bar-wrap">
+                  <div class="bar" style="height:40px;"></div>
+                  <span class="bar-label">Mon</span>
+                </div>
+                <div class="bar-wrap">
+                  <div class="bar" style="height:50px;"></div>
+                  <span class="bar-label">Tue</span>
+                </div>
+                <div class="bar-wrap">
+                  <div class="bar" style="height:55px;"></div>
+                  <span class="bar-label">Wed</span>
+                </div>
+                <div class="bar-wrap">
+                  <div class="bar active" style="height:70px;"></div>
+                  <span class="bar-label" style="color:var(--blue);font-weight:600;">Thu</span>
+                </div>
+                <div class="bar-wrap">
+                  <div class="bar" style="height:48px;"></div>
+                  <span class="bar-label">Fri</span>
+                </div>
+                <div class="bar-wrap">
+                  <div class="bar active" style="height:80px;background:var(--green);"></div>
+                  <span class="bar-label" style="color:var(--green);font-weight:600;">Today</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:12px;">
+                <span style="width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block;"></span>
+                Hand Pose Stability &nbsp;&nbsp; <strong style="color:var(--ink);">0.4 jitter (Low)</strong>
+              </div>
+              <div class="dash-tip">
+                <span class="tip-icon">📍</span>
+                <div>
+                  <div class="tip-title">Accessibility Tip</div>
+                  <p class="tip-text">Position your webcam at chest level for optimal ISL boundary tracking and finger spelling.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">SignNodeTogether</div>
+          <p class="footer-copy">© 2024 Sanketak ISL Platform. Empowering the Deaf community through technology.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">Contact Us</a>
+          <a href="#">Accessibility Statement</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>
