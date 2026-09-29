@@ -31,8 +31,8 @@
           <h1>How to Use the<br><span style="color:#93C5FD;">ISL Detection Tool</span></h1>
           <p>Get started with real-time Indian Sign Language detection in 3 simple steps. Zero downloads, runs 100% locally in your browser with complete privacy.</p>
           <div class="hero-actions">
-            <a href="./signin.html?redirect=app.html" class="btn btn--primary btn--lg">🚀 Launch Detection Tool</a>
-            <button class="btn btn--ghost btn--lg" onclick="alert('Video guide would play here.')">▶ Watch 1-Min Video</button>
+            <a href="./signin.html?redirect=app.html" class="btn btn--orange btn--lg">🚀 Launch Detection Tool</a>
+            <button class="btn btn--ghost btn--lg" onclick="openYtVideo('general', '1-Minute ISL Detection Walkthrough', 'Quick tutorial on camera positioning, landmark alignment, and real-time Indian Sign Language detection.')">▶ Watch 1-Min Video Guide</button>
           </div>
           <div class="hero-meta">
             <span class="hero-meta-item">✓ Standard 720p / 1080p</span>
@@ -175,32 +175,38 @@
           <a href="./isl-basics.html" style="font-size:14px;font-weight:500;color:var(--blue);">View full ISL dictionary →</a>
         </div>
         <div class="starter-signs">
-          <div class="starter-sign">
+          <div class="starter-sign" onclick="openYtVideo('greet-namaste', 'Namaste in Indian Sign Language', 'Join both palms together flat in front of your chest.')">
             <span class="sign-badge sign-badge--beginner">🟢 Beginner Friendly</span>
-            <div style="font-size:28px;margin-bottom:8px;">🙏</div>
+            <div class="starter-sign-img">
+              <img src="./assets/img/signs/greet-namaste.jpg" alt="Namaste Sign in ISL" loading="lazy" />
+            </div>
             <h3>नमस्ते (Namaste)</h3>
             <div class="devanagari">Hello / Greetings</div>
             <p>Join both palms together flat in front of your chest and maintain a gentle nod.</p>
             <div class="sign-meta">2 Hands • Chest Level</div>
-            <a href="./signin.html?redirect=app.html" class="practice-link">Practice →</a>
+            <a href="./signin.html?redirect=app.html" class="practice-link" onclick="event.stopPropagation()">Practice →</a>
           </div>
-          <div class="starter-sign">
+          <div class="starter-sign" onclick="openYtVideo('greet-dhanyavaad', 'Dhanyavaad in Indian Sign Language', 'Touch fingers to chin or lower lip, then move forward.')">
             <span class="sign-badge sign-badge--high">🟡 High Frequency</span>
-            <div style="font-size:28px;margin-bottom:8px;">😊</div>
+            <div class="starter-sign-img">
+              <img src="./assets/img/signs/greet-dhanyavaad.jpg" alt="Dhanyavaad Sign in ISL" loading="lazy" />
+            </div>
             <h3>धन्यवाद (Dhanyavaad)</h3>
             <div class="devanagari">Thank You</div>
             <p>Touch fingers to chin or lower lip, then move your open palm forward toward the camera.</p>
             <div class="sign-meta">1 Hand • Forward Motion</div>
-            <a href="./signin.html?redirect=app.html" class="practice-link">Practice →</a>
+            <a href="./signin.html?redirect=app.html" class="practice-link" onclick="event.stopPropagation()">Practice →</a>
           </div>
-          <div class="starter-sign">
+          <div class="starter-sign" onclick="openYtVideo('emg-help', 'Help in Indian Sign Language', 'Place dominant fist on flat non-dominant palm and lift.')">
             <span class="sign-badge sign-badge--essential">🔴 Essential</span>
-            <div style="font-size:28px;margin-bottom:8px;">🤲</div>
+            <div class="starter-sign-img">
+              <img src="./assets/img/signs/emg-help.jpg" alt="Help Sign in ISL" loading="lazy" />
+            </div>
             <h3>मदद (Madad)</h3>
             <div class="devanagari">Help / Assistance</div>
             <p>Place your non-dominant flat palm facing upward and rest your dominant closed fist on top of it.</p>
             <div class="sign-meta">2 Hands • Base & Lift</div>
-            <a href="./signin.html?redirect=app.html" class="practice-link">Practice →</a>
+            <a href="./signin.html?redirect=app.html" class="practice-link" onclick="event.stopPropagation()">Practice →</a>
           </div>
         </div>
       </div>
@@ -272,11 +278,53 @@
       </div>
     </footer>
 
+    <!-- ===== VIDEO GUIDE MODAL ===== -->
+    <div id="videoGuideModalOverlay" class="test-modal-overlay" onclick="if(event.target===this)closeVideoGuideModal()">
+      <div class="test-modal">
+        <div class="test-modal-header">
+          <h3><span>▶</span> 1-Minute ISL Detection Guide</h3>
+          <button class="cp-modal-close" onclick="closeVideoGuideModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="test-modal-body">
+          <div class="test-modal-preview">
+            <div class="icon">🎥</div>
+            <div class="badge">● Quick-Start Tutorial</div>
+          </div>
+          <h4 style="font-size:18px;margin-bottom:8px;">Fast-Track Video Walkthrough</h4>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px;">
+            1. Position yourself 2–4 feet from webcam.<br>
+            2. Keep both wrists inside camera boundaries.<br>
+            3. Hold signs steady for 0.5s for instant voice enunciation.
+          </p>
+        </div>
+        <div class="test-modal-footer">
+          <button class="btn btn--secondary" onclick="closeVideoGuideModal()">Close</button>
+          <a href="./signin.html?redirect=app.html" class="btn btn--primary">Try Detection Now →</a>
+        </div>
+      </div>
+    </div>
+
     <script>
       function toggleFaq(el) {
         const item = el.parentElement;
         item.classList.toggle('open');
       }
+      function openVideoGuideModal() {
+        const overlay = document.getElementById('videoGuideModalOverlay');
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeVideoGuideModal() {
+        const overlay = document.getElementById('videoGuideModalOverlay');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeVideoGuideModal();
+      });
     </script>
+    <script src="./js/nav.js"></script>
+    <script src="./js/changePasswordModal.js"></script>
+    <script src="./js/ytModal.js"></script>
   </body>
 </html>

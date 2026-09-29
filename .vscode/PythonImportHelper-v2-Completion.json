@@ -84,6 +84,38 @@
         "documentation": {}
     },
     {
+        "label": "ImageDraw",
+        "importPath": "PIL",
+        "description": "PIL",
+        "isExtraImport": true,
+        "detail": "PIL",
+        "documentation": {}
+    },
+    {
+        "label": "ImageFont",
+        "importPath": "PIL",
+        "description": "PIL",
+        "isExtraImport": true,
+        "detail": "PIL",
+        "documentation": {}
+    },
+    {
+        "label": "ImageEnhance",
+        "importPath": "PIL",
+        "description": "PIL",
+        "isExtraImport": true,
+        "detail": "PIL",
+        "documentation": {}
+    },
+    {
+        "label": "Image",
+        "importPath": "PIL",
+        "description": "PIL",
+        "isExtraImport": true,
+        "detail": "PIL",
+        "documentation": {}
+    },
+    {
         "label": "mediapipe",
         "kind": 6,
         "isExtraImport": true,
@@ -130,6 +162,24 @@
         "description": "mediapipe.tasks.python.core.base_options",
         "isExtraImport": true,
         "detail": "mediapipe.tasks.python.core.base_options",
+        "documentation": {}
+    },
+    {
+        "label": "re",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "re",
+        "description": "re",
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "shutil",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "shutil",
+        "description": "shutil",
+        "detail": "shutil",
         "documentation": {}
     },
     {
@@ -245,6 +295,78 @@
         "documentation": {}
     },
     {
+        "label": "get_fonts",
+        "kind": 2,
+        "importPath": "backend.data.build_sign_images",
+        "description": "backend.data.build_sign_images",
+        "peekOfCode": "def get_fonts():\n    font_bold_paths = [\"C:\\\\Windows\\\\Fonts\\\\arialbd.ttf\", \"C:\\\\Windows\\\\Fonts\\\\segoeuib.ttf\", \"C:\\\\Windows\\\\Fonts\\\\calibrib.ttf\"]\n    font_paths = [\"C:\\\\Windows\\\\Fonts\\\\arial.ttf\", \"C:\\\\Windows\\\\Fonts\\\\segoeui.ttf\", \"C:\\\\Windows\\\\Fonts\\\\calibri.ttf\"]\n    f_title, f_sub, f_badge = None, None, None\n    for p in font_bold_paths:\n        if os.path.exists(p):\n            f_title = ImageFont.truetype(p, 30)\n            f_badge = ImageFont.truetype(p, 16)\n            break\n    for p in font_paths:",
+        "detail": "backend.data.build_sign_images",
+        "documentation": {}
+    },
+    {
+        "label": "signs_file",
+        "kind": 5,
+        "importPath": "backend.data.build_sign_images",
+        "description": "backend.data.build_sign_images",
+        "peekOfCode": "signs_file = 'frontend/isl-learn.html'\nwith open(signs_file, 'r', encoding='utf-8') as f:\n    html = f.read()\nlines = html.splitlines()\nsign_entries = []\nfor line in lines:\n    line_clean = line.strip()\n    if line_clean.startswith('{ id:') and 'category:' in line_clean:\n        id_m = re.search(r\"id:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)\n        title_m = re.search(r\"title:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)",
+        "detail": "backend.data.build_sign_images",
+        "documentation": {}
+    },
+    {
+        "label": "lines",
+        "kind": 5,
+        "importPath": "backend.data.build_sign_images",
+        "description": "backend.data.build_sign_images",
+        "peekOfCode": "lines = html.splitlines()\nsign_entries = []\nfor line in lines:\n    line_clean = line.strip()\n    if line_clean.startswith('{ id:') and 'category:' in line_clean:\n        id_m = re.search(r\"id:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)\n        title_m = re.search(r\"title:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)\n        dev_m = re.search(r\"devanagari:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)\n        cat_m = re.search(r\"category:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)\n        hand_m = re.search(r\"hand:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)",
+        "detail": "backend.data.build_sign_images",
+        "documentation": {}
+    },
+    {
+        "label": "sign_entries",
+        "kind": 5,
+        "importPath": "backend.data.build_sign_images",
+        "description": "backend.data.build_sign_images",
+        "peekOfCode": "sign_entries = []\nfor line in lines:\n    line_clean = line.strip()\n    if line_clean.startswith('{ id:') and 'category:' in line_clean:\n        id_m = re.search(r\"id:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)\n        title_m = re.search(r\"title:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)\n        dev_m = re.search(r\"devanagari:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)\n        cat_m = re.search(r\"category:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)\n        hand_m = re.search(r\"hand:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)\n        icon_m = re.search(r\"icon:\\s*['\\\"]([^'\\\"]+)['\\\"]\", line_clean)",
+        "detail": "backend.data.build_sign_images",
+        "documentation": {}
+    },
+    {
+        "label": "classes",
+        "kind": 5,
+        "importPath": "backend.data.build_sign_images",
+        "description": "backend.data.build_sign_images",
+        "peekOfCode": "classes = [str(i) for i in range(1, 10)] + [chr(c) for c in range(ord('A'), ord('Z') + 1)]\nfor cls in classes:\n    src_dir = os.path.join('backend', 'data', 'Indian', cls)\n    dst_dir = os.path.join('frontend', 'assets', 'data', 'Indian', cls)\n    os.makedirs(dst_dir, exist_ok=True)\n    if os.path.exists(src_dir):\n        files = [f for f in os.listdir(src_dir) if f.endswith('.jpg') and os.path.getsize(os.path.join(src_dir, f)) > 0]\n        for f in files[:10]:\n            shutil.copy2(os.path.join(src_dir, f), os.path.join(dst_dir, f))\n# Fonts setup",
+        "detail": "backend.data.build_sign_images",
+        "documentation": {}
+    },
+    {
+        "label": "cat_themes",
+        "kind": 5,
+        "importPath": "backend.data.build_sign_images",
+        "description": "backend.data.build_sign_images",
+        "peekOfCode": "cat_themes = {\n    'alpha': {'bg1': (15, 23, 42), 'bg2': (30, 58, 138), 'accent': (59, 130, 246), 'badge': 'ALPHABET'},\n    'numbers': {'bg1': (15, 23, 42), 'bg2': (17, 24, 39), 'accent': (16, 185, 129), 'badge': 'NUMBERS'},\n    'greet': {'bg1': (24, 24, 27), 'bg2': (30, 41, 59), 'accent': (234, 88, 12), 'badge': 'GREETING'},\n    'common': {'bg1': (15, 23, 42), 'bg2': (55, 48, 163), 'accent': (99, 102, 241), 'badge': 'COMMON WORD'},\n    'daily': {'bg1': (15, 23, 42), 'bg2': (19, 78, 74), 'accent': (20, 184, 166), 'badge': 'CONVERSATION'},\n    'emergency': {'bg1': (69, 10, 10), 'bg2': (153, 27, 27), 'accent': (239, 68, 68), 'badge': 'EMERGENCY'}\n}\nexisting_map = {\n    'greet-namaste': 'frontend/assets/img/learn-namaste.jpg',",
+        "detail": "backend.data.build_sign_images",
+        "documentation": {}
+    },
+    {
+        "label": "existing_map",
+        "kind": 5,
+        "importPath": "backend.data.build_sign_images",
+        "description": "backend.data.build_sign_images",
+        "peekOfCode": "existing_map = {\n    'greet-namaste': 'frontend/assets/img/learn-namaste.jpg',\n    'greet-dhanyavaad': 'frontend/assets/img/learn-dhanyavaad.jpg',\n    'greet-hello': 'frontend/assets/img/lesson-hello.jpg',\n    'greet-goodbye': 'frontend/assets/img/lesson-hello.jpg',\n    'com-friend': 'frontend/assets/img/learn-friend.jpg',\n    'daily-family': 'frontend/assets/img/learn-family.jpg',\n    'emg-help': 'frontend/assets/img/learn-help.jpg',\n    'daily-thankyoumuch': 'frontend/assets/img/learn-dhanyavaad.jpg',\n    'daily-helpmeplz': 'frontend/assets/img/learn-help.jpg',",
+        "detail": "backend.data.build_sign_images",
+        "documentation": {}
+    },
+    {
+        "label": "created_count",
+        "kind": 5,
+        "importPath": "backend.data.build_sign_images",
+        "description": "backend.data.build_sign_images",
+        "peekOfCode": "created_count = 0\nfor item in sign_entries:\n    sid = item['id']\n    title = item['title']\n    cat = item['category']\n    theme = cat_themes.get(cat, cat_themes['alpha'])\n    dst_img_path = f'frontend/assets/img/signs/{sid}.jpg'\n    # 1. ALPHABET: Pure clean sign image without ANY dataset watermark\n    if cat == 'alpha':\n        letter = sid.replace('alpha-', '').upper()",
+        "detail": "backend.data.build_sign_images",
+        "documentation": {}
+    },
+    {
         "label": "BASE_DIR",
         "kind": 5,
         "importPath": "backend.data.extract_dataset",
@@ -296,6 +418,105 @@
         "description": "backend.data.extract_dataset",
         "peekOfCode": "header = ['label'] + [f'{coord}_{i}' for i in range(21) for coord in ('x', 'y', 'z')]\nwith open(OUTPUT_CSV, mode='w', newline='') as f:\n    writer = csv.writer(f)\n    writer.writerow(header)\n    # Loop through gesture folders (1, 2, 3, 4...)\n    for label_folder in os.listdir(DATASET_DIR):\n        folder_path = DATASET_DIR / label_folder\n        if not folder_path.is_dir():\n            continue\n        print(f\"Processing gesture class: {label_folder}...\")",
         "detail": "backend.data.extract_dataset",
+        "documentation": {}
+    },
+    {
+        "label": "add_img_to_entry",
+        "kind": 2,
+        "importPath": "backend.data.update_learn_html",
+        "description": "backend.data.update_learn_html",
+        "peekOfCode": "def add_img_to_entry(match):\n    entry = match.group(0)\n    if 'img:' in entry:\n        return entry\n    id_m = re.search(r\"id:\\s*['\\\"]([^'\\\"]+)['\\\"]\", entry)\n    if id_m:\n        sid = id_m.group(1)\n        img_path = f\"./assets/img/signs/{sid}.jpg\"\n        # Insert img property right after id\n        updated = re.sub(r\"(id:\\s*['\\\"][^'\\\"]+['\\\"],)\", r\"\\1 img: '\" + img_path + \"',\", entry)",
+        "detail": "backend.data.update_learn_html",
+        "documentation": {}
+    },
+    {
+        "label": "pattern",
+        "kind": 5,
+        "importPath": "backend.data.update_learn_html",
+        "description": "backend.data.update_learn_html",
+        "peekOfCode": "pattern = re.compile(r'\\{\\s*id:\\s*[\\'\"][^\\'\"]+[\\'\"].*?\\}')\nupdated_content = pattern.sub(add_img_to_entry, content)\n# 2. Update renderSigns() template\nold_render_card = \"\"\"            <div class=\"sign-card\" data-category=\"${item.category}\" data-hand=\"${item.hand}\" onclick=\"openYtVideo('${item.title.toLowerCase()}','${item.title} in Indian Sign Language','${(item.desc||'').replace(/'/g, \"\\\\\\\\'\")}')\">\n              <div class=\"sign-card-img\">\n                <span style=\"font-size: 56px;\">${item.icon}</span>\n                <div class=\"sign-card-tags\">\n                  <span class=\"sign-card-tag\">${catTag}</span>\n                  <span class=\"sign-card-tag\">${handTag}</span>\n                </div>",
+        "detail": "backend.data.update_learn_html",
+        "documentation": {}
+    },
+    {
+        "label": "updated_content",
+        "kind": 5,
+        "importPath": "backend.data.update_learn_html",
+        "description": "backend.data.update_learn_html",
+        "peekOfCode": "updated_content = pattern.sub(add_img_to_entry, content)\n# 2. Update renderSigns() template\nold_render_card = \"\"\"            <div class=\"sign-card\" data-category=\"${item.category}\" data-hand=\"${item.hand}\" onclick=\"openYtVideo('${item.title.toLowerCase()}','${item.title} in Indian Sign Language','${(item.desc||'').replace(/'/g, \"\\\\\\\\'\")}')\">\n              <div class=\"sign-card-img\">\n                <span style=\"font-size: 56px;\">${item.icon}</span>\n                <div class=\"sign-card-tags\">\n                  <span class=\"sign-card-tag\">${catTag}</span>\n                  <span class=\"sign-card-tag\">${handTag}</span>\n                </div>\n                <span class=\"sign-card-status ${statusClass}\">${item.statusText}</span>",
+        "detail": "backend.data.update_learn_html",
+        "documentation": {}
+    },
+    {
+        "label": "old_render_card",
+        "kind": 5,
+        "importPath": "backend.data.update_learn_html",
+        "description": "backend.data.update_learn_html",
+        "peekOfCode": "old_render_card = \"\"\"            <div class=\"sign-card\" data-category=\"${item.category}\" data-hand=\"${item.hand}\" onclick=\"openYtVideo('${item.title.toLowerCase()}','${item.title} in Indian Sign Language','${(item.desc||'').replace(/'/g, \"\\\\\\\\'\")}')\">\n              <div class=\"sign-card-img\">\n                <span style=\"font-size: 56px;\">${item.icon}</span>\n                <div class=\"sign-card-tags\">\n                  <span class=\"sign-card-tag\">${catTag}</span>\n                  <span class=\"sign-card-tag\">${handTag}</span>\n                </div>\n                <span class=\"sign-card-status ${statusClass}\">${item.statusText}</span>\n              </div>\"\"\"\nnew_render_card = \"\"\"            <div class=\"sign-card\" data-category=\"${item.category}\" data-hand=\"${item.hand}\" onclick=\"openYtVideo('${item.title.toLowerCase()}','${item.title} in Indian Sign Language','${(item.desc||'').replace(/'/g, \"\\\\\\\\'\")}')\">",
+        "detail": "backend.data.update_learn_html",
+        "documentation": {}
+    },
+    {
+        "label": "new_render_card",
+        "kind": 5,
+        "importPath": "backend.data.update_learn_html",
+        "description": "backend.data.update_learn_html",
+        "peekOfCode": "new_render_card = \"\"\"            <div class=\"sign-card\" data-category=\"${item.category}\" data-hand=\"${item.hand}\" onclick=\"openYtVideo('${item.title.toLowerCase()}','${item.title} in Indian Sign Language','${(item.desc||'').replace(/'/g, \"\\\\\\\\'\")}')\">\n              <div class=\"sign-card-img\">\n                <img src=\"${item.img || ('./assets/img/signs/' + item.id + '.jpg')}\" alt=\"${item.title} in Indian Sign Language\" loading=\"lazy\" onerror=\"this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';\" />\n                <div class=\"sign-card-fallback\" style=\"display:none;font-size:56px;align-items:center;justify-content:center;width:100%;height:100%;\">${item.icon}</div>\n                <div class=\"sign-card-tags\">\n                  <span class=\"sign-card-tag\">${catTag}</span>\n                  <span class=\"sign-card-tag\">${handTag}</span>\n                </div>\n                <span class=\"sign-card-status ${statusClass}\">${item.statusText}</span>\n              </div>\"\"\"",
+        "detail": "backend.data.update_learn_html",
+        "documentation": {}
+    },
+    {
+        "label": "old_weak_card",
+        "kind": 5,
+        "importPath": "backend.data.update_learn_html",
+        "description": "backend.data.update_learn_html",
+        "peekOfCode": "old_weak_card = \"\"\"            <div class=\"sign-card\" onclick=\"openYtVideo('${item.name.toLowerCase()}','${item.name} in Indian Sign Language','${(item.desc||'').replace(/'/g, \"\\\\\\\\'\")}')\">\n              <div class=\"sign-card-img\">\n                <span style=\"font-size:56px;\">${item.icon}</span>\n                <div class=\"sign-card-tags\">\n                  <span class=\"sign-card-tag\">${item.hand === 'one' ? '1-Hand' : '2-Hands'}</span>\n                </div>\n                <span class=\"sign-card-status ${badgeClass}\">${badgeText}</span>\n              </div>\n              <div class=\"sign-card-body\">\n                <div class=\"sign-card-title\">",
+        "detail": "backend.data.update_learn_html",
+        "documentation": {}
+    },
+    {
+        "label": "new_weak_card",
+        "kind": 5,
+        "importPath": "backend.data.update_learn_html",
+        "description": "backend.data.update_learn_html",
+        "peekOfCode": "new_weak_card = \"\"\"            <div class=\"sign-card\" onclick=\"openYtVideo('${(item.title||item.name).toLowerCase()}','${item.title||item.name} in Indian Sign Language','${(item.desc||'').replace(/'/g, \"\\\\\\\\'\")}')\">\n              <div class=\"sign-card-img\">\n                <img src=\"${item.img || ('./assets/img/signs/' + item.id + '.jpg')}\" alt=\"${item.title||item.name} in Indian Sign Language\" loading=\"lazy\" onerror=\"this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';\" />\n                <div class=\"sign-card-fallback\" style=\"display:none;font-size:56px;align-items:center;justify-content:center;width:100%;height:100%;\">${item.icon}</div>\n                <div class=\"sign-card-tags\">\n                  <span class=\"sign-card-tag\">${item.hand === 'one' ? '1-Hand' : '2-Hands'}</span>\n                </div>\n                <span class=\"sign-card-status ${badgeClass}\">${badgeText}</span>\n              </div>\n              <div class=\"sign-card-body\">",
+        "detail": "backend.data.update_learn_html",
+        "documentation": {}
+    },
+    {
+        "label": "yt_modal_code",
+        "kind": 5,
+        "importPath": "backend.data.update_yt_modal",
+        "description": "backend.data.update_yt_modal",
+        "peekOfCode": "yt_modal_code = '''/**\n * ytModal.js - Shared YouTube Video Tutorial Modal & Segment Player\n * SignNodeTogether\n * \n * Integrated User YouTube Videos:\n * - Module 1.2 Greetings (Namaste, Hello, Hi): https://youtu.be/5vHmvYA8Z6Q (5vHmvYA8Z6Q)\n * - Time Greetings (Good Morning, Afternoon, Evening, Night): https://youtu.be/YWQusITLYyE (YWQusITLYyE)\n * - A to Z Alphabet Tutorial: https://youtu.be/rSdMIbicwgs (rSdMIbicwgs)\n * - Emergency & Common Signs Tutorial: https://youtu.be/7V2e2RXZX8Y\n */",
+        "detail": "backend.data.update_yt_modal",
+        "documentation": {}
+    },
+    {
+        "label": "html_files",
+        "kind": 5,
+        "importPath": "backend.data.validate_assets",
+        "description": "backend.data.validate_assets",
+        "peekOfCode": "html_files = [\n    'frontend/isl-learn.html',\n    'frontend/isl-basics.html',\n    'frontend/how-to-use.html',\n    'frontend/about.html',\n    'frontend/index.html',\n    'frontend/dashboard.html',\n    'frontend/app.html'\n]\nmissing_images = []",
+        "detail": "backend.data.validate_assets",
+        "documentation": {}
+    },
+    {
+        "label": "missing_images",
+        "kind": 5,
+        "importPath": "backend.data.validate_assets",
+        "description": "backend.data.validate_assets",
+        "peekOfCode": "missing_images = []\nfound_images = 0\nfor hf in html_files:\n    with open(hf, 'r', encoding='utf-8') as f:\n        content = f.read()\n    # 1. Check all src=\"...\"\n    srcs = re.findall(r'src=[\\'\"]([^\\'\"]+\\.(?:jpg|png|svg|webp|jpeg))[\\'\"]', content)\n    for src in srcs:\n        clean_src = src.replace('./', '')\n        full_path = os.path.join('frontend', clean_src)",
+        "detail": "backend.data.validate_assets",
+        "documentation": {}
+    },
+    {
+        "label": "found_images",
+        "kind": 5,
+        "importPath": "backend.data.validate_assets",
+        "description": "backend.data.validate_assets",
+        "peekOfCode": "found_images = 0\nfor hf in html_files:\n    with open(hf, 'r', encoding='utf-8') as f:\n        content = f.read()\n    # 1. Check all src=\"...\"\n    srcs = re.findall(r'src=[\\'\"]([^\\'\"]+\\.(?:jpg|png|svg|webp|jpeg))[\\'\"]', content)\n    for src in srcs:\n        clean_src = src.replace('./', '')\n        full_path = os.path.join('frontend', clean_src)\n        if os.path.exists(full_path) and os.path.getsize(full_path) > 0:",
+        "detail": "backend.data.validate_assets",
         "documentation": {}
     },
     {

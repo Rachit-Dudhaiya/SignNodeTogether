@@ -42,7 +42,7 @@
           <p>Empowering barrier-free conversation through real-time Indian Sign Language recognition. Convert ISL gestures seamlessly into synthesized speech, or capture dialogue directly to visual text.</p>
           <div class="dash-actions">
             <a href="./app.html" class="btn btn--orange btn--lg">Start Live Communication →</a>
-            <button class="btn btn--ghost">⚙ Calibrate Camera</button>
+            <button class="btn btn--ghost btn--lg" onclick="openCalibrationModal()">⚙ Calibrate Camera</button>
           </div>
         </div>
         <div class="sensor-card">
@@ -112,25 +112,25 @@
           <span style="font-size:13px;color:var(--muted);">4 Modes Ready</span>
         </div>
         <div class="pipeline-cards">
-          <div class="pipeline-card">
+          <div class="pipeline-card" onclick="window.location.href='./app.html'">
             <div class="pipeline-icon">🤟</div>
             <h3>Sign → Text</h3>
             <p>Camera captures continuous ISL handshapes and finger-spelling, decoding them to live structured subtitles.</p>
             <a href="./app.html" class="pipeline-link">Open Subtitle Feed →</a>
           </div>
-          <div class="pipeline-card">
+          <div class="pipeline-card" onclick="openVocalizerModal()">
             <div class="pipeline-icon">🗣️</div>
             <h3>Text → Speech</h3>
             <p>Type natural phrases to generate fluid, warm Indian English or Hindi audio for non-signing peers.</p>
-            <a href="#" class="pipeline-link pipeline-link--orange">Launch Vocalizer →</a>
+            <button class="pipeline-link pipeline-link--orange" onclick="event.stopPropagation(); openVocalizerModal();">Launch Vocalizer →</button>
           </div>
-          <div class="pipeline-card">
+          <div class="pipeline-card" onclick="openListenerModal()">
             <div class="pipeline-icon">👂</div>
             <h3>Speech → Text</h3>
             <p>Captures incoming spoken dialogue and converts it instantly to synchronized visual text and ISL glossing guides.</p>
-            <a href="#" class="pipeline-link pipeline-link--green">Start Listener →</a>
+            <button class="pipeline-link pipeline-link--green" onclick="event.stopPropagation(); openListenerModal();">Start Listener →</button>
           </div>
-          <div class="pipeline-card">
+          <div class="pipeline-card" onclick="window.location.href='./app.html'">
             <div class="pipeline-icon">📹</div>
             <h3>Video Call</h3>
             <p>Peer-to-peer encrypted WebRTC calls with built-in bidirectional sign transcription and auto-captioning.</p>
@@ -150,35 +150,35 @@
                 <h3 style="margin:0 0 4px;">Recent Sessions</h3>
                 <p class="text-muted" style="font-size:13px;margin:0;">Transcripts and detection breakdowns from your recent conversations</p>
               </div>
-              <a href="#" style="font-size:14px;font-weight:500;color:var(--blue);">View All →</a>
+              <button onclick="openSessionDetailsModal('All Recent Sessions Log')" style="font-size:14px;font-weight:600;color:var(--blue);cursor:pointer;background:none;border:none;">View All →</button>
             </div>
             <div class="card sessions-list">
-              <div class="session-item">
+              <div class="session-item" onclick="openSessionDetailsModal('Academic Group Discussion')" style="cursor:pointer;">
                 <div class="session-icon">👥</div>
                 <div class="session-info">
                   <div class="session-title">Academic Group Discussion <span class="session-type">Live Call</span></div>
                   <div class="session-meta">Today, 2:15 PM &nbsp;•&nbsp; 24 min &nbsp;•&nbsp; <span style="color:var(--blue);font-weight:500;">148 signs recognized</span></div>
                 </div>
                 <span class="session-status">Completed</span>
-                <button class="session-btn">View Details</button>
+                <button class="session-btn" onclick="event.stopPropagation(); openSessionDetailsModal('Academic Group Discussion');">View Details</button>
               </div>
-              <div class="session-item">
+              <div class="session-item" onclick="openSessionDetailsModal('Dr. Nair Consultation')" style="cursor:pointer;">
                 <div class="session-icon" style="background:#FEF3C7;">🏥</div>
                 <div class="session-info">
                   <div class="session-title">Dr. Nair Consultation <span class="session-type">Audio &amp; Sign</span></div>
                   <div class="session-meta">Yesterday, 11:30 AM &nbsp;•&nbsp; 18 min &nbsp;•&nbsp; <span style="color:var(--blue);font-weight:500;">92 signs recognized</span></div>
                 </div>
                 <span class="session-status">Completed</span>
-                <button class="session-btn">View Details</button>
+                <button class="session-btn" onclick="event.stopPropagation(); openSessionDetailsModal('Dr. Nair Consultation');">View Details</button>
               </div>
-              <div class="session-item">
+              <div class="session-item" onclick="openSessionDetailsModal('Quick Practice: Alphabet A–D')" style="cursor:pointer;">
                 <div class="session-icon" style="background:#D1FAE5;">📚</div>
                 <div class="session-info">
                   <div class="session-title">Quick Practice: Alphabet A–D <span class="session-type">Tutor Lab</span></div>
                   <div class="session-meta">2 days ago &nbsp;•&nbsp; 10 min &nbsp;•&nbsp; <span style="color:var(--blue);font-weight:500;">65 signs practiced</span></div>
                 </div>
                 <span style="font-size:12px;font-weight:600;color:var(--blue);">Practiced</span>
-                <button class="session-btn">View Details</button>
+                <button class="session-btn" onclick="event.stopPropagation(); openSessionDetailsModal('Quick Practice: Alphabet A–D');">View Details</button>
               </div>
             </div>
           </div>
@@ -250,5 +250,47 @@
       </div>
     </footer>
 
+    <!-- ===== CALIBRATION MODAL ===== -->
+    <div id="calibrationModalOverlay" class="test-modal-overlay" onclick="if(event.target===this)closeCalibrationModal()">
+      <div class="test-modal">
+        <div class="test-modal-header">
+          <h3><span>⚙</span> Camera Sensor Calibration</h3>
+          <button class="cp-modal-close" onclick="closeCalibrationModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="test-modal-body">
+          <div class="test-modal-preview">
+            <div class="icon">🤲</div>
+            <div class="badge">● 21-Point Skeletal Engine Ready</div>
+          </div>
+          <h4 style="font-size:18px;margin-bottom:8px;">Optical Tracking Status: Optimal</h4>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px;">
+            Resolution: 1080p • Target Framerate: 30 FPS • Low Jitter (0.4) detected. Your sensor setup is calibrated for maximum ISL accuracy.
+          </p>
+        </div>
+        <div class="test-modal-footer">
+          <button class="btn btn--secondary" onclick="closeCalibrationModal()">Done</button>
+          <a href="./app.html" class="btn btn--primary">Launch Live Session →</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function openCalibrationModal() {
+        const overlay = document.getElementById('calibrationModalOverlay');
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeCalibrationModal() {
+        const overlay = document.getElementById('calibrationModalOverlay');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCalibrationModal();
+      });
+    </script>
+    <script src="./js/nav.js"></script>
+    <script src="./js/changePasswordModal.js"></script>
+    <script src="./js/ytModal.js"></script>
   </body>
 </html>

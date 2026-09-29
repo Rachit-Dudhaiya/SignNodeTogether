@@ -36,17 +36,21 @@
         </div>
         <div style="background:#1E3A8A;border-radius:16px;padding:20px;text-align:center;">
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;">
-            <div style="background:white;border-radius:8px;padding:12px 8px;text-align:center;">
-              <div style="font-size:28px;font-weight:800;color:var(--blue);">A</div>
+            <div style="background:white;border-radius:8px;padding:6px;text-align:center;overflow:hidden;">
+              <img src="./assets/img/signs/alpha-a.jpg" alt="Letter A" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;" />
+              <div style="font-size:16px;font-weight:800;color:var(--blue);margin-top:4px;">A</div>
             </div>
-            <div style="background:white;border-radius:8px;padding:12px 8px;text-align:center;">
-              <div style="font-size:28px;font-weight:800;color:var(--blue);">B</div>
+            <div style="background:white;border-radius:8px;padding:6px;text-align:center;overflow:hidden;">
+              <img src="./assets/img/signs/alpha-b.jpg" alt="Letter B" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;" />
+              <div style="font-size:16px;font-weight:800;color:var(--blue);margin-top:4px;">B</div>
             </div>
-            <div style="background:white;border-radius:8px;padding:12px 8px;text-align:center;">
-              <div style="font-size:28px;font-weight:800;color:var(--blue);">C</div>
+            <div style="background:white;border-radius:8px;padding:6px;text-align:center;overflow:hidden;">
+              <img src="./assets/img/signs/alpha-c.jpg" alt="Letter C" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;" />
+              <div style="font-size:16px;font-weight:800;color:var(--blue);margin-top:4px;">C</div>
             </div>
-            <div style="background:white;border-radius:8px;padding:12px 8px;text-align:center;">
-              <div style="font-size:28px;font-weight:800;color:var(--blue);">D</div>
+            <div style="background:white;border-radius:8px;padding:6px;text-align:center;overflow:hidden;">
+              <img src="./assets/img/signs/alpha-d.jpg" alt="Letter D" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;" />
+              <div style="font-size:16px;font-weight:800;color:var(--blue);margin-top:4px;">D</div>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
@@ -65,36 +69,44 @@
         <div class="section-header">
           <p class="eyebrow">Two-Handed Alphabet</p>
           <h2 style="text-transform:uppercase;letter-spacing:1px;">Two-Handed Alphabet</h2>
-          <p>Foundational ISL hand configurations for letters A to D.</p>
+          <p>Foundational ISL hand configurations for letters A to D calibrated from dataset.</p>
         </div>
         <div class="alphabet-grid">
-          <div class="alphabet-card">
-            <div class="alpha-icon">✊</div>
+          <div class="alphabet-card" onclick="openYtVideo('alphabet-a', 'Letter A in Indian Sign Language', 'Left fist up with right index touching the thumb tip.')">
+            <div class="alpha-card-img">
+              <img src="./assets/img/signs/alpha-a.jpg" alt="Letter A in ISL" loading="lazy" />
+            </div>
             <div class="alpha-letter">A</div>
             <h3>Letter A</h3>
             <p>Left fist up with right index touching the thumb tip.</p>
-            <button class="test-btn" onclick="openTestModal('A')">📷 Test 'A'</button>
+            <button class="test-btn" onclick="event.stopPropagation(); openTestModal('A')">📷 Test 'A'</button>
           </div>
-          <div class="alphabet-card">
-            <div class="alpha-icon">🖐</div>
+          <div class="alphabet-card" onclick="openYtVideo('alphabet-b', 'Letter B in Indian Sign Language', 'Both hands open, palms facing outward horizontally.')">
+            <div class="alpha-card-img">
+              <img src="./assets/img/signs/alpha-b.jpg" alt="Letter B in ISL" loading="lazy" />
+            </div>
             <div class="alpha-letter">B</div>
             <h3>Letter B</h3>
             <p>Both hands open, palms facing outward horizontally.</p>
-            <button class="test-btn" onclick="openTestModal('B')">📷 Test 'B'</button>
+            <button class="test-btn" onclick="event.stopPropagation(); openTestModal('B')">📷 Test 'B'</button>
           </div>
-          <div class="alphabet-card">
-            <div class="alpha-icon">🫴</div>
+          <div class="alphabet-card" onclick="openYtVideo('alphabet-c', 'Letter C in Indian Sign Language', 'Both hands curved into C-shapes facing each other.')">
+            <div class="alpha-card-img">
+              <img src="./assets/img/signs/alpha-c.jpg" alt="Letter C in ISL" loading="lazy" />
+            </div>
             <div class="alpha-letter">C</div>
             <h3>Letter C</h3>
             <p>Both hands curved into C-shapes facing each other.</p>
-            <button class="test-btn" onclick="openTestModal('C')">📷 Test 'C'</button>
+            <button class="test-btn" onclick="event.stopPropagation(); openTestModal('C')">📷 Test 'C'</button>
           </div>
-          <div class="alphabet-card">
-            <div class="alpha-icon">👆</div>
+          <div class="alphabet-card" onclick="openYtVideo('alphabet-d', 'Letter D in Indian Sign Language', 'Left index loop formed with right index gently touching.')">
+            <div class="alpha-card-img">
+              <img src="./assets/img/signs/alpha-d.jpg" alt="Letter D in ISL" loading="lazy" />
+            </div>
             <div class="alpha-letter">D</div>
             <h3>Letter D</h3>
             <p>Left index loop formed with right index gently touching.</p>
-            <button class="test-btn" onclick="openTestModal('D')">📷 Test 'D'</button>
+            <button class="test-btn" onclick="event.stopPropagation(); openTestModal('D')">📷 Test 'D'</button>
           </div>
         </div>
       </div>
@@ -104,15 +116,15 @@
     <section class="section" style="background:var(--surface);">
       <div class="container">
         <div class="everyday-split">
-          <div>
-            <div style="background:var(--blue-mid);border-radius:16px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:80px;">🏫</div>
+          <div style="border-radius:16px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-md);">
+            <img src="./assets/img/basics-namaste.jpg" alt="Everyday ISL Signs" style="width:100%;height:100%;object-fit:cover;display:block;" />
           </div>
           <div>
             <h2>Everyday Signs</h2>
             <p style="color:var(--muted);margin-bottom:24px;">Standard polite greetings commonly used across India.</p>
             <div class="sign-list">
               <div class="sign-item">
-                <div class="sign-icon">🙏</div>
+                <img src="./assets/img/signs/greet-namaste.jpg" alt="Namaste" class="sign-icon-img" />
                 <div class="sign-info">
                   <h4>Namaste / Hello</h4>
                   <p>Palms together at chest level with a gentle nod.</p>
@@ -120,7 +132,7 @@
                 <span class="sign-hand">Bilateral</span>
               </div>
               <div class="sign-item">
-                <div class="sign-icon">😊</div>
+                <img src="./assets/img/signs/greet-dhanyavaad.jpg" alt="Thank You" class="sign-icon-img" />
                 <div class="sign-info">
                   <h4>Thank You (Dhanyavaad)</h4>
                   <p>Dominant palm touches chin then moves gently forward.</p>
@@ -128,7 +140,7 @@
                 <span class="sign-hand">One Hand</span>
               </div>
               <div class="sign-item">
-                <div class="sign-icon">🤲</div>
+                <img src="./assets/img/signs/emg-help.jpg" alt="Help" class="sign-icon-img" />
                 <div class="sign-info">
                   <h4>Help (Sahayata)</h4>
                   <p>Dominant thumbs-up lifted gently by the flat base palm.</p>
@@ -150,24 +162,30 @@
           <p>Practice these three universal everyday signs to begin your Indian Sign Language journey.</p>
         </div>
         <div class="vocab-grid">
-          <div class="vocab-card">
-            <div class="vocab-card-img">🙏</div>
+          <div class="vocab-card" onclick="openYtVideo('greet-namaste', 'Namaste in Indian Sign Language', 'Both flat palms pressed together along midline.')">
+            <div class="vocab-card-img">
+              <img src="./assets/img/signs/greet-namaste.jpg" alt="Namaste Sign" />
+            </div>
             <div class="vocab-body">
               <div class="vocab-tag">Greeting &amp; Respect</div>
               <h3>Namaste (Greetings)</h3>
               <p>Both flat palms pressed together along midline in front of the chest, accompanied by a polite head nod and pleasant expression.</p>
             </div>
           </div>
-          <div class="vocab-card">
-            <div class="vocab-card-img">😊</div>
+          <div class="vocab-card" onclick="openYtVideo('greet-dhanyavaad', 'Dhanyavaad in Indian Sign Language', 'Open flat dominant palm touches the chin or lips gently.')">
+            <div class="vocab-card-img">
+              <img src="./assets/img/signs/greet-dhanyavaad.jpg" alt="Dhanyavaad Sign" />
+            </div>
             <div class="vocab-body">
               <div class="vocab-tag vocab-tag--orange">Politeness &amp; Gratitude</div>
               <h3>Dhanyavaad (Thank You)</h3>
               <p>Open flat dominant palm touches the chin or lips gently, then moves smoothly outward towards the listener with a sincere smile.</p>
             </div>
           </div>
-          <div class="vocab-card">
-            <div class="vocab-card-img">🤝</div>
+          <div class="vocab-card" onclick="openYtVideo('com-friend', 'Friend in Indian Sign Language', 'Interlocking the curved index fingers of both hands.')">
+            <div class="vocab-card-img">
+              <img src="./assets/img/signs/com-friend.jpg" alt="Friend Sign" />
+            </div>
             <div class="vocab-body">
               <div class="vocab-tag vocab-tag--green">Inclusivity &amp; Connection</div>
               <h3>Mitra / Friend</h3>
@@ -205,10 +223,69 @@
       </div>
     </footer>
 
+    <!-- ===== INTERACTIVE SIGN TEST MODAL ===== -->
+    <div id="signTestModalOverlay" class="test-modal-overlay" onclick="handleTestOverlayClick(event)">
+      <div class="test-modal">
+        <div class="test-modal-header">
+          <h3><span>📷</span> Test Sign Gesture: Letter <span id="testModalLetter" style="color:var(--blue);">A</span></h3>
+          <button class="cp-modal-close" onclick="closeTestModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="test-modal-body">
+          <div class="test-modal-preview" style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:16px;">
+            <img id="testModalImg" src="./assets/img/signs/alpha-a.jpg" alt="Sign Gesture" style="width:140px;height:140px;object-fit:cover;border-radius:12px;border:2px solid var(--blue-mid);box-shadow:var(--shadow-sm);" />
+            <div class="badge" id="testModalBadge">● AI Model Ready</div>
+          </div>
+          <h4 id="testModalHeading" style="font-size:18px;margin-bottom:8px;">Letter A Configuration</h4>
+          <p id="testModalDesc" style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px;">
+            Left fist facing up with right index finger touching the tip of the left thumb. Hold steady inside frame for 0.5s.
+          </p>
+        </div>
+        <div class="test-modal-footer">
+          <button class="btn btn--secondary" onclick="closeTestModal()">Close</button>
+          <button class="btn btn--ghost" style="color:var(--blue-dark) !important;background:var(--blue-light);border-color:var(--blue-mid);" onclick="closeTestModal(); openYtVideo('alphabet-' + document.getElementById('testModalLetter').textContent.toLowerCase());">▶ Watch Video</button>
+          <a href="./app.html" class="btn btn--primary">🎯 Open Live Camera →</a>
+        </div>
+      </div>
+    </div>
+
     <script>
+      const signDetails = {
+        'A': { img: './assets/img/signs/alpha-a.jpg', icon: '✊', title: 'Letter A Configuration', desc: 'Form a closed left fist facing upward. Gently touch the tip of the left thumb with your right index finger.' },
+        'B': { img: './assets/img/signs/alpha-b.jpg', icon: '🖐', title: 'Letter B Configuration', desc: 'Hold both hands open flat with fingers joined and palms facing outward towards the camera at chest level.' },
+        'C': { img: './assets/img/signs/alpha-c.jpg', icon: '🫴', title: 'Letter C Configuration', desc: 'Curv your dominant fingers and thumb into a clear C-shape, holding steady aligned with your upper chest.' },
+        'D': { img: './assets/img/signs/alpha-d.jpg', icon: '👆', title: 'Letter D Configuration', desc: 'Form an index loop with your left hand and gently point your right index finger to form the vertical stem.' }
+      };
+
       function openTestModal(letter) {
-        alert(`Opening camera test for Letter "${letter}".\nThis would activate the ISL detection camera feed.`);
+        const info = signDetails[letter] || { img: './assets/img/signs/alpha-' + letter.toLowerCase() + '.jpg', icon: '✋', title: `Letter ${letter} Configuration`, desc: `Perform the standard ISL gesture for letter ${letter}.` };
+        document.getElementById('testModalLetter').textContent = letter;
+        const imgEl = document.getElementById('testModalImg');
+        if (imgEl) imgEl.src = info.img;
+        document.getElementById('testModalHeading').textContent = info.title;
+        document.getElementById('testModalDesc').textContent = info.desc;
+        const overlay = document.getElementById('signTestModalOverlay');
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
       }
+
+      function closeTestModal() {
+        const overlay = document.getElementById('signTestModalOverlay');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function handleTestOverlayClick(e) {
+        if (e.target === document.getElementById('signTestModalOverlay')) {
+          closeTestModal();
+        }
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeTestModal();
+      });
     </script>
+    <script src="./js/nav.js"></script>
+    <script src="./js/changePasswordModal.js"></script>
+    <script src="./js/ytModal.js"></script>
   </body>
 </html>

@@ -80,8 +80,8 @@
             </div>
           </div>
           <div class="progress-actions">
-            <button class="btn btn--primary btn--sm">📋 Take Daily Skill Quiz</button>
-            <button class="btn btn--secondary btn--sm">↩ Practice Weak Signs (3)</button>
+            <button class="btn btn--primary btn--sm" onclick="openQuizModal()">📋 Take Daily Skill Quiz</button>
+            <button class="btn btn--secondary btn--sm" onclick="practiceWeakSigns()">↩ Practice Weak Signs (3)</button>
             <div class="next-review">
               <span style="color:var(--muted);font-weight:400;">Next review unlocked</span>
               <span>Today, 6:00 PM</span>
@@ -93,7 +93,7 @@
         <div class="learn-search-bar">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
-            <input class="search-input" type="search" id="sign-search" placeholder="Search signs (e.g., Namaste, A-Z, Help, Thank You)..." />
+            <input class="search-input" type="search" id="sign-search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Search signs (e.g., Namaste, A-Z, Help, Thank You)..." />
           </div>
           <div class="filter-btns">
             <button class="filter-btn active" onclick="filterHand('all',this)">All Handshapes</button>
@@ -113,152 +113,9 @@
           <button class="learn-tab" onclick="switchTab('emergency',this)">Emergency Signs (10)</button>
         </div>
 
-        <!-- Sign Cards -->
-        <div class="sign-cards">
-          <!-- Card 1 -->
-          <div class="sign-card">
-            <div class="sign-card-img">
-              🙏
-              <div class="sign-card-tags">
-                <span class="sign-card-tag">Greetings</span>
-                <span class="sign-card-tag">Two-Handed</span>
-              </div>
-              <span class="sign-card-status status--mastered">Mastered ★</span>
-            </div>
-            <div class="sign-card-body">
-              <div class="sign-card-title">
-                <h3>Namaste</h3>
-                <span class="sign-devanagari">नमस्ते</span>
-              </div>
-              <p class="sign-card-desc">Flat palms pressed together along chest midline with a gentle forward head tilt acknowledging the recipient.</p>
-              <div class="sign-accuracy">
-                <span>Accuracy Score</span>
-                <span class="acc-val acc-val--blue">96% Confirmed</span>
-              </div>
-              <div class="acc-bar"><div class="acc-fill acc-fill--blue" style="width:96%"></div></div>
-              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
-            </div>
-          </div>
-          <!-- Card 2 -->
-          <div class="sign-card">
-            <div class="sign-card-img">
-              ✊
-              <div class="sign-card-tags">
-                <span class="sign-card-tag">Alphabet</span>
-                <span class="sign-card-tag">1-Hand</span>
-              </div>
-              <span class="sign-card-status status--practicing">Practicing 85%</span>
-            </div>
-            <div class="sign-card-body">
-              <div class="sign-card-title">
-                <h3>Letter A</h3>
-                <span class="sign-devanagari">अक्षर ए</span>
-              </div>
-              <p class="sign-card-desc">Fist closed facing forward with thumb pressed upright beside index knuckle. Keep wrist firm and pose alignment.</p>
-              <div class="sign-accuracy">
-                <span>Thumb Angle</span>
-                <span class="acc-val acc-val--orange">85% Thumb Angle</span>
-              </div>
-              <div class="acc-bar"><div class="acc-fill acc-fill--orange" style="width:85%"></div></div>
-              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
-            </div>
-          </div>
-          <!-- Card 3 -->
-          <div class="sign-card">
-            <div class="sign-card-img">
-              🙌
-              <div class="sign-card-tags">
-                <span class="sign-card-tag">Greetings</span>
-                <span class="sign-card-tag">1-Hand</span>
-              </div>
-              <span class="sign-card-status status--mastered">Mastered ★</span>
-            </div>
-            <div class="sign-card-body">
-              <div class="sign-card-title">
-                <h3>Dhanyavaad</h3>
-                <span class="sign-devanagari">धन्यवाद</span>
-              </div>
-              <p class="sign-card-desc">Fingertips touch the chin then glide outward smoothly toward recipient accompanied by outward motion.</p>
-              <div class="sign-accuracy">
-                <span>Accuracy Score</span>
-                <span class="acc-val acc-val--blue">92% Confirmed</span>
-              </div>
-              <div class="acc-bar"><div class="acc-fill acc-fill--blue" style="width:92%"></div></div>
-              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
-            </div>
-          </div>
-          <!-- Card 4 -->
-          <div class="sign-card">
-            <div class="sign-card-img">
-              🤝
-              <div class="sign-card-tags">
-                <span class="sign-card-tag">Common</span>
-                <span class="sign-card-tag">Two-Handed</span>
-              </div>
-              <span class="sign-card-status status--new">New</span>
-            </div>
-            <div class="sign-card-body">
-              <div class="sign-card-title">
-                <h3>Friend</h3>
-                <span class="sign-devanagari">मित्र / दोस्त</span>
-              </div>
-              <p class="sign-card-desc">Both index fingers hook together once, switch positions, and link again to signify the reciprocal bond.</p>
-              <div class="sign-accuracy">
-                <span>Status</span>
-                <span class="acc-val" style="color:var(--muted);">Not Attempted Yet</span>
-              </div>
-              <div class="acc-bar"><div class="acc-fill acc-fill--blue" style="width:0%"></div></div>
-              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
-            </div>
-          </div>
-          <!-- Card 5 -->
-          <div class="sign-card">
-            <div class="sign-card-img">
-              👍
-              <div class="sign-card-tags">
-                <span class="sign-card-tag">Emergency</span>
-                <span class="sign-card-tag">Two-Handed</span>
-              </div>
-              <span class="sign-card-status status--practicing">Practicing 60%</span>
-            </div>
-            <div class="sign-card-body">
-              <div class="sign-card-title">
-                <h3>Help</h3>
-                <span class="sign-devanagari" style="color:var(--orange);">सहायता / मदद</span>
-              </div>
-              <p class="sign-card-desc">Place closed fist thumb-up onto flat non-dominant palm, then lift both hands upward in unison.</p>
-              <div class="sign-accuracy">
-                <span>Upward Trajectory</span>
-                <span class="acc-val acc-val--orange">60% Accuracy</span>
-              </div>
-              <div class="acc-bar"><div class="acc-fill acc-fill--orange" style="width:60%"></div></div>
-              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
-            </div>
-          </div>
-          <!-- Card 6 -->
-          <div class="sign-card">
-            <div class="sign-card-img">
-              👪
-              <div class="sign-card-tags">
-                <span class="sign-card-tag">Daily</span>
-                <span class="sign-card-tag">Two-Handed</span>
-              </div>
-              <span class="sign-card-status status--mastered">Mastered ★</span>
-            </div>
-            <div class="sign-card-body">
-              <div class="sign-card-title">
-                <h3>Family</h3>
-                <span class="sign-devanagari">परिवार</span>
-              </div>
-              <p class="sign-card-desc">Both hands form open arcs starting from center, drawing an enclosed circle outwards symbolizing enclosure shape.</p>
-              <div class="sign-accuracy">
-                <span>Enclosure Shape</span>
-                <span class="acc-val acc-val--blue">94% Confirmed</span>
-              </div>
-              <div class="acc-bar"><div class="acc-fill acc-fill--blue" style="width:94%"></div></div>
-              <a href="./app.html" class="btn btn--primary btn--full btn--sm">📷 Practice with Camera AI</a>
-            </div>
-          </div>
+        <!-- Sign Cards Container -->
+        <div class="sign-cards" id="sign-cards-container">
+          <!-- Dynamically populated by JS -->
         </div>
 
         <!-- Linguistic Tip -->
@@ -268,7 +125,7 @@
             <h4>LINGUISTIC ISL TIP &nbsp;·&nbsp; Non-Manual Signals (NMS)</h4>
             <p>Remember: In Indian Sign Language, facial expressions, eyebrow raises, and head tilt determine grammatical question tone, negation, and emotional nuance. Always practice with head visibility.</p>
           </div>
-          <a href="#" class="btn btn--secondary btn--sm">Explore NMS Guide</a>
+          <a href="./how-to-use.html" class="btn btn--secondary btn--sm">Explore NMS Guide</a>
         </div>
       </div>
     </section>
@@ -281,31 +138,380 @@
           <p class="footer-copy">© 2024 Sanketak ISL Platform. Empowering the Deaf community through technology.</p>
         </div>
         <div class="footer-links">
-          <a href="#">Contact Us</a>
-          <a href="#">Accessibility Statement</a>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
+          <a href="./about.html">Contact Us</a>
+          <a href="./how-to-use.html">Accessibility Statement</a>
+          <a href="./about.html">Privacy Policy</a>
+          <a href="./about.html">Terms of Service</a>
         </div>
       </div>
     </footer>
 
     <script>
-      function switchTab(tab, el) {
-        document.querySelectorAll('.learn-tab').forEach(t => t.classList.remove('active'));
-        el.classList.add('active');
-      }
-      function filterHand(hand, el) {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        el.classList.add('active');
-      }
-      // Search filter
-      document.getElementById('sign-search').addEventListener('input', function() {
-        const q = this.value.toLowerCase();
-        document.querySelectorAll('.sign-card').forEach(card => {
-          const txt = card.textContent.toLowerCase();
-          card.style.display = txt.includes(q) ? '' : 'none';
+      const signsData = [
+        // ================= ALPHABET (26) =================
+        { id: 'alpha-a', img: './assets/img/signs/alpha-a.jpg', title: 'Letter A', devanagari: 'अक्षर ए', category: 'alpha', hand: 'one', icon: '✊', status: 'practicing', statusText: 'Practicing 85%', desc: 'Fist closed facing forward with thumb pressed upright beside index knuckle. Keep wrist firm.', accLabel: 'Thumb Angle', accVal: 85, accColor: 'orange' },
+        { id: 'alpha-b', img: './assets/img/signs/alpha-b.jpg', title: 'Letter B', devanagari: 'अक्षर बी', category: 'alpha', hand: 'two', icon: '✌️', status: 'mastered', statusText: 'Mastered ★', desc: 'Both hands form circular loops touching index fingertips and thumbs together in B profile.', accLabel: 'Loop Precision', accVal: 98, accColor: 'blue' },
+        { id: 'alpha-c', img: './assets/img/signs/alpha-c.jpg', title: 'Letter C', devanagari: 'अक्षर सी', category: 'alpha', hand: 'one', icon: '🤏', status: 'mastered', statusText: 'Mastered ★', desc: 'Dominant hand curves into an open C-arc facing sideways with thumb and fingers separated.', accLabel: 'Arc Curvature', accVal: 95, accColor: 'blue' },
+        { id: 'alpha-d', img: './assets/img/signs/alpha-d.jpg', title: 'Letter D', devanagari: 'अक्षर डी', category: 'alpha', hand: 'two', icon: '☝️', status: 'practicing', statusText: 'Practicing 78%', desc: 'Non-dominant index points up vertically while dominant hand forms an arc against it.', accLabel: 'Index Alignment', accVal: 78, accColor: 'orange' },
+        { id: 'alpha-e', img: './assets/img/signs/alpha-e.jpg', title: 'Letter E', devanagari: 'अक्षर ई', category: 'alpha', hand: 'two', icon: '🖐️', status: 'new', statusText: 'New', desc: 'Index finger of dominant hand points to the tip of index finger on flat non-dominant hand.', accLabel: 'Status', accVal: 0, accColor: 'blue' },
+        { id: 'alpha-f', img: './assets/img/signs/alpha-f.jpg', title: 'Letter F', devanagari: 'अक्षर एफ', category: 'alpha', hand: 'two', icon: '👌', status: 'mastered', statusText: 'Mastered ★', desc: 'Index fingers of both hands cross horizontally with supportive thumb placement.', accLabel: 'Accuracy Score', accVal: 92, accColor: 'blue' },
+        { id: 'alpha-g', img: './assets/img/signs/alpha-g.jpg', title: 'Letter G', devanagari: 'अक्षर जी', category: 'alpha', hand: 'two', icon: '👊', status: 'practicing', statusText: 'Practicing 80%', desc: 'Both closed fists placed one directly over the other along vertical midline.', accLabel: 'Fist Placement', accVal: 80, accColor: 'orange' },
+        { id: 'alpha-h', img: './assets/img/signs/alpha-h.jpg', title: 'Letter H', devanagari: 'अक्षर एच', category: 'alpha', hand: 'two', icon: '✋', status: 'mastered', statusText: 'Mastered ★', desc: 'Dominant palm sweeps across the flat upward palm of the non-dominant hand smoothly.', accLabel: 'Accuracy Score', accVal: 94, accColor: 'blue' },
+        { id: 'alpha-i', img: './assets/img/signs/alpha-i.jpg', title: 'Letter I', devanagari: 'अक्षर आई', category: 'alpha', hand: 'two', icon: '🤙', status: 'mastered', statusText: 'Mastered ★', desc: 'Dominant index points to the tip of middle finger on flat open non-dominant palm.', accLabel: 'Fingertip Touch', accVal: 99, accColor: 'blue' },
+        { id: 'alpha-j', img: './assets/img/signs/alpha-j.jpg', title: 'Letter J', devanagari: 'अक्षर जे', category: 'alpha', hand: 'two', icon: '✍️', status: 'practicing', statusText: 'Practicing 72%', desc: 'Dominant index traces along the little finger and curves around non-dominant palm.', accLabel: 'Curve Flow', accVal: 72, accColor: 'orange' },
+        { id: 'alpha-k', img: './assets/img/signs/alpha-k.jpg', title: 'Letter K', devanagari: 'अक्षर के', category: 'alpha', hand: 'two', icon: '🤞', status: 'new', statusText: 'New', desc: 'Dominant index finger rests hooked between non-dominant index and thumb V-cleft.', accLabel: 'Status', accVal: 0, accColor: 'blue' },
+        { id: 'alpha-l', img: './assets/img/signs/alpha-l.jpg', title: 'Letter L', devanagari: 'अक्षर एल', category: 'alpha', hand: 'one', icon: '👆', status: 'mastered', statusText: 'Mastered ★', desc: 'Thumb and index extended at a 90-degree right angle creating a distinct L-shape.', accLabel: 'Angle Precision', accVal: 96, accColor: 'blue' },
+        { id: 'alpha-m', img: './assets/img/signs/alpha-m.jpg', title: 'Letter M', devanagari: 'अक्षर एम', category: 'alpha', hand: 'two', icon: '🖖', status: 'practicing', statusText: 'Practicing 88%', desc: 'Three central fingers of dominant hand rest onto flat upward non-dominant palm.', accLabel: 'Finger Count', accVal: 88, accColor: 'orange' },
+        { id: 'alpha-n', img: './assets/img/signs/alpha-n.jpg', title: 'Letter N', devanagari: 'अक्षर एन', category: 'alpha', hand: 'two', icon: '✌️', status: 'mastered', statusText: 'Mastered ★', desc: 'Index and middle fingers of dominant hand rest onto flat non-dominant palm.', accLabel: 'Accuracy Score', accVal: 97, accColor: 'blue' },
+        { id: 'alpha-o', img: './assets/img/signs/alpha-o.jpg', title: 'Letter O', devanagari: 'अक्षर ओ', category: 'alpha', hand: 'two', icon: '⭕', status: 'mastered', statusText: 'Mastered ★', desc: 'Both hands curve with index and thumb tips meeting to form an O circle.', accLabel: 'Circle Symmetry', accVal: 93, accColor: 'blue' },
+        { id: 'alpha-p', img: './assets/img/signs/alpha-p.jpg', title: 'Letter P', devanagari: 'अक्षर पी', category: 'alpha', hand: 'two', icon: '🪡', status: 'practicing', statusText: 'Practicing 82%', desc: 'Dominant index and thumb form a loop enclosing the top of non-dominant index finger.', accLabel: 'Loop Precision', accVal: 82, accColor: 'orange' },
+        { id: 'alpha-q', img: './assets/img/signs/alpha-q.jpg', title: 'Letter Q', devanagari: 'अक्षर क्यू', category: 'alpha', hand: 'two', icon: '🎯', status: 'new', statusText: 'New', desc: 'Dominant hooked index links through the circle formed by non-dominant thumb and index.', accLabel: 'Status', accVal: 0, accColor: 'blue' },
+        { id: 'alpha-r', img: './assets/img/signs/alpha-r.jpg', title: 'Letter R', devanagari: 'अक्षर आर', category: 'alpha', hand: 'two', icon: '🤞', status: 'mastered', statusText: 'Mastered ★', desc: 'Dominant index curves into a small hook resting over non-dominant flat palm.', accLabel: 'Accuracy Score', accVal: 95, accColor: 'blue' },
+        { id: 'alpha-s', img: './assets/img/signs/alpha-s.jpg', title: 'Letter S', devanagari: 'अक्षर एस', category: 'alpha', hand: 'two', icon: '🪝', status: 'practicing', statusText: 'Practicing 79%', desc: 'Little fingers of both hands hook together and lock firmly.', accLabel: 'Pinky Interlock', accVal: 79, accColor: 'orange' },
+        { id: 'alpha-t', img: './assets/img/signs/alpha-t.jpg', title: 'Letter T', devanagari: 'अक्षर टी', category: 'alpha', hand: 'two', icon: '🔨', status: 'mastered', statusText: 'Mastered ★', desc: 'Dominant index finger placed horizontally across the edge of non-dominant palm.', accLabel: 'T-Formation', accVal: 91, accColor: 'blue' },
+        { id: 'alpha-u', img: './assets/img/signs/alpha-u.jpg', title: 'Letter U', devanagari: 'अक्षर यू', category: 'alpha', hand: 'two', icon: '✌️', status: 'mastered', statusText: 'Mastered ★', desc: 'Dominant index points to ring finger on flat non-dominant palm.', accLabel: 'Target Accuracy', accVal: 97, accColor: 'blue' },
+        { id: 'alpha-v', img: './assets/img/signs/alpha-v.jpg', title: 'Letter V', devanagari: 'अक्षर वी', category: 'alpha', hand: 'two', icon: '✌️', status: 'mastered', statusText: 'Mastered ★', desc: 'Dominant index and middle finger form a V shape resting on non-dominant palm.', accLabel: 'Spread Width', accVal: 99, accColor: 'blue' },
+        { id: 'alpha-w', img: './assets/img/signs/alpha-w.jpg', title: 'Letter W', devanagari: 'अक्षर डब्ल्यू', category: 'alpha', hand: 'two', icon: '👐', status: 'practicing', statusText: 'Practicing 86%', desc: 'Both hands interlock fingers at 45-degree angle forming a W ridge.', accLabel: 'Interlock Shape', accVal: 86, accColor: 'orange' },
+        { id: 'alpha-x', img: './assets/img/signs/alpha-x.jpg', title: 'Letter X', devanagari: 'अक्षर एक्स', category: 'alpha', hand: 'two', icon: '✖️', status: 'mastered', statusText: 'Mastered ★', desc: 'Both index fingers crossed at midpoints forming a symmetrical X cross in front of chest.', accLabel: 'Accuracy Score', accVal: 96, accColor: 'blue' },
+        { id: 'alpha-y', img: './assets/img/signs/alpha-y.jpg', title: 'Letter Y', devanagari: 'अक्षर वाई', category: 'alpha', hand: 'two', icon: '🤟', status: 'practicing', statusText: 'Practicing 84%', desc: 'Dominant index finger rests in the V web between thumb and index of non-dominant hand.', accLabel: 'Web Contact', accVal: 84, accColor: 'orange' },
+        { id: 'alpha-z', img: './assets/img/signs/alpha-z.jpg', title: 'Letter Z', devanagari: 'अक्षर ज़ेड', category: 'alpha', hand: 'two', icon: '⚡', status: 'new', statusText: 'New', desc: 'Dominant index finger traces a Z onto the open flat palm of non-dominant hand.', accLabel: 'Status', accVal: 0, accColor: 'blue' },
+
+        // ================= NUMBERS (10) =================
+        { id: 'num-1', img: './assets/img/signs/num-1.jpg', title: 'Number 1', devanagari: '१ (एक)', category: 'numbers', hand: 'one', icon: '☝️', status: 'mastered', statusText: 'Mastered ★', desc: 'Index finger extended upright with palm facing inward toward body.', accLabel: 'Accuracy Score', accVal: 100, accColor: 'blue' },
+        { id: 'num-2', img: './assets/img/signs/num-2.jpg', title: 'Number 2', devanagari: '२ (दो)', category: 'numbers', hand: 'one', icon: '✌️', status: 'mastered', statusText: 'Mastered ★', desc: 'Index and middle fingers extended upwards in V shape.', accLabel: 'Accuracy Score', accVal: 98, accColor: 'blue' },
+        { id: 'num-3', img: './assets/img/signs/num-3.jpg', title: 'Number 3', devanagari: '३ (तीन)', category: 'numbers', hand: 'one', icon: '🤟', status: 'mastered', statusText: 'Mastered ★', desc: 'Thumb, index, and middle fingers extended outward.', accLabel: 'Accuracy Score', accVal: 94, accColor: 'blue' },
+        { id: 'num-4', img: './assets/img/signs/num-4.jpg', title: 'Number 4', devanagari: '४ (चार)', category: 'numbers', hand: 'one', icon: '🖖', status: 'mastered', statusText: 'Mastered ★', desc: 'Four fingers extended upwards with thumb folded across palm.', accLabel: 'Accuracy Score', accVal: 95, accColor: 'blue' },
+        { id: 'num-5', img: './assets/img/signs/num-5.jpg', title: 'Number 5', devanagari: '५ (पाँच)', category: 'numbers', hand: 'one', icon: '🖐️', status: 'mastered', statusText: 'Mastered ★', desc: 'All five fingers spread open facing forward toward camera.', accLabel: 'Accuracy Score', accVal: 99, accColor: 'blue' },
+        { id: 'num-6', img: './assets/img/signs/num-6.jpg', title: 'Number 6', devanagari: '६ (छह)', category: 'numbers', hand: 'two', icon: '🖐️☝️', status: 'practicing', statusText: 'Practicing 89%', desc: 'Open 5-hand on non-dominant with dominant index pointing into palm.', accLabel: 'Hand Contact', accVal: 89, accColor: 'orange' },
+        { id: 'num-7', img: './assets/img/signs/num-7.jpg', title: 'Number 7', devanagari: '७ (सात)', category: 'numbers', hand: 'two', icon: '🖐️✌️', status: 'practicing', statusText: 'Practicing 84%', desc: 'Open 5-hand on non-dominant with two dominant fingers placed onto palm.', accLabel: 'Finger Position', accVal: 84, accColor: 'orange' },
+        { id: 'num-8', img: './assets/img/signs/num-8.jpg', title: 'Number 8', devanagari: '८ (आठ)', category: 'numbers', hand: 'two', icon: '🖐️🤟', status: 'practicing', statusText: 'Practicing 81%', desc: 'Open 5-hand on non-dominant with three dominant fingers placed onto palm.', accLabel: 'Alignment', accVal: 81, accColor: 'orange' },
+        { id: 'num-9', img: './assets/img/signs/num-9.jpg', title: 'Number 9', devanagari: '९ (नौ)', category: 'numbers', hand: 'two', icon: '🖐️🖖', status: 'new', statusText: 'New', desc: 'Open 5-hand on non-dominant with four dominant fingers placed onto palm.', accLabel: 'Status', accVal: 0, accColor: 'blue' },
+        { id: 'num-10', img: './assets/img/signs/num-10.jpg', title: 'Number 10', devanagari: '१० (दस)', category: 'numbers', hand: 'two', icon: '👐', status: 'mastered', statusText: 'Mastered ★', desc: 'Both open 5-hands held up showing all 10 fingers with a subtle outward pulse.', accLabel: 'Accuracy Score', accVal: 96, accColor: 'blue' },
+
+        // ================= GREETINGS (15) =================
+        { id: 'greet-namaste', img: './assets/img/signs/greet-namaste.jpg', title: 'Namaste', devanagari: 'नमस्ते', category: 'greet', hand: 'two', icon: '🙏', status: 'mastered', statusText: 'Mastered ★', desc: 'Flat palms pressed together along chest midline with gentle forward head tilt.', accLabel: 'Accuracy Score', accVal: 96, accColor: 'blue' },
+        { id: 'greet-dhanyavaad', img: './assets/img/signs/greet-dhanyavaad.jpg', title: 'Dhanyavaad (Thank You)', devanagari: 'धन्यवाद', category: 'greet', hand: 'one', icon: '🙌', status: 'mastered', statusText: 'Mastered ★', desc: 'Fingertips touch the chin then glide outward smoothly toward recipient.', accLabel: 'Accuracy Score', accVal: 92, accColor: 'blue' },
+        { id: 'greet-goodmorning', img: './assets/img/signs/greet-goodmorning.jpg', title: 'Good Morning', devanagari: 'शुभ प्रभात', category: 'greet', hand: 'two', icon: '🌅', status: 'practicing', statusText: 'Practicing 88%', desc: 'Sign "Good" followed by dominant hand rising like the rising sun from behind arm.', accLabel: 'Rise Arc', accVal: 88, accColor: 'orange' },
+        { id: 'greet-goodafternoon', img: './assets/img/signs/greet-goodafternoon.jpg', title: 'Good Afternoon', devanagari: 'शुभ दोपहर', category: 'greet', hand: 'two', icon: '☀️', status: 'practicing', statusText: 'Practicing 82%', desc: 'Sign "Good" followed by forearm held perpendicular upright signifying midday sun.', accLabel: 'Forearm Posture', accVal: 82, accColor: 'orange' },
+        { id: 'greet-goodevening', img: './assets/img/signs/greet-goodevening.jpg', title: 'Good Evening', devanagari: 'शुभ संध्या', category: 'greet', hand: 'two', icon: '🌇', status: 'mastered', statusText: 'Mastered ★', desc: 'Sign "Good" followed by curved hand descending downward across the horizon.', accLabel: 'Descent Arc', accVal: 93, accColor: 'blue' },
+        { id: 'greet-goodnight', img: './assets/img/signs/greet-goodnight.jpg', title: 'Good Night', devanagari: 'शुभ रात्रि', category: 'greet', hand: 'two', icon: '🌙', status: 'mastered', statusText: 'Mastered ★', desc: 'Sign "Good" followed by cupped hands sliding across each other indicating darkness.', accLabel: 'Accuracy Score', accVal: 95, accColor: 'blue' },
+        { id: 'greet-welcome', img: './assets/img/signs/greet-welcome.jpg', title: 'Welcome (Swagatam)', devanagari: 'स्वागतम्', category: 'greet', hand: 'two', icon: '🤝', status: 'mastered', statusText: 'Mastered ★', desc: 'Both open palms facing up draw inwards toward the body in an inviting motion.', accLabel: 'Accuracy Score', accVal: 97, accColor: 'blue' },
+        { id: 'greet-hello', img: './assets/img/signs/greet-hello.jpg', title: 'Hello / Hi', devanagari: 'हेलो', category: 'greet', hand: 'one', icon: '👋', status: 'mastered', statusText: 'Mastered ★', desc: 'Open hand near temple waves outward with friendly facial expression.', accLabel: 'Accuracy Score', accVal: 99, accColor: 'blue' },
+        { id: 'greet-goodbye', img: './assets/img/signs/greet-goodbye.jpg', title: 'Goodbye / Alvida', devanagari: 'अलविदा', category: 'greet', hand: 'one', icon: '👋', status: 'mastered', statusText: 'Mastered ★', desc: 'Open palm facing recipient flexes fingers down and up smoothly in farewell wave.', accLabel: 'Accuracy Score', accVal: 96, accColor: 'blue' },
+        { id: 'greet-nicetomeet', img: './assets/img/signs/greet-nicetomeet.jpg', title: 'Nice to Meet You', devanagari: 'आपसे मिलकर खुशी हुई', category: 'greet', hand: 'two', icon: '✨', status: 'practicing', statusText: 'Practicing 76%', desc: 'Sign "Meet" (index fingers approach each other) combined with "Happy" chest swipe.', accLabel: 'Sequence Flow', accVal: 76, accColor: 'orange' },
+        { id: 'greet-please', img: './assets/img/signs/greet-please.jpg', title: 'Please (Kripaya)', devanagari: 'कृपया', category: 'greet', hand: 'one', icon: '🤲', status: 'mastered', statusText: 'Mastered ★', desc: 'Open flat palm rubs in a gentle clockwise circle over center of chest.', accLabel: 'Accuracy Score', accVal: 94, accColor: 'blue' },
+        { id: 'greet-sorry', img: './assets/img/signs/greet-sorry.jpg', title: 'Sorry / Maaf Kijiye', devanagari: 'माफ़ कीजिये', category: 'greet', hand: 'one', icon: '🙇', status: 'mastered', statusText: 'Mastered ★', desc: 'Closed fist rubs circular motion on chest with apologetic expression.', accLabel: 'Chest Contact', accVal: 91, accColor: 'blue' },
+        { id: 'greet-welcomeback', img: './assets/img/signs/greet-welcomeback.jpg', title: 'Welcome Back', devanagari: 'पुनः स्वागत है', category: 'greet', hand: 'two', icon: '🏠', status: 'new', statusText: 'New', desc: 'Sign "Again" followed by welcoming inward double-palm embrace motion.', accLabel: 'Status', accVal: 0, accColor: 'blue' },
+        { id: 'greet-congrats', img: './assets/img/signs/greet-congrats.jpg', title: 'Congratulations', devanagari: 'बधाई हो', category: 'greet', hand: 'two', icon: '🎉', status: 'practicing', statusText: 'Practicing 83%', desc: 'Both hands raised up twisting wrists enthusiastically in celebratory motion.', accLabel: 'Twist Symmetry', accVal: 83, accColor: 'orange' },
+        { id: 'greet-takecare', img: './assets/img/signs/greet-takecare.jpg', title: 'Take Care', devanagari: 'ख्याल रखना', category: 'greet', hand: 'two', icon: '🛡️', status: 'practicing', statusText: 'Practicing 79%', desc: 'Both K-hands tap gently one above the other in front of the chest twice.', accLabel: 'K-Hand Alignment', accVal: 79, accColor: 'orange' },
+
+        // ================= COMMON WORDS (35) =================
+        { id: 'com-friend', img: './assets/img/signs/com-friend.jpg', title: 'Friend', devanagari: 'मित्र / दोस्त', category: 'common', hand: 'two', icon: '🤝', status: 'mastered', statusText: 'Mastered ★', desc: 'Both index fingers hook together once, switch positions, and link again.', accLabel: 'Accuracy Score', accVal: 95, accColor: 'blue' },
+        { id: 'com-water', img: './assets/img/signs/com-water.jpg', title: 'Water (Paani)', devanagari: 'पानी', category: 'common', hand: 'one', icon: '💧', status: 'mastered', statusText: 'Mastered ★', desc: 'W-handshape index finger taps the lower lip/chin twice.', accLabel: 'Tap Cadence', accVal: 97, accColor: 'blue' },
+        { id: 'com-food', img: './assets/img/signs/com-food.jpg', title: 'Food / Eat', devanagari: 'खाना / भोजन', category: 'common', hand: 'one', icon: '🍲', status: 'mastered', statusText: 'Mastered ★', desc: 'Squished O-hand brings fingertips toward mouth repeatedly.', accLabel: 'Accuracy Score', accVal: 98, accColor: 'blue' },
+        { id: 'com-time', img: './assets/img/signs/com-time.jpg', title: 'Time (Samay)', devanagari: 'समय / वक़्त', category: 'common', hand: 'two', icon: '⏰', status: 'mastered', statusText: 'Mastered ★', desc: 'Dominant index finger taps top of non-dominant wrist where watch is worn.', accLabel: 'Wrist Tap Location', accVal: 99, accColor: 'blue' },
+        { id: 'com-yes', img: './assets/img/signs/com-yes.jpg', title: 'Yes (Haan)', devanagari: 'हाँ', category: 'common', hand: 'one', icon: '👍', status: 'mastered', statusText: 'Mastered ★', desc: 'Closed fist tilts up and down nodding like an affirming head nod.', accLabel: 'Nod Rhythm', accVal: 96, accColor: 'blue' },
+        { id: 'com-no', img: './assets/img/signs/com-no.jpg', title: 'No (Nahi)', devanagari: 'नहीं', category: 'common', hand: 'one', icon: '👎', status: 'mastered', statusText: 'Mastered ★', desc: 'Index and middle fingers snap shut firmly against thumb.', accLabel: 'Snap Speed', accVal: 93, accColor: 'blue' },
+        { id: 'com-happy', img: './assets/img/signs/com-happy.jpg', title: 'Happy (Khush)', devanagari: 'खुश / प्रसन्न', category: 'common', hand: 'two', icon: '😊', status: 'mastered', statusText: 'Mastered ★', desc: 'Open palms brush upward against chest twice accompanied by a broad smile.', accLabel: 'Upward Brush', accVal: 94, accColor: 'blue' },
+        { id: 'com-sad', img: './assets/img/signs/com-sad.jpg', title: 'Sad (Udaas)', devanagari: 'उदास / दुखी', category: 'common', hand: 'one', icon: '😢', status: 'practicing', statusText: 'Practicing 80%', desc: 'Open hand in front of face slowly drops downward with drooping expression.', accLabel: 'Facial Match', accVal: 80, accColor: 'orange' },
+        { id: 'com-home', img: './assets/img/signs/com-home.jpg', title: 'Home (Ghar)', devanagari: 'घर', category: 'common', hand: 'two', icon: '🏠', status: 'mastered', statusText: 'Mastered ★', desc: 'Fingertips of flat hands meet together at an angle forming a roof shape.', accLabel: 'Roof Geometry', accVal: 98, accColor: 'blue' },
+        { id: 'com-school', img: './assets/img/signs/com-school.jpg', title: 'School', devanagari: 'स्कूल / विद्यालय', category: 'common', hand: 'two', icon: '🏫', status: 'practicing', statusText: 'Practicing 86%', desc: 'Dominant palm claps down horizontally onto non-dominant palm twice.', accLabel: 'Clap Timing', accVal: 86, accColor: 'orange' },
+        { id: 'com-work', img: './assets/img/signs/com-work.jpg', title: 'Work / Job', devanagari: 'काम / नौकरी', category: 'common', hand: 'two', icon: '💼', status: 'practicing', statusText: 'Practicing 79%', desc: 'Dominant fist wrist strikes the back of non-dominant fist twice.', accLabel: 'Wrist Strike', accVal: 79, accColor: 'orange' },
+        { id: 'com-book', img: './assets/img/signs/com-book.jpg', title: 'Book (Kitab)', devanagari: 'किताब / पुस्तक', category: 'common', hand: 'two', icon: '📖', status: 'mastered', statusText: 'Mastered ★', desc: 'Flat palms pressed together open outward like opening a book.', accLabel: 'Book Opening Arc', accVal: 97, accColor: 'blue' },
+        { id: 'com-money', img: './assets/img/signs/com-money.jpg', title: 'Money (Paise)', devanagari: 'पैसे / धन', category: 'common', hand: 'one', icon: '💰', status: 'mastered', statusText: 'Mastered ★', desc: 'Thumb rubs against tips of index and middle finger horizontally.', accLabel: 'Fingertip Rub', accVal: 95, accColor: 'blue' },
+        { id: 'com-name', img: './assets/img/signs/com-name.jpg', title: 'Name (Naam)', devanagari: 'नाम', category: 'common', hand: 'two', icon: '🏷️', status: 'practicing', statusText: 'Practicing 82%', desc: 'H-handshapes on both hands tap across each other perpendicularly twice.', accLabel: 'H-Hand Crossing', accVal: 82, accColor: 'orange' },
+        { id: 'com-love', img: './assets/img/signs/com-love.jpg', title: 'Love (Pyaar)', devanagari: 'प्यार / प्रेम', category: 'common', hand: 'two', icon: '❤️', status: 'mastered', statusText: 'Mastered ★', desc: 'Both arms cross over chest with fists holding close to heart.', accLabel: 'Chest Compression', accVal: 99, accColor: 'blue' },
+        { id: 'com-teacher', img: './assets/img/signs/com-teacher.jpg', title: 'Teacher (Shikshak)', devanagari: 'शिक्षक / अध्यापिका', category: 'common', hand: 'two', icon: '👨‍🏫', status: 'mastered', statusText: 'Mastered ★', desc: 'Flattened O-hands at temples move forward opening out, then sign person.', accLabel: 'Teaching Flow', accVal: 94, accColor: 'blue' },
+        { id: 'com-student', img: './assets/img/signs/com-student.jpg', title: 'Student (Vidyarthi)', devanagari: 'विद्यार्थी / छात्र', category: 'common', hand: 'two', icon: '🎒', status: 'practicing', statusText: 'Practicing 87%', desc: 'Sign "Learn" (palm to forehead) followed by flat hands dropping down for person marker.', accLabel: 'Accuracy Score', accVal: 87, accColor: 'orange' },
+        { id: 'com-big', img: './assets/img/signs/com-big.jpg', title: 'Big (Bada)', devanagari: 'बड़ा / विशाल', category: 'common', hand: 'two', icon: '🐘', status: 'mastered', statusText: 'Mastered ★', desc: 'Both open L-hands move apart widely with expanded facial expression.', accLabel: 'Expansion Width', accVal: 96, accColor: 'blue' },
+        { id: 'com-small', img: './assets/img/signs/com-small.jpg', title: 'Small (Chhota)', devanagari: 'छोटा / नन्हा', category: 'common', hand: 'two', icon: '🐭', status: 'mastered', statusText: 'Mastered ★', desc: 'Both flat palms move close together facing each other with squinted expression.', accLabel: 'Gap Distance', accVal: 98, accColor: 'blue' },
+        { id: 'com-good', img: './assets/img/signs/com-good.jpg', title: 'Good (Accha)', devanagari: 'अच्छा / बढ़िया', category: 'common', hand: 'two', icon: '👍', status: 'mastered', statusText: 'Mastered ★', desc: 'Fingertips from chin move forward landing smoothly onto flat non-dominant palm.', accLabel: 'Landing Accuracy', accVal: 97, accColor: 'blue' },
+        { id: 'com-bad', img: './assets/img/signs/com-bad.jpg', title: 'Bad (Bura)', devanagari: 'बुरा / ख़राब', category: 'common', hand: 'one', icon: '👎', status: 'practicing', statusText: 'Practicing 81%', desc: 'Fingertips touch chin then flip downward and away abruptly.', accLabel: 'Flip Angle', accVal: 81, accColor: 'orange' },
+        { id: 'com-day', img: './assets/img/signs/com-day.jpg', title: 'Day (Din)', devanagari: 'दिन / दिवस', category: 'common', hand: 'two', icon: '🌞', status: 'mastered', statusText: 'Mastered ★', desc: 'Non-dominant arm horizontal while dominant arm moves down like sun across sky.', accLabel: 'Sun Arc', accVal: 93, accColor: 'blue' },
+        { id: 'com-night', img: './assets/img/signs/com-night.jpg', title: 'Night (Raat)', devanagari: 'रात / रात्रि', category: 'common', hand: 'two', icon: '🌃', status: 'mastered', statusText: 'Mastered ★', desc: 'Bent dominant hand arcs over horizontal wrist indicating sunset into darkness.', accLabel: 'Horizon Cross', accVal: 95, accColor: 'blue' },
+        { id: 'com-sun', img: './assets/img/signs/com-sun.jpg', title: 'Sun (Suraj)', devanagari: 'सूरज / सूर्य', category: 'common', hand: 'one', icon: '☀️', status: 'mastered', statusText: 'Mastered ★', desc: 'Index finger traces a small circle high in the air then opens out like rays.', accLabel: 'Ray Bloom', accVal: 96, accColor: 'blue' },
+        { id: 'com-moon', img: './assets/img/signs/com-moon.jpg', title: 'Moon (Chaand)', devanagari: 'चाँद / चंद्रमा', category: 'common', hand: 'one', icon: '🌙', status: 'mastered', statusText: 'Mastered ★', desc: 'C-handshape held high near eye tracing a crescent moon shape.', accLabel: 'Crescent Contour', accVal: 97, accColor: 'blue' },
+        { id: 'com-mother', img: './assets/img/signs/com-mother.jpg', title: 'Mother (Maa)', devanagari: 'माँ / माताजी', category: 'common', hand: 'one', icon: '👩', status: 'mastered', statusText: 'Mastered ★', desc: 'Thumb of open 5-hand taps the chin twice with a warm smile.', accLabel: 'Chin Tap', accVal: 99, accColor: 'blue' },
+        { id: 'com-father', img: './assets/img/signs/com-father.jpg', title: 'Father (Pita)', devanagari: 'पिता / बाबूजी', category: 'common', hand: 'one', icon: '👨', status: 'mastered', statusText: 'Mastered ★', desc: 'Thumb of open 5-hand taps the forehead twice.', accLabel: 'Forehead Tap', accVal: 98, accColor: 'blue' },
+        { id: 'com-brother', img: './assets/img/signs/com-brother.jpg', title: 'Brother (Bhai)', devanagari: 'भाई / भ्राता', category: 'common', hand: 'two', icon: '👦', status: 'practicing', statusText: 'Practicing 86%', desc: 'Sign "Boy" (cap bill on forehead) followed by index fingers rubbing parallel.', accLabel: 'Compound Flow', accVal: 86, accColor: 'orange' },
+        { id: 'com-sister', img: './assets/img/signs/com-sister.jpg', title: 'Sister (Behan)', devanagari: 'बहन / दीदी', category: 'common', hand: 'two', icon: '👧', status: 'practicing', statusText: 'Practicing 88%', desc: 'Sign "Girl" (thumb rubs jawline) followed by index fingers meeting parallel.', accLabel: 'Jawline Glide', accVal: 88, accColor: 'orange' },
+        { id: 'com-tea', img: './assets/img/signs/com-tea.jpg', title: 'Tea / Chai', devanagari: 'चाय', category: 'common', hand: 'two', icon: '☕', status: 'mastered', statusText: 'Mastered ★', desc: 'F-hand stirs circular inside O-hand circle simulating dipping tea.', accLabel: 'Stirring Rhythm', accVal: 95, accColor: 'blue' },
+        { id: 'com-coffee', img: './assets/img/signs/com-coffee.jpg', title: 'Coffee', devanagari: 'कॉफ़ी', category: 'common', hand: 'two', icon: '☕', status: 'new', statusText: 'New', desc: 'Dominant fist rotates in circles above stationary fist grinding coffee beans.', accLabel: 'Status', accVal: 0, accColor: 'blue' },
+        { id: 'com-city', img: './assets/img/signs/com-city.jpg', title: 'City (Shahar)', devanagari: 'शहर / नगर', category: 'common', hand: 'two', icon: '🏙️', status: 'practicing', statusText: 'Practicing 79%', desc: 'Flat hands tap tips together at various points simulating tall rooftops.', accLabel: 'Roof Taps', accVal: 79, accColor: 'orange' },
+        { id: 'com-village', img: './assets/img/signs/com-village.jpg', title: 'Village (Gaon)', devanagari: 'गाँव / ग्राम', category: 'common', hand: 'two', icon: '🌾', status: 'new', statusText: 'New', desc: 'V-hands open outward softly signifying open countryside fields.', accLabel: 'Status', accVal: 0, accColor: 'blue' },
+        { id: 'com-car', img: './assets/img/signs/com-car.jpg', title: 'Car / Vehicle', devanagari: 'गाड़ी / कार', category: 'common', hand: 'two', icon: '🚗', status: 'mastered', statusText: 'Mastered ★', desc: 'Both fists grip imaginary steering wheel and steer left and right.', accLabel: 'Wheel Steering', accVal: 98, accColor: 'blue' },
+        { id: 'com-phone', img: './assets/img/signs/com-phone.jpg', title: 'Phone (Mobile)', devanagari: 'फ़ोन / मोबाइल', category: 'common', hand: 'one', icon: '📱', status: 'mastered', statusText: 'Mastered ★', desc: 'Y-hand thumb held to ear and pinky to mouth in classic phone pose.', accLabel: 'Phone Alignment', accVal: 99, accColor: 'blue' },
+
+        // ================= DAILY CONVERSATION (24) =================
+        { id: 'daily-family', img: './assets/img/signs/daily-family.jpg', title: 'Family', devanagari: 'परिवार', category: 'daily', hand: 'two', icon: '👪', status: 'mastered', statusText: 'Mastered ★', desc: 'Both hands form open arcs starting from center, drawing an enclosed circle outwards.', accLabel: 'Enclosure Shape', accVal: 94, accColor: 'blue' },
+        { id: 'daily-howareyou', img: './assets/img/signs/daily-howareyou.jpg', title: 'How are you?', devanagari: 'आप कैसे हैं?', category: 'daily', hand: 'two', icon: '❓', status: 'mastered', statusText: 'Mastered ★', desc: 'Both hands curved against chest rotate outward into open palms with inquiring expression.', accLabel: 'Rotation Angle', accVal: 92, accColor: 'blue' },
+        { id: 'daily-wherego', img: './assets/img/signs/daily-wherego.jpg', title: 'Where are you going?', devanagari: 'आप कहाँ जा रहे हैं?', category: 'daily', hand: 'two', icon: '🧭', status: 'practicing', statusText: 'Practicing 77%', desc: 'Index fingers point forward while hands sway left to right with raised eyebrows.', accLabel: 'Sway Symmetry', accVal: 77, accColor: 'orange' },
+        { id: 'daily-whathappened', img: './assets/img/signs/daily-whathappened.jpg', title: 'What happened?', devanagari: 'क्या हुआ?', category: 'daily', hand: 'two', icon: '🤔', status: 'practicing', statusText: 'Practicing 85%', desc: 'Open palms facing upward flip over twice quickly with curious facial query.', accLabel: 'Flip Speed', accVal: 85, accColor: 'orange' },
+        { id: 'daily-understand', img: './assets/img/signs/daily-understand.jpg', title: 'I Understand', devanagari: 'मैं समझ गया', category: 'daily', hand: 'one', icon: '💡', status: 'mastered', statusText: 'Mastered ★', desc: 'Fist near forehead opens index finger flicking upward like an idea lighting up.', accLabel: 'Flick Extension', accVal: 95, accColor: 'blue' },
+        { id: 'daily-dontknow', img: './assets/img/signs/daily-dontknow.jpg', title: "I Don't Know", devanagari: 'मुझे नहीं पता', category: 'daily', hand: 'one', icon: '🤷', status: 'mastered', statusText: 'Mastered ★', desc: 'Fingertips touch temple and flick outwards accompanied by shoulder shrug.', accLabel: 'Flick & Shrug', accVal: 91, accColor: 'blue' },
+        { id: 'daily-seeyou', img: './assets/img/signs/daily-seeyou.jpg', title: 'See You Later', devanagari: 'फिर मिलेंगे', category: 'daily', hand: 'two', icon: '👀', status: 'practicing', statusText: 'Practicing 83%', desc: 'V-hand points from eyes forward, then dominant hand transitions into an L-sign.', accLabel: 'Transition Flow', accVal: 83, accColor: 'orange' },
+        { id: 'daily-learn', img: './assets/img/signs/daily-learn.jpg', title: 'I am Learning ISL', devanagari: 'मैं ISL सीख रहा हूँ', category: 'daily', hand: 'two', icon: '🎓', status: 'practicing', statusText: 'Practicing 80%', desc: 'Dominant fingertips grasp information from flat palm and place onto forehead.', accLabel: 'Grasp & Transfer', accVal: 80, accColor: 'orange' },
+        { id: 'daily-whatname', img: './assets/img/signs/daily-whatname.jpg', title: 'What is your name?', devanagari: 'आपका नाम क्या है?', category: 'daily', hand: 'two', icon: '📝', status: 'mastered', statusText: 'Mastered ★', desc: 'Point to person, sign Name (cross H-hands), followed by palms open questioning shrug.', accLabel: 'Question Tone', accVal: 93, accColor: 'blue' },
+        { id: 'daily-niceday', img: './assets/img/signs/daily-niceday.jpg', title: 'Have a Nice Day', devanagari: 'आपका दिन शुभ हो', category: 'daily', hand: 'two', icon: '☀️', status: 'mastered', statusText: 'Mastered ★', desc: 'Sign "Good" + "Day" followed by warm open palm wave.', accLabel: 'Smooth Linkage', accVal: 96, accColor: 'blue' },
+        { id: 'daily-hungry', img: './assets/img/signs/daily-hungry.jpg', title: 'I am Hungry', devanagari: 'मुझे भूख लगी है', category: 'daily', hand: 'one', icon: '🍽️', status: 'mastered', statusText: 'Mastered ★', desc: 'C-hand moves downward along chest midline from throat to stomach.', accLabel: 'Downward Glide', accVal: 94, accColor: 'blue' },
+        { id: 'daily-thirsty', img: './assets/img/signs/daily-thirsty.jpg', title: 'I am Thirsty', devanagari: 'मुझे प्यास लगी है', category: 'daily', hand: 'one', icon: '🥤', status: 'practicing', statusText: 'Practicing 82%', desc: 'Index finger traces down center of throat with dry throat expression.', accLabel: 'Throat Trace', accVal: 82, accColor: 'orange' },
+        { id: 'daily-washroom', img: './assets/img/signs/daily-washroom.jpg', title: 'Where is Washroom?', devanagari: 'शौचालय कहाँ है?', category: 'daily', hand: 'one', icon: '🚻', status: 'mastered', statusText: 'Mastered ★', desc: 'T-handshape shakes side to side gently with questioning facial query.', accLabel: 'T-Hand Shake', accVal: 97, accColor: 'blue' },
+        { id: 'daily-letsgotogether', img: './assets/img/signs/daily-letsgotogether.jpg', title: "Let's Go", devanagari: 'चलो चलें', category: 'daily', hand: 'two', icon: '🚶', status: 'mastered', statusText: 'Mastered ★', desc: 'Both index fingers point forward and arc forward in walking sync.', accLabel: 'Forward Motion', accVal: 95, accColor: 'blue' },
+        { id: 'daily-stophere', img: './assets/img/signs/daily-stophere.jpg', title: 'Stop Here', devanagari: 'यहाँ रुकिए', category: 'daily', hand: 'two', icon: '🛑', status: 'mastered', statusText: 'Mastered ★', desc: 'Dominant open palm chops down firmly onto flat non-dominant palm.', accLabel: 'Chop Precision', accVal: 98, accColor: 'blue' },
+        { id: 'daily-waitmoment', img: './assets/img/signs/daily-waitmoment.jpg', title: 'Wait a Moment', devanagari: 'एक पल रुकिए', category: 'daily', hand: 'one', icon: '⏳', status: 'mastered', statusText: 'Mastered ★', desc: 'Index finger points up with palm facing forward holding still.', accLabel: 'Stillness Hold', accVal: 99, accColor: 'blue' },
+        { id: 'daily-iamfine', img: './assets/img/signs/daily-iamfine.jpg', title: 'I am Fine / All Good', devanagari: 'मैं ठीक हूँ', category: 'daily', hand: 'one', icon: '👌', status: 'mastered', statusText: 'Mastered ★', desc: 'Thumb of open 5-hand taps chest with head nodding cheerfully.', accLabel: 'Nod Alignment', accVal: 97, accColor: 'blue' },
+        { id: 'daily-thankyoumuch', img: './assets/img/signs/daily-thankyoumuch.jpg', title: 'Thank You Very Much', devanagari: 'बहुत बहुत धन्यवाद', category: 'daily', hand: 'two', icon: '🌟', status: 'mastered', statusText: 'Mastered ★', desc: 'Both hands touch chin and sweep outward widely with deep bow.', accLabel: 'Two-Hand Sweep', accVal: 95, accColor: 'blue' },
+        { id: 'daily-goodjourney', img: './assets/img/signs/daily-goodjourney.jpg', title: 'Have a Safe Journey', devanagari: 'शुभ यात्रा', category: 'daily', hand: 'two', icon: '✈️', status: 'practicing', statusText: 'Practicing 79%', desc: 'Sign "Good" + "Travel" (curved index/middle finger moves forward smoothly).', accLabel: 'Travel Arc', accVal: 79, accColor: 'orange' },
+        { id: 'daily-callme', img: './assets/img/signs/daily-callme.jpg', title: 'Call Me Later', devanagari: 'मुझे फ़ोन करो', category: 'daily', hand: 'one', icon: '📞', status: 'mastered', statusText: 'Mastered ★', desc: 'Y-handshape points from caller toward recipient, then back to own ear.', accLabel: 'Directionality', accVal: 96, accColor: 'blue' },
+        { id: 'daily-helpmeplz', img: './assets/img/signs/daily-helpmeplz.jpg', title: 'Please Help Me', devanagari: 'कृपया मेरी मदद करें', category: 'daily', hand: 'two', icon: '🤝', status: 'mastered', statusText: 'Mastered ★', desc: 'Fist on palm moves inward toward chest politely with please face.', accLabel: 'Inward Motion', accVal: 91, accColor: 'blue' },
+        { id: 'daily-whattime', img: './assets/img/signs/daily-whattime.jpg', title: 'What is the Time?', devanagari: 'समय क्या हुआ है?', category: 'daily', hand: 'two', icon: '⌚', status: 'mastered', statusText: 'Mastered ★', desc: 'Tap watch wrist twice followed by raising both palms in question gesture.', accLabel: 'Wrist Tap & Query', accVal: 98, accColor: 'blue' },
+        { id: 'daily-howmuch', img: './assets/img/signs/daily-howmuch.jpg', title: 'How Much Cost?', devanagari: 'यह कितने का है?', category: 'daily', hand: 'two', icon: '🏷️', status: 'practicing', statusText: 'Practicing 84%', desc: 'Curved hands facing up open fingers outward like counting coins with query face.', accLabel: 'Coin Count Flutter', accVal: 84, accColor: 'orange' },
+        { id: 'daily-iagree', img: './assets/img/signs/daily-iagree.jpg', title: 'I Agree with You', devanagari: 'मैं सहमत हूँ', category: 'daily', hand: 'two', icon: '🤝', status: 'mastered', statusText: 'Mastered ★', desc: 'Index fingers from both sides move together parallel and point forward.', accLabel: 'Parallel Lock', accVal: 93, accColor: 'blue' },
+
+        // ================= EMERGENCY SIGNS (10) =================
+        { id: 'emg-help', img: './assets/img/signs/emg-help.jpg', title: 'Help (Madad)', devanagari: 'सहायता / मदद', category: 'emergency', hand: 'two', icon: '🆘', status: 'practicing', statusText: 'Practicing 60%', desc: 'Place closed fist thumb-up onto flat non-dominant palm, then lift both hands upward in unison.', accLabel: 'Upward Trajectory', accVal: 60, accColor: 'orange' },
+        { id: 'emg-doctor', img: './assets/img/signs/emg-doctor.jpg', title: 'Doctor', devanagari: 'डॉक्टर / चिकित्सक', category: 'emergency', hand: 'two', icon: '👨‍⚕️', status: 'mastered', statusText: 'Mastered ★', desc: 'M-fingertips tap the pulse area of non-dominant upturned wrist repeatedly.', accLabel: 'Pulse Tap Location', accVal: 96, accColor: 'blue' },
+        { id: 'emg-police', img: './assets/img/signs/emg-police.jpg', title: 'Police', devanagari: 'पुलिस', category: 'emergency', hand: 'one', icon: '👮', status: 'mastered', statusText: 'Mastered ★', desc: 'C-handshape taps over the left chest where a police badge sits.', accLabel: 'Badge Location', accVal: 97, accColor: 'blue' },
+        { id: 'emg-hospital', img: './assets/img/signs/emg-hospital.jpg', title: 'Hospital', devanagari: 'अस्पताल', category: 'emergency', hand: 'two', icon: '🏥', status: 'mastered', statusText: 'Mastered ★', desc: 'Index and middle fingers trace a cross on the non-dominant upper arm.', accLabel: 'Cross Geometry', accVal: 93, accColor: 'blue' },
+        { id: 'emg-danger', img: './assets/img/signs/emg-danger.jpg', title: 'Danger (Khatra)', devanagari: 'खतरा / संकट', category: 'emergency', hand: 'two', icon: '⚠️', status: 'practicing', statusText: 'Practicing 85%', desc: 'Both hands claw downward forcefully with intense urgent expression.', accLabel: 'Claw Speed', accVal: 85, accColor: 'orange' },
+        { id: 'emg-fire', img: './assets/img/signs/emg-fire.jpg', title: 'Fire (Aag)', devanagari: 'आग', category: 'emergency', hand: 'two', icon: '🔥', status: 'mastered', statusText: 'Mastered ★', desc: 'Both open hands flutter fingers rapidly while rising upward like flames.', accLabel: 'Flame Flutter', accVal: 94, accColor: 'blue' },
+        { id: 'emg-pain', img: './assets/img/signs/emg-pain.jpg', title: 'Pain / Hurt (Dard)', devanagari: 'दर्द / पीड़ा', category: 'emergency', hand: 'two', icon: '🩹', status: 'practicing', statusText: 'Practicing 88%', desc: 'Both index fingers point toward each other and twist sharply over location of pain.', accLabel: 'Twist Timing', accVal: 88, accColor: 'orange' },
+        { id: 'emg-medicine', img: './assets/img/signs/emg-medicine.jpg', title: 'Medicine (Dawa)', devanagari: 'दवा / औषधि', category: 'emergency', hand: 'two', icon: '💊', status: 'mastered', statusText: 'Mastered ★', desc: 'Middle finger rocks inside open non-dominant palm simulating mortar pestle grind.', accLabel: 'Mortar Grind', accVal: 92, accColor: 'blue' },
+        { id: 'emg-ambulance', img: './assets/img/signs/emg-ambulance.jpg', title: 'Ambulance', devanagari: 'एम्बुलेंस', category: 'emergency', hand: 'one', icon: '🚑', status: 'mastered', statusText: 'Mastered ★', desc: 'Hand overhead opens and closes rhythmically imitating revolving beacon light.', accLabel: 'Light Flash Rhythm', accVal: 95, accColor: 'blue' },
+        { id: 'emg-accident', img: './assets/img/signs/emg-accident.jpg', title: 'Accident (Haadsa)', devanagari: 'दुर्घटना', category: 'emergency', hand: 'two', icon: '💥', status: 'practicing', statusText: 'Practicing 78%', desc: 'Both fists crash together aggressively in center view.', accLabel: 'Impact Motion', accVal: 78, accColor: 'orange' }
+      ];
+
+      let currentTab = 'all';
+      let currentHand = 'all';
+      let searchQuery = '';
+
+      function renderSigns() {
+        const container = document.getElementById('sign-cards-container');
+        if (!container) return;
+
+        const filtered = signsData.filter(item => {
+          const matchTab = (currentTab === 'all' || item.category === currentTab);
+          const matchHand = (currentHand === 'all' || item.hand === currentHand);
+          const matchSearch = !searchQuery || 
+            item.title.toLowerCase().includes(searchQuery) || 
+            item.devanagari.toLowerCase().includes(searchQuery) ||
+            item.desc.toLowerCase().includes(searchQuery);
+          return matchTab && matchHand && matchSearch;
         });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: var(--surface); border: 1px dashed var(--border-2); border-radius: var(--radius);">
+              <div style="font-size: 40px; margin-bottom: 12px;">🔍</div>
+              <h3 style="font-size: 18px; margin-bottom: 6px;">No signs found</h3>
+              <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">Try adjusting your search terms or filter selections.</p>
+              <button class="btn btn--secondary btn--sm" onclick="resetFilters()">Reset All Filters</button>
+            </div>
+          `;
+          return;
+        }
+
+        const catLabels = { alpha: 'Alphabet', numbers: 'Numbers', greet: 'Greetings', common: 'Common', daily: 'Daily', emergency: 'Emergency' };
+
+        container.innerHTML = filtered.map(item => {
+          const handTag = item.hand === 'one' ? '1-Hand' : 'Two-Handed';
+          const catTag = catLabels[item.category] || 'General';
+          const statusClass = item.status === 'mastered' ? 'status--mastered' : (item.status === 'practicing' ? 'status--practicing' : 'status--new');
+          const accClass = item.accColor === 'blue' ? 'acc-val--blue' : 'acc-val--orange';
+          const fillClass = item.accColor === 'blue' ? 'acc-fill--blue' : 'acc-fill--orange';
+          const valText = item.accVal > 0 ? (item.accVal + '% ' + (item.status === 'mastered' ? 'Confirmed' : 'Accuracy')) : 'Not Attempted Yet';
+
+          return `
+            <div class="sign-card" data-category="${item.category}" data-hand="${item.hand}" onclick="openYtVideo('${item.title.toLowerCase()}','${item.title} in Indian Sign Language','${(item.desc||'').replace(/'/g, "\\'")}')">
+              <div class="sign-card-img">
+                <img src="${item.img || ('./assets/img/signs/' + item.id + '.jpg')}" alt="${item.title} in Indian Sign Language" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+                <div class="sign-card-fallback" style="display:none;font-size:56px;align-items:center;justify-content:center;width:100%;height:100%;">${item.icon}</div>
+                <div class="sign-card-tags">
+                  <span class="sign-card-tag">${catTag}</span>
+                  <span class="sign-card-tag">${handTag}</span>
+                </div>
+                <span class="sign-card-status ${statusClass}">${item.statusText}</span>
+              </div>
+              <div class="sign-card-body">
+                <div class="sign-card-title">
+                  <h3>${item.title}</h3>
+                  <span class="sign-devanagari" ${item.category === 'emergency' ? 'style="color:var(--orange);"' : ''}>${item.devanagari}</span>
+                </div>
+                <p class="sign-card-desc">${item.desc}</p>
+                <div class="sign-accuracy">
+                  <span>${item.accLabel}</span>
+                  <span class="acc-val ${item.accVal > 0 ? accClass : ''}" ${item.accVal === 0 ? 'style="color:var(--muted);"' : ''}>${valText}</span>
+                </div>
+                <div class="acc-bar"><div class="acc-fill ${  fillClass}" style="width:${item.accVal}%"></div></div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                  <button class="btn btn--secondary btn--sm" onclick="event.stopPropagation(); openYtVideo('${item.title.toLowerCase()}','${item.title} in Indian Sign Language','${(item.desc||'').replace(/'/g, "\\'")}')">▶ Video</button>
+                  <a href="${item.img || ('./assets/img/signs/' + item.id + '.jpg')}" target="_blank" rel="noopener" class="btn btn--secondary btn--sm" onclick="event.stopPropagation()">⌕ Browse image</a>
+                  <a href="./app.html" class="btn btn--primary btn--sm" onclick="event.stopPropagation()">📷 Practice</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function switchTab(tab, el) {
+        currentTab = tab;
+        searchQuery = '';
+        const searchInput = document.getElementById('sign-search');
+        if (searchInput) searchInput.value = '';
+        document.querySelectorAll('.learn-tab').forEach(t => t.classList.remove('active'));
+        if (el) el.classList.add('active');
+        renderSigns();
+      }
+
+      function filterHand(hand, el) {
+        currentHand = hand;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        if (el) el.classList.add('active');
+        renderSigns();
+      }
+
+      function resetFilters() {
+        currentTab = 'all';
+        currentHand = 'all';
+        searchQuery = '';
+        const searchInput = document.getElementById('sign-search');
+        if (searchInput) searchInput.value = '';
+        document.querySelectorAll('.learn-tab').forEach((t, idx) => {
+          t.classList.toggle('active', idx === 0);
+        });
+        document.querySelectorAll('.filter-btn').forEach((b, idx) => {
+          b.classList.toggle('active', idx === 0);
+        });
+        renderSigns();
+      }
+
+      // Search filter
+      const searchInput = document.getElementById('sign-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', function() {
+          searchQuery = this.value.trim().toLowerCase();
+          renderSigns();
+        });
+      }
+
+      // Initial Render
+      document.addEventListener('DOMContentLoaded', () => {
+        renderSigns();
       });
+      renderSigns();
     </script>
+    <!-- ===== DAILY QUIZ MODAL ===== -->
+    <div id="quizModalOverlay" class="test-modal-overlay" onclick="if(event.target===this)closeQuizModal()">
+      <div class="test-modal">
+        <div class="test-modal-header">
+          <h3><span>📋</span> Daily ISL Skill Challenge</h3>
+          <button class="cp-modal-close" onclick="closeQuizModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="test-modal-body" style="text-align:left;">
+          <div style="background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:18px;">
+            <span style="font-size:12px;font-weight:700;color:var(--blue-dark);text-transform:uppercase;">Question 1 of 3</span>
+            <h4 style="margin:4px 0 0;font-size:16px;">Which sign uses both hands with curved index fingers interlocked?</h4>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+            <button class="btn btn--secondary" style="justify-content:flex-start;text-align:left;" onclick="selectQuizAnswer(this, false)">A. Namaste (Greeting)</button>
+            <button class="btn btn--secondary" style="justify-content:flex-start;text-align:left;" onclick="selectQuizAnswer(this, true)">B. Mitra (Friend)</button>
+            <button class="btn btn--secondary" style="justify-content:flex-start;text-align:left;" onclick="selectQuizAnswer(this, false)">C. Dhanyavaad (Thank You)</button>
+            <button class="btn btn--secondary" style="justify-content:flex-start;text-align:left;" onclick="selectQuizAnswer(this, false)">D. Madad (Help)</button>
+          </div>
+          <p id="quizFeedback" style="font-size:13.5px;font-weight:600;display:none;"></p>
+        </div>
+        <div class="test-modal-footer">
+          <button class="btn btn--secondary" onclick="closeQuizModal()">Cancel</button>
+          <a href="./app.html" class="btn btn--primary">Practice in Camera →</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function openQuizModal() {
+        const overlay = document.getElementById('quizModalOverlay');
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeQuizModal() {
+        const overlay = document.getElementById('quizModalOverlay');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      function selectQuizAnswer(btn, isCorrect) {
+        const feedback = document.getElementById('quizFeedback');
+        feedback.style.display = 'block';
+        if (isCorrect) {
+          btn.style.background = 'var(--green-light)';
+          btn.style.borderColor = 'var(--green)';
+          btn.style.color = 'var(--green-dark)';
+          feedback.textContent = '🎉 Correct! Mitra (Friend) interlocking curved index fingers.';
+          feedback.style.color = 'var(--green-dark)';
+        } else {
+          btn.style.background = 'var(--red-light)';
+          btn.style.borderColor = 'var(--red)';
+          btn.style.color = 'var(--red-dark)';
+          feedback.textContent = '❌ Not quite. Review the sign card or try again!';
+          feedback.style.color = 'var(--red-dark)';
+        }
+      }
+      function practiceWeakSigns() {
+        currentTab = 'all';
+        currentHand = 'all';
+        searchQuery = '';
+        const searchInput = document.getElementById('sign-search');
+        if (searchInput) searchInput.value = '';
+        const container = document.getElementById('sign-cards-container');
+        // Filter signs with status practicing or new
+        const weak = signsData.filter(s => s.status === 'practicing' || s.status === 'new');
+        container.innerHTML = weak.map(item => {
+          let badgeClass = 'status--new';
+          let badgeText = 'New Sign';
+          if (item.status === 'mastered') { badgeClass = 'status--mastered'; badgeText = 'Mastered'; }
+          else if (item.status === 'practicing') { badgeClass = 'status--practicing'; badgeText = 'Practicing'; }
+          
+          let fillClass = 'acc-fill--blue';
+          let accClass = 'acc-val--blue';
+          if (item.accVal >= 90) { fillClass = 'acc-fill--green'; accClass = ''; }
+          else if (item.accVal > 0) { fillClass = 'acc-fill--orange'; accClass = 'acc-val--orange'; }
+          
+          const valText = item.accVal > 0 ? item.accVal + '%' : 'Not Tested';
+          return `
+            <div class="sign-card" onclick="openYtVideo('${(item.title||item.name).toLowerCase()}','${item.title||item.name} in Indian Sign Language','${(item.desc||'').replace(/'/g, "\\'")}')">
+              <div class="sign-card-img">
+                <img src="${item.img || ('./assets/img/signs/' + item.id + '.jpg')}" alt="${item.title||item.name} in Indian Sign Language" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+                <div class="sign-card-fallback" style="display:none;font-size:56px;align-items:center;justify-content:center;width:100%;height:100%;">${item.icon}</div>
+                <div class="sign-card-tags">
+                  <span class="sign-card-tag">${item.hand === 'one' ? '1-Hand' : '2-Hands'}</span>
+                </div>
+                <span class="sign-card-status ${badgeClass}">${badgeText}</span>
+              </div>
+              <div class="sign-card-body">
+                <div class="sign-card-title">
+                  <h3>${item.title || item.name}</h3>
+                  <span class="sign-devanagari">${item.devanagari}</span>
+                </div>
+                <p class="sign-card-desc">${item.desc}</p>
+                <div class="sign-accuracy">
+                  <span>${item.accLabel}</span>
+                  <span class="acc-val ${item.accVal > 0 ? accClass : ''}" ${item.accVal === 0 ? 'style="color:var(--muted);"' : ''}>${valText}</span>
+                </div>
+                <div class="acc-bar"><div class="acc-fill ${fillClass}" style="width:${item.accVal}%"></div></div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                  <button class="btn btn--secondary btn--sm" onclick="event.stopPropagation(); openYtVideo('${(item.title||item.name).toLowerCase()}','${item.title||item.name} in Indian Sign Language','${(item.desc||'').replace(/'/g, "\\'")}')">▶ Video</button>
+                  <a href="${item.img || ('./assets/img/signs/' + item.id + '.jpg')}" target="_blank" rel="noopener" class="btn btn--secondary btn--sm" onclick="event.stopPropagation()">⌕ Browse image</a>
+                  <a href="./app.html" class="btn btn--primary btn--sm" onclick="event.stopPropagation()">📷 Practice</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        window.scrollTo({ top: container.offsetTop - 100, behavior: 'smooth' });
+      }
+    </script>
+    <script src="./js/nav.js"></script>
+    <script src="./js/changePasswordModal.js"></script>
+    <script src="./js/ytModal.js"></script>
   </body>
 </html>

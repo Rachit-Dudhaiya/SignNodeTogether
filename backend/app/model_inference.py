@@ -84,7 +84,11 @@ class ModelPredictor:
             mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=img_np)
             results = self.hands.detect(mp_image)
 
+            landmarks_data = []
             if results.hand_landmarks:
+                for hand in results.hand_landmarks:
+                    landmarks_data.append([{"x": float(lm.x), "y": float(lm.y), "z": float(lm.z)} for lm in hand])
+
                 if self.model:
                     features = self.extract_features(results.hand_landmarks)
                     
@@ -95,13 +99,13 @@ class ModelPredictor:
                     prediction = self.model.classes_[best_class_idx]
                     
                     if max_prob > 0.4:
-                        return {"status": "success", "hands_detected": len(results.hand_landmarks), "gesture": str(prediction)}
+                        return {"status": "success", "hands_detected": len(results.hand_landmarks), "gesture": str(prediction), "landmarks": landmarks_data}
                     else:
-                        return {"status": "success", "hands_detected": len(results.hand_landmarks), "gesture": "Unrecognized"}
+                        return {"status": "success", "hands_detected": len(results.hand_landmarks), "gesture": "Unrecognized", "landmarks": landmarks_data}
                 else:
-                    return {"status": "success", "hands_detected": len(results.hand_landmarks), "gesture": "Model not trained yet"}
+                    return {"status": "success", "hands_detected": len(results.hand_landmarks), "gesture": "Model not trained yet", "landmarks": landmarks_data}
             
-            return {"status": "success", "hands_detected": 0, "gesture": ""}
+            return {"status": "success", "hands_detected": 0, "gesture": "", "landmarks": []}
 
         except Exception as e:
             print(f"Processing Error: {e}")

@@ -61,7 +61,6 @@
           <div class="lesson-card">
             <div class="lesson-thumb">
               <img src="./assets/img/lesson-hello.jpg" alt="Hello sign in ISL" class="lesson-thumb-img" />
-              <span class="lesson-duration">1:12</span>
             </div>
             <div class="lesson-progress"><div class="lesson-progress-bar" style="width:100%"></div></div>
             <div class="lesson-body">
@@ -72,7 +71,6 @@
           <div class="lesson-card">
             <div class="lesson-thumb">
               <img src="./assets/img/lesson-thankyou.jpg" alt="Thank You sign in ISL" class="lesson-thumb-img" />
-              <span class="lesson-duration">0:43</span>
             </div>
             <div class="lesson-progress"><div class="lesson-progress-bar" style="width:60%"></div></div>
             <div class="lesson-body">
@@ -83,7 +81,6 @@
           <div class="lesson-card">
             <div class="lesson-thumb">
               <img src="./assets/img/lesson-namaste.jpg" alt="Namaste sign in ISL" class="lesson-thumb-img" />
-              <span class="lesson-duration">1:30</span>
             </div>
             <div class="lesson-progress"><div class="lesson-progress-bar" style="width:30%"></div></div>
             <div class="lesson-body">
@@ -94,7 +91,6 @@
           <div class="lesson-card">
             <div class="lesson-thumb">
               <img src="./assets/img/lesson-help.jpg" alt="Help sign in ISL" class="lesson-thumb-img" />
-              <span class="lesson-duration">1:05</span>
             </div>
             <div class="lesson-progress"><div class="lesson-progress-bar" style="width:0%"></div></div>
             <div class="lesson-body">
@@ -177,29 +173,16 @@
           <p class="footer-copy">© 2024 Sanketak ISL Platform. Empowering the Deaf community through technology.</p>
         </div>
         <div class="footer-links">
-          <a href="#">Contact Us</a>
-          <a href="#">Accessibility Statement</a>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
+          <a href="./about.html">Contact Us</a>
+          <a href="./how-to-use.html">Accessibility Statement</a>
+          <a href="./about.html">Privacy Policy</a>
+          <a href="./about.html">Terms of Service</a>
         </div>
       </div>
     </footer>
 
-    <script>
-      // Hamburger menu
-      document.getElementById('hamburger').onclick = function() {
-        const links = document.querySelector('.navbar-links');
-        links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
-        links.style.flexDirection = 'column';
-        links.style.position = 'absolute';
-        links.style.top = '64px';
-        links.style.left = '0';
-        links.style.right = '0';
-        links.style.background = 'white';
-        links.style.padding = '12px 24px';
-        links.style.borderBottom = '1px solid #E5E7EB';
-        links.style.zIndex = '200';
-      };
-    </script>
+    <script src="./js/nav.js"></script>
+    <script src="./js/changePasswordModal.js"></script>
+    <script src="./js/ytModal.js"></script>
   </body>
 </html>

@@ -221,9 +221,79 @@ const endCall = () => {
 }
 
 // Interpreter connection & frame capture
-// Interpreter connection & frame capture
 let lastSpokenGesture = null;
 let gestureDebounceTimer = null;
+
+const HAND_CONNECTIONS = [
+    [0, 1], [1, 2], [2, 3], [3, 4],       // Thumb
+    [0, 5], [5, 6], [6, 7], [7, 8],       // Index
+    [0, 9], [9, 10], [10, 11], [11, 12],  // Middle
+    [0, 13], [13, 14], [14, 15], [15, 16], // Ring
+    [0, 17], [17, 18], [18, 19], [19, 20], // Pinky
+    [5, 9], [9, 13], [13, 17]             // Palm
+];
+
+function drawLandmarks(landmarksData) {
+    const canvas = document.getElementById("landmarkCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const video = document.getElementById("localVideo");
+
+    // Check if landmarks overlay setting is enabled (default: true)
+    const landmarksEnabled = localStorage.getItem('snt_landmarks') !== 'false';
+    if (!landmarksEnabled || !landmarksData || landmarksData.length === 0) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+    }
+
+    if (video && video.videoWidth > 0) {
+        canvas.width = video.clientWidth || video.videoWidth;
+        canvas.height = video.clientHeight || video.videoHeight;
+    } else {
+        canvas.width = canvas.clientWidth || 640;
+        canvas.height = canvas.clientHeight || 480;
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    landmarksData.forEach((hand, handIdx) => {
+        // Line styling
+        ctx.strokeStyle = handIdx === 0 ? "#00F0FF" : "#38BDF8";
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        // Draw connections
+        HAND_CONNECTIONS.forEach(([i, j]) => {
+            if (hand[i] && hand[j]) {
+                const x1 = hand[i].x * canvas.width;
+                const y1 = hand[i].y * canvas.height;
+                const x2 = hand[j].x * canvas.width;
+                const y2 = hand[j].y * canvas.height;
+
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+            }
+        });
+
+        // Draw joint nodes (dots)
+        hand.forEach((lm, idx) => {
+            const x = lm.x * canvas.width;
+            const y = lm.y * canvas.height;
+
+            ctx.beginPath();
+            const isFingertip = [4, 8, 12, 16, 20].includes(idx);
+            ctx.arc(x, y, isFingertip ? 5 : 4, 0, 2 * Math.PI);
+            ctx.fillStyle = isFingertip ? "#F59E0B" : "#FFFFFF";
+            ctx.fill();
+            ctx.strokeStyle = "#0F172A";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+        });
+    });
+}
 
 async function connectInterpreter() {
     const interpreterUrl = 'ws://127.0.0.1:8000/ws/interpreter';
@@ -241,21 +311,28 @@ async function connectInterpreter() {
 
             if (subtitle) {
                 if (message.status === 'success') {
+                    // Draw landmarks skeleton overlay
+                    drawLandmarks(message.landmarks);
+
                     if (message.gesture) {
                         subtitle.textContent = `Gesture: ${message.gesture}`;
                         
-                        // Text-to-Speech Logic
-                        if (message.gesture !== lastSpokenGesture && message.gesture !== "Model not trained yet") {
+                        // Text-to-Speech Logic (Respect setting toggle)
+                        const ttsEnabled = localStorage.getItem('snt_tts') !== 'false';
+
+                        if (ttsEnabled && message.gesture !== lastSpokenGesture && message.gesture !== "Model not trained yet" && message.gesture !== "Unrecognized") {
                             // If they change gesture, clear the timer
                             if (gestureDebounceTimer) clearTimeout(gestureDebounceTimer);
                             
                             // Only speak if they hold the sign steady for 800ms
                             gestureDebounceTimer = setTimeout(() => {
                                 lastSpokenGesture = message.gesture;
-                                const utterance = new SpeechSynthesisUtterance(message.gesture);
-                                utterance.rate = 1.0;
-                                utterance.pitch = 1.0;
-                                window.speechSynthesis.speak(utterance);
+                                if ('speechSynthesis' in window) {
+                                    const utterance = new SpeechSynthesisUtterance(message.gesture);
+                                    utterance.rate = 1.0;
+                                    utterance.pitch = 1.0;
+                                    window.speechSynthesis.speak(utterance);
+                                }
                             }, 800);
                         }
                     } else if (message.hands_detected > 0) {

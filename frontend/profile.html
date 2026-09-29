@@ -21,9 +21,9 @@
       <div class="navbar-right">
         <a href="./app.html" class="btn btn--primary btn--sm">Live Communicate</a>
         <div class="nav-user">
-          <div class="nav-avatar">RD</div>
+          <div class="nav-avatar" id="navAvatar">RD</div>
           <div class="nav-user-info">
-            <div class="nav-user-name">Rachit Dudhaiya</div>
+            <div class="nav-user-name" id="navUserName">User</div>
             <div class="nav-user-tier">Student Tier</div>
           </div>
         </div>
@@ -36,21 +36,21 @@
         <!-- Profile Header -->
         <div class="profile-header-card card">
           <div class="profile-avatar-wrap">
-            <div class="profile-avatar">RD</div>
+            <div class="profile-avatar" id="profileAvatar">RD</div>
             <button class="profile-cam-btn" title="Change photo">📷</button>
           </div>
           <div class="profile-info">
             <div class="profile-name">
-              Rachit Dudhaiya
+              <span id="profileName">User</span>
               <span class="profile-badge">✅ ISL CERTIFIED</span>
             </div>
             <div class="profile-role">Student &amp; ISL Researcher • Indian Institute of Technology</div>
-            <div class="profile-email">✉ aarav.sharma@domain.edu</div>
+            <div class="profile-email" id="profileEmail">✉ —</div>
             <div class="profile-plan">⚡ Active • Pro Student Accessibility Plan</div>
           </div>
           <div class="profile-actions">
-            <button class="btn btn--secondary btn--sm" onclick="toggleEditMode()">🪪 Edit Profile Details</button>
-            <a href="./signin.html" class="btn btn--sm" style="background:#EF4444;color:white;">Logout →</a>
+            <button class="btn btn--secondary btn--sm" id="editProfileBtn" onclick="toggleEditMode()">🪪 Edit Profile Details</button>
+            <a href="./signin.html" class="btn btn--danger btn--sm">Logout →</a>
           </div>
           <!-- Decorative circle -->
           <div style="position:absolute;right:24px;top:20px;width:64px;height:64px;border-radius:50%;background:var(--blue-light);opacity:0.5;"></div>
@@ -69,11 +69,11 @@
           <div class="settings-row">
             <div class="form-group" style="margin:0;">
               <label class="form-label" for="fullname">Full Name</label>
-              <input class="form-input" type="text" id="fullname" value="Rachit Dudhaiya" id="input-fullname" />
+              <input class="form-input" type="text" id="fullname" value="Rachit Dudhaiya" readonly />
             </div>
             <div class="form-group" style="margin:0;">
               <label class="form-label" for="acad-email">Primary Academic Email</label>
-              <input class="form-input" type="email" id="acad-email" value="drachit@gmail.com" />
+              <input class="form-input" type="email" id="acad-email" value="drachit@gmail.com" readonly />
             </div>
           </div>
 
@@ -84,7 +84,7 @@
               <h4>Change Password</h4>
               <p>Last updated 42 days ago • High strength</p>
             </div>
-            <button class="btn btn--secondary btn--sm" onclick="alert('Password change dialog would open here.')">Change Password</button>
+            <button class="btn btn--secondary btn--sm" id="openChangePasswordBtn" onclick="openChangePasswordModal()">Change Password</button>
           </div>
 
           <!-- 2FA -->
@@ -92,16 +92,16 @@
             <div class="security-icon">🛡</div>
             <div class="security-info">
               <h4>Two-Factor Authentication (2FA)</h4>
-              <p>Authenticator App (TOTP) is currently active</p>
+              <p id="twoFactorStatus">Authenticator App (TOTP) is currently active</p>
             </div>
             <label class="toggle">
-              <input type="checkbox" checked onchange="this.checked ? '' : confirm('Disable 2FA? This will reduce your account security.')" />
+              <input type="checkbox" id="toggle2FA" checked onchange="handle2FAChange(this)" />
               <span class="toggle-slider"></span>
             </label>
           </div>
 
           <div style="margin-top:20px;">
-            <button class="btn btn--primary" onclick="saveSettings()">Save Changes</button>
+            <button class="btn btn--primary" id="saveChangesBtn" onclick="saveSettings()" disabled>Save Changes</button>
           </div>
         </div>
 
@@ -120,7 +120,7 @@
               <p>Increases color contrast for better landmark visibility</p>
             </div>
             <label class="toggle">
-              <input type="checkbox" />
+              <input type="checkbox" id="toggleHighContrast" onchange="handleHighContrastChange(this.checked)" />
               <span class="toggle-slider"></span>
             </label>
           </div>
@@ -131,7 +131,7 @@
               <p>Automatically read out detected signs in Hindi &amp; English</p>
             </div>
             <label class="toggle">
-              <input type="checkbox" checked />
+              <input type="checkbox" id="toggleTTS" onchange="handleTTSChange(this.checked)" />
               <span class="toggle-slider"></span>
             </label>
           </div>
@@ -142,19 +142,19 @@
               <p>Show hand skeletal dots on the camera feed in real-time</p>
             </div>
             <label class="toggle">
-              <input type="checkbox" checked />
+              <input type="checkbox" id="toggleLandmarks" onchange="handleLandmarksChange(this.checked)" />
               <span class="toggle-slider"></span>
             </label>
           </div>
         </div>
 
         <!-- Danger Zone -->
-        <div class="settings-card" style="border-color:#FCA5A5;">
-          <h2 style="color:#DC2626;margin-bottom:6px;">Danger Zone</h2>
+        <div class="settings-card" style="border-color:var(--red-mid);background:#FFFBFB;">
+          <h2 style="color:var(--red-dark);margin-bottom:6px;">Danger Zone</h2>
           <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">These actions are permanent and cannot be undone.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <button class="btn btn--sm" style="background:#FEE2E2;color:#DC2626;border:1px solid #FCA5A5;" onclick="confirm('Reset all progress? This cannot be undone.') && alert('Progress reset.')">Reset Learning Progress</button>
-            <button class="btn btn--sm" style="background:#DC2626;color:white;" onclick="confirm('Delete account? This is permanent.') && (window.location.href = './signin.html')">Delete Account</button>
+            <button class="btn btn--danger-soft btn--sm" onclick="confirm('Reset all progress? This cannot be undone.') && alert('Progress reset.')">Reset Learning Progress</button>
+            <button class="btn btn--danger btn--sm" onclick="confirm('Delete account? This is permanent.') && (window.location.href = './signin.html')">Delete Account</button>
           </div>
         </div>
 
@@ -169,28 +169,188 @@
           <p class="footer-copy">© 2024 Sanketak ISL Platform. Empowering the Deaf community through technology.</p>
         </div>
         <div class="footer-links">
-          <a href="#">Contact Us</a>
-          <a href="#">Accessibility Statement</a>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
+          <a href="./about.html">Contact Us</a>
+          <a href="./how-to-use.html">Accessibility Statement</a>
+          <a href="./about.html">Privacy Policy</a>
+          <a href="./about.html">Terms of Service</a>
         </div>
       </div>
     </footer>
 
     <script>
+      let isEditMode = false;
+
       function toggleEditMode() {
+        isEditMode = !isEditMode;
+        const editBtn = document.getElementById('editProfileBtn');
+        const saveBtn = document.getElementById('saveChangesBtn');
         const inputs = document.querySelectorAll('.form-input');
+
         inputs.forEach(inp => {
-          if (inp.readOnly) { inp.readOnly = false; inp.style.borderColor = 'var(--blue)'; }
-          else { inp.readOnly = true; inp.style.borderColor = ''; }
+          inp.readOnly = !isEditMode;
+          if (isEditMode) {
+            inp.style.borderColor = 'var(--blue)';
+            inp.style.backgroundColor = '#FFFFFF';
+          } else {
+            inp.style.borderColor = '';
+            inp.style.backgroundColor = '';
+          }
         });
+
+        if (saveBtn) {
+          saveBtn.disabled = !isEditMode;
+        }
+
+        if (editBtn) {
+          editBtn.textContent = isEditMode ? '🔒 Cancel Editing' : '🪪 Edit Profile Details';
+        }
       }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const ttsToggle = document.getElementById('toggleTTS');
+        const landmarksToggle = document.getElementById('toggleLandmarks');
+        const hcToggle = document.getElementById('toggleHighContrast');
+        const twoFaToggle = document.getElementById('toggle2FA');
+        const twoFaStatus = document.getElementById('twoFactorStatus');
+        const saveBtn = document.getElementById('saveChangesBtn');
+
+        if (saveBtn) {
+          saveBtn.disabled = true;
+        }
+
+        if (twoFaToggle) {
+          const is2faActive = localStorage.getItem('snt_2fa') !== 'false';
+          twoFaToggle.checked = is2faActive;
+          if (twoFaStatus) {
+            twoFaStatus.textContent = is2faActive
+              ? 'Authenticator App (TOTP) is currently active (Protected)'
+              : '2FA is currently disabled (Recommended to enable)';
+          }
+        }
+
+        if (ttsToggle) {
+          ttsToggle.checked = localStorage.getItem('snt_tts') !== 'false';
+        }
+        if (landmarksToggle) {
+          landmarksToggle.checked = localStorage.getItem('snt_landmarks') !== 'false';
+        }
+        if (hcToggle) {
+          const isHc = localStorage.getItem('snt_high_contrast') === 'true';
+          hcToggle.checked = isHc;
+          if (isHc) document.body.classList.add('high-contrast');
+        }
+
+        const savedName = localStorage.getItem('snt_fullname');
+        const savedEmail = localStorage.getItem('snt_email');
+
+        // Helper: get initials from a name string
+        function getInitials(name) {
+          return name.trim().split(/\s+/).map(w => w[0].toUpperCase()).join('').slice(0, 2);
+        }
+
+        if (savedName) {
+          // Form input
+          const fullnameInput = document.getElementById('fullname');
+          if (fullnameInput) fullnameInput.value = savedName;
+          // Profile header
+          const profileName = document.getElementById('profileName');
+          if (profileName) profileName.textContent = savedName;
+          // Profile avatar initials
+          const profileAvatar = document.getElementById('profileAvatar');
+          if (profileAvatar) profileAvatar.textContent = getInitials(savedName);
+          // Navbar name & avatar initials
+          const navUserName = document.getElementById('navUserName');
+          if (navUserName) navUserName.textContent = savedName;
+          const navAvatar = document.getElementById('navAvatar');
+          if (navAvatar) navAvatar.textContent = getInitials(savedName);
+        }
+        if (savedEmail) {
+          const emailInput = document.getElementById('acad-email');
+          if (emailInput) emailInput.value = savedEmail;
+          // Profile email display
+          const profileEmail = document.getElementById('profileEmail');
+          if (profileEmail) profileEmail.textContent = '✉ ' + savedEmail;
+        }
+      });
+
+      function handle2FAChange(toggleEl) {
+        const statusEl = document.getElementById('twoFactorStatus');
+        if (!toggleEl.checked) {
+          const sure = confirm('Disable Two-Factor Authentication (2FA)? This will reduce your account security.');
+          if (!sure) {
+            toggleEl.checked = true;
+            return;
+          }
+          localStorage.setItem('snt_2fa', 'false');
+          if (statusEl) statusEl.textContent = '2FA is currently disabled (Recommended to enable)';
+        } else {
+          localStorage.setItem('snt_2fa', 'true');
+          if (statusEl) statusEl.textContent = 'Authenticator App (TOTP) is currently active (Protected)';
+          alert('Two-Factor Authentication (2FA) enabled successfully!');
+        }
+      }
+
+      function handleTTSChange(checked) {
+        localStorage.setItem('snt_tts', checked ? 'true' : 'false');
+        if (checked && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance("Text to speech enabled");
+          window.speechSynthesis.speak(utterance);
+        }
+      }
+
+      function handleLandmarksChange(checked) {
+        localStorage.setItem('snt_landmarks', checked ? 'true' : 'false');
+      }
+
+      function handleHighContrastChange(checked) {
+        localStorage.setItem('snt_high_contrast', checked ? 'true' : 'false');
+        if (checked) {
+          document.body.classList.add('high-contrast');
+        } else {
+          document.body.classList.remove('high-contrast');
+        }
+      }
+
       function saveSettings() {
-        const btn = event.currentTarget;
-        btn.textContent = 'Saved ✓';
-        btn.style.background = 'var(--green)';
-        setTimeout(() => { btn.textContent = 'Save Changes'; btn.style.background = ''; }, 2000);
+        const fullnameInput = document.getElementById('fullname');
+        const emailInput = document.getElementById('acad-email');
+        if (fullnameInput) {
+          localStorage.setItem('snt_fullname', fullnameInput.value);
+        }
+        if (emailInput) {
+          localStorage.setItem('snt_email', emailInput.value);
+        }
+
+        const ttsToggle = document.getElementById('toggleTTS');
+        const landmarksToggle = document.getElementById('toggleLandmarks');
+        const hcToggle = document.getElementById('toggleHighContrast');
+        const twoFaToggle = document.getElementById('toggle2FA');
+
+        if (ttsToggle) localStorage.setItem('snt_tts', ttsToggle.checked ? 'true' : 'false');
+        if (landmarksToggle) localStorage.setItem('snt_landmarks', landmarksToggle.checked ? 'true' : 'false');
+        if (hcToggle) localStorage.setItem('snt_high_contrast', hcToggle.checked ? 'true' : 'false');
+        if (twoFaToggle) localStorage.setItem('snt_2fa', twoFaToggle.checked ? 'true' : 'false');
+
+        if (isEditMode) {
+          toggleEditMode();
+        }
+
+        const btn = document.getElementById('saveChangesBtn');
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Saved ✓';
+          btn.style.background = 'var(--green)';
+          setTimeout(() => {
+            btn.textContent = 'Save Changes';
+            btn.style.background = '';
+            btn.disabled = true;
+          }, 2000);
+        }
       }
     </script>
+    <script src="./js/nav.js"></script>
+    <script src="./js/changePasswordModal.js"></script>
+    <script src="./js/ytModal.js"></script>
   </body>
 </html>
