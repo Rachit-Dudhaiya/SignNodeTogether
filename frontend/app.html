@@ -45,12 +45,12 @@
           <div class="video-tile remote-tile">
             <div class="tile-label">Remote signer</div>
             <div class="empty-video" id="remotePlaceholder">Waiting for a second person to join</div>
-            <video id="remoteVideo" autoplay playsinline></video>
+            <video id="remoteVideo" autoplay playsinline webkit-playsinline></video>
             <div class="subtitle" id="subtitle">No prediction yet</div>
           </div>
           <div class="video-tile local-tile">
             <div class="tile-label">You</div>
-            <video id="localVideo" autoplay muted playsinline></video>
+            <video id="localVideo" autoplay muted playsinline webkit-playsinline></video>
             <canvas id="landmarkCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;transform:scaleX(-1);"></canvas>
             <div class="camera-message" id="cameraMessage">Camera is off</div>
           </div>

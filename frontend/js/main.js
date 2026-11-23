@@ -17,8 +17,23 @@ const micState = document.getElementById("micState");
 const detailStatus = document.getElementById("detailStatus");
 const connectionStatus = document.getElementById("connectionStatus");
 
-// Connect socket to signaling server
-const socket = io(SIGNALING_URL);
+// Connect socket to signaling server with mobile-friendly reconnection options
+const socket = io(SIGNALING_URL, {
+    transports: ["websocket", "polling"],
+    reconnection: true,
+    reconnectionAttempts: Infinity,
+    reconnectionDelay: 1000,
+    reconnectionDelayMax: 5000,
+    timeout: 20000
+});
+
+// Show connecting state immediately instead of staying "Offline"
+if (connectionStatus) {
+    connectionStatus.textContent = "Connecting...";
+    connectionStatus.dataset.state = "connecting";
+}
+if (detailStatus) detailStatus.textContent = "Connecting to signaling server...";
+
 let localStream;
 let caller = [];
 
@@ -103,22 +118,52 @@ socket.on("connect", () => {
     if (detailStatus) detailStatus.textContent = "Connected to signaling server";
 });
 
+socket.io.on("reconnect_attempt", (attempt) => {
+    if (connectionStatus) {
+        connectionStatus.textContent = "Connecting...";
+        connectionStatus.dataset.state = "connecting";
+    }
+    if (detailStatus) detailStatus.textContent = `Server waking up / reconnecting (${attempt})...`;
+});
+
+socket.on("reconnect", () => {
+    console.log("Reconnected to signaling server:", socket.id);
+    if (connectionStatus) {
+        connectionStatus.textContent = "Online";
+        connectionStatus.dataset.state = "connected";
+    }
+    if (detailStatus) detailStatus.textContent = "Connected to signaling server";
+});
+
 socket.on("connect_error", (error) => {
     console.error("Signaling error:", error.message);
     if (connectionStatus) {
-        connectionStatus.textContent = "Error";
-        connectionStatus.dataset.state = "error";
+        connectionStatus.textContent = "Connecting...";
+        connectionStatus.dataset.state = "connecting";
     }
-    if (detailStatus) detailStatus.textContent = `Signaling error: ${error.message}`;
+    if (detailStatus) detailStatus.textContent = `Server waking up: ${error.message}`;
 });
 
-socket.on("disconnect", () => {
-    console.log("Signaling server disconnected");
+socket.on("disconnect", (reason) => {
+    console.log("Signaling server disconnected:", reason);
     if (connectionStatus) {
         connectionStatus.textContent = "Offline";
         connectionStatus.dataset.state = "idle";
     }
     if (detailStatus) detailStatus.textContent = "Disconnected from signaling server";
+});
+
+// Auto-reconnect when user unlocks phone or switches back to tab
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+        console.log("App resumed on device, verifying connection...");
+        if (!socket.connected) {
+            socket.connect();
+        }
+        if (localStream && (!interpreterSocket || interpreterSocket.readyState !== WebSocket.OPEN)) {
+            connectInterpreter();
+        }
+    }
 });
 
 // handle socket events
@@ -479,14 +524,43 @@ function stopSendingFrames() {
 
 // initialize app
 const startMyVideo = async () => {
+    // Check if getUserMedia is supported (requires HTTPS or localhost on phones)
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        console.warn("getUserMedia is not supported or not running in a secure context (HTTPS).");
+        if (detailStatus) {
+            detailStatus.textContent = window.location.protocol === "http:"
+                ? "Camera requires HTTPS. Please access via https://"
+                : "Camera not supported on this browser";
+        }
+        connectInterpreter();
+        return;
+    }
+
     try {
         console.log("Requesting camera/mic access...");
         let stream;
+        const videoConstraints = {
+            facingMode: "user", // Prefer front/selfie camera on mobile phones
+            width: { ideal: 640 },
+            height: { ideal: 480 }
+        };
+
         try {
-            stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+            stream = await navigator.mediaDevices.getUserMedia({
+                audio: true,
+                video: videoConstraints
+            });
         } catch (e) {
             console.warn("Audio+Video failed, trying video only...", e);
-            stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    audio: false,
+                    video: videoConstraints
+                });
+            } catch (videoFallbackErr) {
+                console.warn("Specific video constraints failed, trying generic video...", videoFallbackErr);
+                stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+            }
             if (micButton) micButton.disabled = true;
             if (micState) micState.textContent = 'Unavailable';
         }
@@ -494,7 +568,7 @@ const startMyVideo = async () => {
         localStream = stream;
         localVideo.srcObject = stream;
         
-        // Ensure local video plays
+        // Ensure local video plays on mobile devices
         localVideo.play().catch(e => console.log("Video auto-play handling:", e));
 
         // Hide local camera message placeholder
@@ -521,7 +595,13 @@ const startMyVideo = async () => {
         connectInterpreter();
     } catch(error) {
         console.error("Camera permission denied or error:", error);
-        if (detailStatus) detailStatus.textContent = "Camera & Microphone permission required";
+        if (detailStatus) {
+            detailStatus.textContent = error.name === "NotAllowedError" || error.name === "PermissionDeniedError"
+                ? "Camera permission denied. Please allow camera in phone browser settings."
+                : `Camera error: ${error.message || error.name}`;
+        }
+        // Still attempt interpreter connection so state is preserved
+        connectInterpreter();
     }
 }
 

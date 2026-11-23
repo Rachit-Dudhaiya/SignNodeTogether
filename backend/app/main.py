@@ -26,11 +26,24 @@ ALLOWED_ORIGINS = [
     "http://127.0.0.1:9000",
 ]
 
+def is_origin_allowed(origin: str) -> bool:
+    if not origin:
+        return True
+    if origin in ALLOWED_ORIGINS:
+        return True
+    if origin.endswith(".vercel.app"):
+        return True
+    import re
+    # Allow private LAN IPs for testing from mobile phone on local Wi-Fi
+    if re.match(r"^https?://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+)(:\d+)?$", origin):
+        return True
+    return False
+
 # Enable CORS for HTTP routes
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_origin_regex=r"^https:\/\/.*\.vercel\.app$",
+    allow_origin_regex=r"^(https:\/\/.*\.vercel\.app|https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+)(:\d+)?)$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -52,11 +65,7 @@ async def websocket_endpoint(websocket: WebSocket):
     # Validate browser's Origin header for WebSocket connection
     origin = websocket.headers.get("origin")
     if origin:
-        is_allowed = (
-            origin in ALLOWED_ORIGINS
-            or origin.endswith(".vercel.app")
-        )
-        if not is_allowed:
+        if not is_origin_allowed(origin):
             print(f"WebSocket rejected: unauthorized origin '{origin}'")
             await websocket.close(code=1008)
             return

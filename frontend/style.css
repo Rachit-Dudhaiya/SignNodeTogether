@@ -2260,6 +2260,28 @@ button {
   box-shadow: 0 0 8px #10B981;
 }
 
+.connection-pill[data-state='connecting'] {
+  color: #B45309;
+  background: #FEF3C7;
+  border-color: #FDE68A;
+}
+
+.connection-pill[data-state='connecting']::before {
+  background: #F59E0B;
+  box-shadow: 0 0 8px #F59E0B;
+}
+
+.connection-pill[data-state='error'] {
+  color: #991B1B;
+  background: #FEE2E2;
+  border-color: #FECACA;
+}
+
+.connection-pill[data-state='error']::before {
+  background: #EF4444;
+  box-shadow: 0 0 8px #EF4444;
+}
+
 .call-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(300px, 0.8fr); gap: 24px; align-items: stretch; }
 .video-stage { display: grid; grid-template-columns: 1fr 240px; gap: 16px; min-height: 580px; }
 .video-tile { background: #0F172A; border: 1.5px solid var(--border); min-height: 440px; position: relative; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); }

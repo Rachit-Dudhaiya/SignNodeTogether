@@ -19,16 +19,22 @@ const allowedOrigins = [
     "http://127.0.0.1:9000"
 ];
 
-// Socket.IO server configuration with CORS for Vercel and local environments
+function isOriginAllowed(origin) {
+    if (!origin) return true;
+    if (allowedOrigins.includes(origin)) return true;
+    if (origin.endsWith(".vercel.app")) return true;
+    // Allow private LAN IPs for testing from phone on same Wi-Fi
+    if (/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+)(:\d+)?$/.test(origin)) {
+        return true;
+    }
+    return false;
+}
+
+// Socket.IO server configuration with CORS for Vercel, mobile, and local environments
 const io = new Server(server, {
     cors: {
         origin: (origin, callback) => {
-            // Allow requests with no origin (e.g. mobile apps, curl, etc.)
-            if (!origin) return callback(null, true);
-            if (
-                allowedOrigins.includes(origin) ||
-                origin.endsWith(".vercel.app")
-            ) {
+            if (isOriginAllowed(origin)) {
                 return callback(null, true);
             }
             return callback(new Error("Not allowed by CORS"), false);
@@ -45,8 +51,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 // Express CORS middleware
 app.use((req, res, next) => {
     const origin = req.headers.origin;
-    if (origin && (allowedOrigins.includes(origin) || origin.endsWith(".vercel.app"))) {
-        res.setHeader("Access-Control-Allow-Origin", origin);
+    if (isOriginAllowed(origin)) {
+        res.setHeader("Access-Control-Allow-Origin", origin || "*");
         res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
         res.setHeader("Access-Control-Allow-Headers", "Content-Type");
         res.setHeader("Access-Control-Allow-Credentials", "true");
