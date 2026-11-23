@@ -15,9 +15,9 @@ npm-debug.log*
 
 # Generated ML artifacts and datasets
 backend/data/*
-backend/models/*
+# backend/models/*
 !backend/data/.gitkeep
-!backend/models/.gitkeep
+# !backend/models/.gitkeep
 *.csv
 *.p
 *.pkl
