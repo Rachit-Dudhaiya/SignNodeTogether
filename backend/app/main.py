@@ -1,8 +1,39 @@
 import base64
+import sys
+from pathlib import Path
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+
+# Ensure backend root is on sys.path
+backend_dir = Path(__file__).resolve().parent.parent
+if str(backend_dir) not in sys.path:
+    sys.path.insert(0, str(backend_dir))
+
 from app.model_inference import ModelPredictor
 
 app = FastAPI(title="SignNodeTogether API")
+
+ALLOWED_ORIGINS = [
+    "https://signnodetogether-frontend.vercel.app",
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "http://localhost:8000",
+    "http://localhost:9000",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:8000",
+    "http://127.0.0.1:9000",
+]
+
+# Enable CORS for HTTP routes
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=r"^https:\/\/.*\.vercel\.app$",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Initialize model predictor on startup
 predictor = ModelPredictor()
@@ -11,14 +42,30 @@ predictor = ModelPredictor()
 def read_root():
     return {"message": "SignNodeTogether Backend is running!"}
 
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
 @app.websocket("/ws/interpreter")
 async def websocket_endpoint(websocket: WebSocket):
+    # Validate browser's Origin header for WebSocket connection
+    origin = websocket.headers.get("origin")
+    if origin:
+        is_allowed = (
+            origin in ALLOWED_ORIGINS
+            or origin.endswith(".vercel.app")
+        )
+        if not is_allowed:
+            print(f"WebSocket rejected: unauthorized origin '{origin}'")
+            await websocket.close(code=1008)
+            return
+
     await websocket.accept()
-    print("Client connected to WebSocket!")
+    print(f"Client connected to WebSocket from origin: {origin or 'unknown'}")
     
     try:
         while True:
-         # Receive generic WebSocket frame
+            # Receive generic WebSocket frame
             message = await websocket.receive()
             bytes_data = None
 

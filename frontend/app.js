@@ -1,6 +1,10 @@
+const API_URL = "https://signnodetogether-api.onrender.com";
+const SIGNALING_URL = "https://signnodetogether-signaling.onrender.com";
+const WS_INTERPRETER_URL = "wss://signnodetogether-api.onrender.com/ws/interpreter";
+
 const config = {
-  signalingUrl: window.SIGNALLING_URL ?? 'ws://localhost:3000/signaling',
-  interpreterUrl: window.INTERPRETER_URL ?? 'ws://localhost:8000/ws/interpreter',
+  signalingUrl: window.SIGNALLING_URL ?? SIGNALING_URL,
+  interpreterUrl: window.INTERPRETER_URL ?? WS_INTERPRETER_URL,
   iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
 };
 

@@ -1,3 +1,8 @@
+// --- Server Configuration ---
+const API_URL = "https://signnodetogether-api.onrender.com";
+const SIGNALING_URL = "https://signnodetogether-signaling.onrender.com";
+const WS_INTERPRETER_URL = "wss://signnodetogether-api.onrender.com/ws/interpreter";
+
 const createUserBtn = document.getElementById("create-user");
 const username = document.getElementById("username");
 const allusersHtml = document.getElementById("allusers");
@@ -12,8 +17,8 @@ const micState = document.getElementById("micState");
 const detailStatus = document.getElementById("detailStatus");
 const connectionStatus = document.getElementById("connectionStatus");
 
-// Connect socket to signaling server (runs on port 9000)
-const socket = io("http://localhost:9000");
+// Connect socket to signaling server
+const socket = io(SIGNALING_URL);
 let localStream;
 let caller = [];
 
@@ -90,6 +95,7 @@ endCallBtn.addEventListener("click", (e) => {
 
 // Update connection pill on socket events
 socket.on("connect", () => {
+    console.log("Signaling server connected:", socket.id);
     if (connectionStatus) {
         connectionStatus.textContent = "Online";
         connectionStatus.dataset.state = "connected";
@@ -97,7 +103,17 @@ socket.on("connect", () => {
     if (detailStatus) detailStatus.textContent = "Connected to signaling server";
 });
 
+socket.on("connect_error", (error) => {
+    console.error("Signaling error:", error.message);
+    if (connectionStatus) {
+        connectionStatus.textContent = "Error";
+        connectionStatus.dataset.state = "error";
+    }
+    if (detailStatus) detailStatus.textContent = `Signaling error: ${error.message}`;
+});
+
 socket.on("disconnect", () => {
+    console.log("Signaling server disconnected");
     if (connectionStatus) {
         connectionStatus.textContent = "Offline";
         connectionStatus.dataset.state = "idle";
@@ -296,17 +312,19 @@ function drawLandmarks(landmarksData) {
 }
 
 async function connectInterpreter() {
-    const interpreterUrl = 'ws://127.0.0.1:8000/ws/interpreter';
-    interpreterSocket = new WebSocket(interpreterUrl);
+    console.log("Connecting to FastAPI WebSocket:", WS_INTERPRETER_URL);
+    const ws = new WebSocket(WS_INTERPRETER_URL);
+    interpreterSocket = ws;
 
-    interpreterSocket.onopen = () => {
-        console.log("✅ Connected to Python Interpreter WebSocket!");
+    ws.onopen = () => {
+        console.log("FastAPI WebSocket connected");
         startSendingFrames();
     };
 
-    interpreterSocket.onmessage = ({ data }) => {
+    ws.onmessage = (event) => {
+        console.log("Recognition result:", event.data);
         try {
-            const message = JSON.parse(data);
+            const message = JSON.parse(event.data);
             const subtitle = document.getElementById("subtitle");
 
             if (subtitle) {
@@ -354,13 +372,13 @@ async function connectInterpreter() {
         }
     };
 
-    interpreterSocket.onclose = () => {
-        console.log("Interpreter WebSocket closed");
-        stopSendingFrames();
+    ws.onerror = (error) => {
+        console.error("WebSocket error:", error);
     };
 
-    interpreterSocket.onerror = (err) => {
-        console.error("Interpreter connection failed:", err);
+    ws.onclose = () => {
+        console.log("WebSocket disconnected");
+        stopSendingFrames();
     };
 }
 

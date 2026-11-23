@@ -6,18 +6,64 @@ import { dirname, join } from 'path';
 
 const app = express();
 const server = createServer(app);
+
+const allowedOrigins = [
+    "https://signnodetogether-frontend.vercel.app",
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "http://localhost:8000",
+    "http://localhost:9000",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:8000",
+    "http://127.0.0.1:9000"
+];
+
+// Socket.IO server configuration with CORS for Vercel and local environments
 const io = new Server(server, {
     cors: {
-        origin: "*",
-        methods: ["GET", "POST"]
+        origin: (origin, callback) => {
+            // Allow requests with no origin (e.g. mobile apps, curl, etc.)
+            if (!origin) return callback(null, true);
+            if (
+                allowedOrigins.includes(origin) ||
+                origin.endsWith(".vercel.app")
+            ) {
+                return callback(null, true);
+            }
+            return callback(new Error("Not allowed by CORS"), false);
+        },
+        methods: ["GET", "POST"],
+        credentials: true
     }
 });
+
 const allusers = {};
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
+// Express CORS middleware
+app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && (allowedOrigins.includes(origin) || origin.endsWith(".vercel.app"))) {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+        res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+        res.setHeader("Access-Control-Allow-Credentials", "true");
+    }
+    if (req.method === "OPTIONS") {
+        return res.sendStatus(204);
+    }
+    next();
+});
+
 // Expose the frontend directory statically
 app.use(express.static(join(__dirname, "../frontend")));
+
+// Health check endpoint for Render
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "ok", service: "Signaling server" });
+});
 
 // Handle incoming HTTP request for index.html
 app.get("/", (req, res) => {
@@ -123,6 +169,8 @@ io.on("connection", (socket) => {
     });
 });
 
-server.listen(9000, () => {
-    console.log("Server listening on port 9000");
+const PORT = process.env.PORT || 9000;
+
+server.listen(PORT, () => {
+    console.log(`Signaling server running on ${PORT}`);
 });
