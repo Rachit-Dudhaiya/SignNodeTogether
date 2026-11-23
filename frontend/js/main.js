@@ -17,22 +17,36 @@ const micState = document.getElementById("micState");
 const detailStatus = document.getElementById("detailStatus");
 const connectionStatus = document.getElementById("connectionStatus");
 
-// Connect socket to signaling server with mobile-friendly reconnection options
-const socket = io(SIGNALING_URL, {
-    transports: ["websocket", "polling"],
-    reconnection: true,
-    reconnectionAttempts: Infinity,
-    reconnectionDelay: 1000,
-    reconnectionDelayMax: 5000,
-    timeout: 20000
-});
-
 // Show connecting state immediately instead of staying "Offline"
 if (connectionStatus) {
     connectionStatus.textContent = "Connecting...";
     connectionStatus.dataset.state = "connecting";
 }
 if (detailStatus) detailStatus.textContent = "Connecting to signaling server...";
+
+// Connect socket to signaling server with mobile-friendly reconnection options
+let socket;
+if (typeof io !== "undefined") {
+    socket = io(SIGNALING_URL, {
+        transports: ["websocket", "polling"],
+        reconnection: true,
+        reconnectionAttempts: Infinity,
+        reconnectionDelay: 1000,
+        reconnectionDelayMax: 5000,
+        timeout: 20000
+    });
+} else {
+    console.error("Socket.io library not loaded");
+    socket = {
+        on: () => {},
+        emit: () => {},
+        connected: false
+    };
+    if (connectionStatus) {
+        connectionStatus.textContent = "Signaling Offline";
+        connectionStatus.dataset.state = "error";
+    }
+}
 
 let localStream;
 let caller = [];
@@ -118,13 +132,15 @@ socket.on("connect", () => {
     if (detailStatus) detailStatus.textContent = "Connected to signaling server";
 });
 
-socket.io.on("reconnect_attempt", (attempt) => {
-    if (connectionStatus) {
-        connectionStatus.textContent = "Connecting...";
-        connectionStatus.dataset.state = "connecting";
-    }
-    if (detailStatus) detailStatus.textContent = `Server waking up / reconnecting (${attempt})...`;
-});
+if (socket && socket.io) {
+    socket.io.on("reconnect_attempt", (attempt) => {
+        if (connectionStatus) {
+            connectionStatus.textContent = "Connecting...";
+            connectionStatus.dataset.state = "connecting";
+        }
+        if (detailStatus) detailStatus.textContent = `Server waking up / reconnecting (${attempt})...`;
+    });
+}
 
 socket.on("reconnect", () => {
     console.log("Reconnected to signaling server:", socket.id);
