@@ -229,6 +229,10 @@ const endCall = () => {
     const placeholder = document.getElementById("remotePlaceholder");
     if (placeholder) placeholder.style.display = 'block';
 
+    if (interpreterReconnectTimer) {
+        clearTimeout(interpreterReconnectTimer);
+        interpreterReconnectTimer = null;
+    }
     if (interpreterSocket) {
         interpreterSocket.close();
         interpreterSocket = null;
@@ -311,98 +315,155 @@ function drawLandmarks(landmarksData) {
     });
 }
 
+let isSendingFrame = false;
+let interpreterReconnectTimer = null;
+
 async function connectInterpreter() {
+    if (interpreterReconnectTimer) {
+        clearTimeout(interpreterReconnectTimer);
+        interpreterReconnectTimer = null;
+    }
+
+    // Prevent multiple parallel WebSocket connections
+    if (interpreterSocket && (interpreterSocket.readyState === WebSocket.CONNECTING || interpreterSocket.readyState === WebSocket.OPEN)) {
+        return;
+    }
+
     console.log("Connecting to FastAPI WebSocket:", WS_INTERPRETER_URL);
-    const ws = new WebSocket(WS_INTERPRETER_URL);
-    interpreterSocket = ws;
+    try {
+        const ws = new WebSocket(WS_INTERPRETER_URL);
+        interpreterSocket = ws;
 
-    ws.onopen = () => {
-        console.log("FastAPI WebSocket connected");
-        startSendingFrames();
-    };
-
-    ws.onmessage = (event) => {
-        console.log("Recognition result:", event.data);
-        try {
-            const message = JSON.parse(event.data);
+        ws.onopen = () => {
+            console.log("FastAPI WebSocket connected");
             const subtitle = document.getElementById("subtitle");
-
-            if (subtitle) {
-                if (message.status === 'success') {
-                    // Draw landmarks skeleton overlay
-                    drawLandmarks(message.landmarks);
-
-                    if (message.gesture) {
-                        subtitle.textContent = `Gesture: ${message.gesture}`;
-                        
-                        // Text-to-Speech Logic (Respect setting toggle)
-                        const ttsEnabled = localStorage.getItem('snt_tts') !== 'false';
-
-                        if (ttsEnabled && message.gesture !== lastSpokenGesture && message.gesture !== "Model not trained yet" && message.gesture !== "Unrecognized") {
-                            // If they change gesture, clear the timer
-                            if (gestureDebounceTimer) clearTimeout(gestureDebounceTimer);
-                            
-                            // Only speak if they hold the sign steady for 800ms
-                            gestureDebounceTimer = setTimeout(() => {
-                                lastSpokenGesture = message.gesture;
-                                if ('speechSynthesis' in window) {
-                                    const utterance = new SpeechSynthesisUtterance(message.gesture);
-                                    utterance.rate = 1.0;
-                                    utterance.pitch = 1.0;
-                                    window.speechSynthesis.speak(utterance);
-                                }
-                            }, 800);
-                        }
-                    } else if (message.hands_detected > 0) {
-                        subtitle.textContent = `Hands Detected: ${message.hands_detected}`;
-                    } else {
-                        subtitle.textContent = "No hand detected";
-                        // Reset spoken gesture if no hand is detected
-                        if (lastSpokenGesture !== null) {
-                            lastSpokenGesture = null;
-                            if (gestureDebounceTimer) clearTimeout(gestureDebounceTimer);
-                        }
-                    }
-                } else {
-                    subtitle.textContent = `Error: ${message.message}`;
-                }
+            if (subtitle && subtitle.textContent.includes("Reconnecting")) {
+                subtitle.textContent = "Interpreter ready";
             }
-        } catch (e) {
-            console.error("Interpreter message error:", e);
-        }
-    };
+            isSendingFrame = false;
+            startSendingFrames();
+        };
 
-    ws.onerror = (error) => {
-        console.error("WebSocket error:", error);
-    };
+        ws.onmessage = (event) => {
+            isSendingFrame = false; // Response received, ready for next frame
+            console.log("Recognition result:", event.data);
+            try {
+                const message = JSON.parse(event.data);
+                const subtitle = document.getElementById("subtitle");
 
-    ws.onclose = () => {
-        console.log("WebSocket disconnected");
-        stopSendingFrames();
-    };
+                if (subtitle) {
+                    if (message.status === 'success') {
+                        // Draw landmarks skeleton overlay
+                        drawLandmarks(message.landmarks);
+
+                        if (message.gesture) {
+                            subtitle.textContent = `Gesture: ${message.gesture}`;
+                            
+                            // Text-to-Speech Logic (Respect setting toggle)
+                            const ttsEnabled = localStorage.getItem('snt_tts') !== 'false';
+
+                            if (ttsEnabled && message.gesture !== lastSpokenGesture && message.gesture !== "Model not trained yet" && message.gesture !== "Unrecognized") {
+                                // If they change gesture, clear the timer
+                                if (gestureDebounceTimer) clearTimeout(gestureDebounceTimer);
+                                
+                                // Only speak if they hold the sign steady for 800ms
+                                gestureDebounceTimer = setTimeout(() => {
+                                    lastSpokenGesture = message.gesture;
+                                    if ('speechSynthesis' in window) {
+                                        const utterance = new SpeechSynthesisUtterance(message.gesture);
+                                        utterance.rate = 1.0;
+                                        utterance.pitch = 1.0;
+                                        window.speechSynthesis.speak(utterance);
+                                    }
+                                }, 800);
+                            }
+                        } else if (message.hands_detected > 0) {
+                            subtitle.textContent = `Hands Detected: ${message.hands_detected}`;
+                        } else {
+                            subtitle.textContent = "No hand detected";
+                            // Reset spoken gesture if no hand is detected
+                            if (lastSpokenGesture !== null) {
+                                lastSpokenGesture = null;
+                                if (gestureDebounceTimer) clearTimeout(gestureDebounceTimer);
+                            }
+                        }
+                    } else {
+                        subtitle.textContent = `Error: ${message.message}`;
+                    }
+                }
+            } catch (e) {
+                console.error("Interpreter message error:", e);
+            }
+        };
+
+        ws.onerror = (error) => {
+            console.error("WebSocket error:", error);
+            isSendingFrame = false;
+        };
+
+        ws.onclose = (event) => {
+            console.log(`WebSocket disconnected (code: ${event.code}, reason: ${event.reason || 'normal'})`);
+            isSendingFrame = false;
+            stopSendingFrames();
+
+            // Automatically attempt reconnect after 2.5 seconds if local camera stream is active
+            if (localStream && localStream.active) {
+                const subtitle = document.getElementById("subtitle");
+                if (subtitle) subtitle.textContent = "Reconnecting interpreter...";
+                interpreterReconnectTimer = setTimeout(() => {
+                    console.log("Attempting to reconnect interpreter WebSocket...");
+                    connectInterpreter();
+                }, 2500);
+            }
+        };
+    } catch (e) {
+        console.error("Failed to initialize interpreter WebSocket:", e);
+    }
 }
 
 function startSendingFrames() {
+    if (interpreterInterval) {
+        clearInterval(interpreterInterval);
+        interpreterInterval = null;
+    }
+
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
 
     interpreterInterval = setInterval(() => {
-        if (interpreterSocket && interpreterSocket.readyState === WebSocket.OPEN && localStream) {
-            const video = document.getElementById("localVideo");
+        if (!interpreterSocket || interpreterSocket.readyState !== WebSocket.OPEN || !localStream) {
+            return;
+        }
 
-            // Make sure the video is actively playing and has dimensions
-            if (video && video.videoWidth > 0 && video.videoHeight > 0) {
-                canvas.width = video.videoWidth;
-                canvas.height = video.videoHeight;
+        // Pacing: Skip frame if previous frame is still processing or socket buffer is busy
+        if (isSendingFrame || interpreterSocket.bufferedAmount > 0) {
+            return;
+        }
 
-                context.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-                canvas.toBlob((blob) => {
-                    if (blob && interpreterSocket.readyState === WebSocket.OPEN) {
-                        interpreterSocket.send(blob);
-                    }
-                }, "image/jpeg", 0.8);
+        const video = document.getElementById("localVideo");
+        if (video && video.videoWidth > 0 && video.videoHeight > 0) {
+            // Downscale to max dimension 480px (reduces frame size from ~300KB to ~15KB, saving 95% bandwidth & CPU)
+            const maxDim = 480;
+            let targetW = video.videoWidth;
+            let targetH = video.videoHeight;
+            if (targetW > maxDim || targetH > maxDim) {
+                const scale = maxDim / Math.max(targetW, targetH);
+                targetW = Math.round(targetW * scale);
+                targetH = Math.round(targetH * scale);
             }
+
+            canvas.width = targetW;
+            canvas.height = targetH;
+            context.drawImage(video, 0, 0, targetW, targetH);
+
+            isSendingFrame = true;
+            canvas.toBlob((blob) => {
+                if (blob && interpreterSocket && interpreterSocket.readyState === WebSocket.OPEN) {
+                    interpreterSocket.send(blob);
+                } else {
+                    isSendingFrame = false;
+                }
+            }, "image/jpeg", 0.65);
         }
     }, 150);
 }
@@ -412,6 +473,7 @@ function stopSendingFrames() {
         clearInterval(interpreterInterval);
         interpreterInterval = null;
     }
+    isSendingFrame = false;
 }
 
 

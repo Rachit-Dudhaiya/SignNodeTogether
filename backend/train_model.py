@@ -57,9 +57,18 @@ def extract_features(multi_hand_landmarks):
     return features
 
 def main():
-    data_dir = os.path.join(os.path.dirname(__file__), 'data', 'indian')
+    # Support both 'Indian' and 'indian' case for cross-platform compatibility (Windows vs Linux)
+    data_dir = os.path.join(os.path.dirname(__file__), 'data', 'Indian')
+    if not os.path.exists(data_dir):
+        data_dir = os.path.join(os.path.dirname(__file__), 'data', 'indian')
+
     models_dir = os.path.join(os.path.dirname(__file__), 'models')
     os.makedirs(models_dir, exist_ok=True)
+
+    if not os.path.exists(data_dir):
+        print(f"Dataset directory not found at: {data_dir}")
+        print("Note: The dataset is only needed for local training. For deployment, the pre-trained 'backend/models/isl_model.pkl' is loaded directly by the server.")
+        return
 
     landmarker_model_path = os.path.join(models_dir, 'hand_landmarker.task')
     landmarker_options = vision.HandLandmarkerOptions(

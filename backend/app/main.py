@@ -1,3 +1,4 @@
+import asyncio
 import base64
 import sys
 from pathlib import Path
@@ -67,6 +68,10 @@ async def websocket_endpoint(websocket: WebSocket):
         while True:
             # Receive generic WebSocket frame
             message = await websocket.receive()
+            if message.get("type") == "websocket.disconnect":
+                print("Client disconnected cleanly (receive type disconnect)")
+                break
+
             bytes_data = None
 
             # Handle Binary bytes (ArrayBuffer / Blob)
@@ -81,9 +86,12 @@ async def websocket_endpoint(websocket: WebSocket):
                 bytes_data = base64.b64decode(text_data)
 
             if bytes_data:
-                # Process image through model predictor
-                result = predictor.process_frame(bytes_data)
-                await websocket.send_json(result)
+                try:
+                    # Run CPU-bound prediction in worker thread so event loop remains non-blocking
+                    result = await asyncio.to_thread(predictor.process_frame, bytes_data)
+                    await websocket.send_json(result)
+                except Exception as frame_err:
+                    print(f"Error processing frame: {frame_err}")
 
     except WebSocketDisconnect:
         print("Client disconnected cleanly")
