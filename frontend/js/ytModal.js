@@ -165,7 +165,25 @@
         </div>
         <div class="yt-modal-info">
           <p id="ytModalDesc" class="yt-modal-desc">Learn the correct hand orientation, movement trajectory, and facial expressions for this Indian Sign Language gesture.</p>
-          <div id="ytAlphabetPicker" class="yt-alphabet-picker" style="display:none;">
+          
+          <!-- PROFESSIONAL CREATOR CREDIT & ATTRIBUTION BANNER -->
+          <div class="yt-credit-banner" style="margin-top:12px;padding:12px 14px;background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #3B82F6;border-radius:8px;font-size:12px;color:#334155;line-height:1.5;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+              <span style="font-weight:700;color:#0F172A;display:flex;align-items:center;gap:6px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#EF4444"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                Educational Attribution &amp; Creator Credit
+              </span>
+              <span style="font-size:11px;color:#64748B;background:#FFFFFF;padding:2px 8px;border-radius:12px;border:1px solid #CBD5E1;">Non-Commercial Learning</span>
+            </div>
+            <p style="margin:0 0 6px;font-size:11.5px;color:#475569;">
+              This instructional video demonstration is created by the original content creators on YouTube. We gratefully reference and embed these tutorials in <strong>SignNodeTogether</strong> for non-commercial educational, accessibility, and sign-language learning purposes. All rights and intellectual property belong entirely to the original creators.
+            </p>
+            <div style="display:flex;align-items:center;gap:12px;font-size:11.5px;flex-wrap:wrap;">
+              <a id="ytCreditChannelLink" href="https://www.youtube.com/watch?v=5vHmvYA8Z6Q" target="_blank" rel="noopener noreferrer" style="color:#2563EB;font-weight:600;text-decoration:underline;">Support &amp; watch directly on YouTube ↗</a>
+            </div>
+          </div>
+
+          <div id="ytAlphabetPicker" class="yt-alphabet-picker" style="display:none;margin-top:14px;">
             <div style="width:100%;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
               <span>🔤 Jump to Letter Clip:</span>
               <span id="ytActiveLetterBadge" style="color:var(--blue);font-weight:800;">Letter A (0:02)</span>
@@ -355,6 +373,8 @@
     const directUrl = `https://www.youtube.com/watch?v=rSdMIbicwgs&t=${data.start}s`;
     if (directLink) directLink.href = directUrl;
     if (directHeaderLink) directHeaderLink.href = directUrl;
+    const creditLink = document.getElementById('ytCreditChannelLink');
+    if (creditLink) creditLink.href = directUrl;
 
     document.querySelectorAll('.yt-alpha-chip').forEach(chip => {
       chip.classList.toggle('active', chip.getAttribute('data-letter') === l);
@@ -387,6 +407,8 @@
       const directUrl = `https://www.youtube.com/watch?v=${currentVideoState.videoId}`;
       if (directLink) directLink.href = directUrl;
       if (directHeaderLink) directHeaderLink.href = directUrl;
+      const creditLink = document.getElementById('ytCreditChannelLink');
+      if (creditLink) creditLink.href = directUrl;
       iframe.src = `https://www.youtube.com/embed/${currentVideoState.videoId}?autoplay=1&enablejsapi=1&rel=0&modestbranding=1&playsinline=1`;
     }
   };
@@ -484,6 +506,8 @@
     const directUrl = `https://www.youtube.com/watch?v=${videoId}${typeof start === 'number' ? '&t=' + start + 's' : ''}`;
     if (directLink) directLink.href = directUrl;
     if (directHeaderLink) directHeaderLink.href = directUrl;
+    const creditLink = document.getElementById('ytCreditChannelLink');
+    if (creditLink) creditLink.href = directUrl;
 
     // Show/hide alphabet letter selector inside modal
     if (pickerEl) {

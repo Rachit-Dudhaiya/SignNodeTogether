@@ -153,4 +153,24 @@ SignNodeTogether/
 
 ---
 
+## 🎬 Video Resources & Educational Attribution
+
+**SignNodeTogether** incorporates authentic, high-quality Indian Sign Language (ISL) video demonstrations to give users and learners accurate visual models for two-handed finger spelling, daily greetings, and emergency vocabulary.
+
+### 📺 Referenced Video Resources
+
+| Category | Educational Focus | Direct Tutorial Link |
+|---|---|---|
+| 🤝 **Greetings & Common Vocabulary** | Namaste, Hello, Welcome, Thank You, Help, Friend | [Watch on YouTube](https://youtu.be/5vHmvYA8Z6Q) |
+| 🔤 **A to Z Alphabet** | Standard Two-Handed ISL Finger-Spelling Guide (A–Z) | [Watch on YouTube](https://youtu.be/rSdMIbicwgs) |
+| ⏰ **Time Greetings** | Good Morning, Afternoon, Evening, Night Phrases | [Watch on YouTube](https://youtu.be/YWQusITLYyE) |
+| 🚨 **Emergency & Medical Signs** | Doctor, Hospital, Police, Danger, Emergency Terms | [Watch on YouTube](https://youtu.be/7V2e2RXZX8Y) |
+
+### 📜 Attribution & Fair Use Statement
+- **Creator Credit**: All instructional video demonstrations linked or embedded in this project are the intellectual property of their respective creators and YouTube channels.
+- **Educational Purpose**: These materials are featured strictly for **non-commercial educational, accessibility, and informational learning purposes** to assist the deaf and hard-of-hearing communities and individuals learning Indian Sign Language.
+- **Support Original Creators**: We encourage all learners to visit the original creator channels on YouTube, support their work, and subscribe to their content. Direct links with specific clip timestamps are provided throughout the application for clear, transparent attribution.
+
+---
+
 <p align="center">Made with ❤️ to empower the Deaf community through technology</p>
