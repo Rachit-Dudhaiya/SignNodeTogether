@@ -24,6 +24,11 @@ if (connectionStatus) {
 }
 if (detailStatus) detailStatus.textContent = "Connecting to signaling server...";
 
+if (username && !username.value) {
+    const savedName = localStorage.getItem("snt_fullname");
+    if (savedName) username.value = savedName;
+}
+
 // Connect socket to signaling server with mobile-friendly reconnection options
 let socket;
 if (typeof io !== "undefined") {

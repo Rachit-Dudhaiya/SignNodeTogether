@@ -50,7 +50,7 @@
           </div>
           <div class="profile-actions">
             <button class="btn btn--secondary btn--sm" id="editProfileBtn" onclick="toggleEditMode()">🪪 Edit Profile Details</button>
-            <a href="./signin.html" class="btn btn--danger btn--sm">Logout →</a>
+            <a href="./signin.html" class="btn btn--danger btn--sm" onclick="event.preventDefault(); if (window.sntApi) { sntApi.logout(); } else { window.location.href='./signin.html'; }">Logout →</a>
           </div>
           <!-- Decorative circle -->
           <div style="position:absolute;right:24px;top:20px;width:64px;height:64px;border-radius:50%;background:var(--blue-light);opacity:0.5;"></div>
@@ -177,6 +177,7 @@
       </div>
     </footer>
 
+    <script src="./js/api.js"></script>
     <script>
       let isEditMode = false;
 
@@ -312,31 +313,49 @@
         }
       }
 
-      function saveSettings() {
+      async function saveSettings() {
         const fullnameInput = document.getElementById('fullname');
         const emailInput = document.getElementById('acad-email');
-        if (fullnameInput) {
-          localStorage.setItem('snt_fullname', fullnameInput.value);
-        }
-        if (emailInput) {
-          localStorage.setItem('snt_email', emailInput.value);
-        }
-
         const ttsToggle = document.getElementById('toggleTTS');
         const landmarksToggle = document.getElementById('toggleLandmarks');
         const hcToggle = document.getElementById('toggleHighContrast');
         const twoFaToggle = document.getElementById('toggle2FA');
+
+        const btn = document.getElementById('saveChangesBtn');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Saving to database…';
+        }
+
+        const newName = fullnameInput ? fullnameInput.value.trim() : null;
+        if (newName) localStorage.setItem('snt_fullname', newName);
 
         if (ttsToggle) localStorage.setItem('snt_tts', ttsToggle.checked ? 'true' : 'false');
         if (landmarksToggle) localStorage.setItem('snt_landmarks', landmarksToggle.checked ? 'true' : 'false');
         if (hcToggle) localStorage.setItem('snt_high_contrast', hcToggle.checked ? 'true' : 'false');
         if (twoFaToggle) localStorage.setItem('snt_2fa', twoFaToggle.checked ? 'true' : 'false');
 
+        // Persist to MySQL backend if user is authenticated
+        if (window.sntApi && sntApi.getToken()) {
+          try {
+            await sntApi.updateProfile({
+              fullname: newName,
+              two_factor_enabled: twoFaToggle ? twoFaToggle.checked : true
+            });
+            await sntApi.updateSettings({
+              tts_enabled: ttsToggle ? ttsToggle.checked : true,
+              landmarks_enabled: landmarksToggle ? landmarksToggle.checked : true,
+              high_contrast: hcToggle ? hcToggle.checked : false
+            });
+          } catch (err) {
+            console.warn('Could not sync to backend MySQL:', err);
+          }
+        }
+
         if (isEditMode) {
           toggleEditMode();
         }
 
-        const btn = document.getElementById('saveChangesBtn');
         if (btn) {
           btn.disabled = false;
           btn.textContent = 'Saved ✓';
@@ -347,6 +366,28 @@
             btn.disabled = true;
           }, 2000);
         }
+      }
+
+      // Fetch fresh profile from MySQL if authenticated
+      if (window.sntApi && sntApi.getToken()) {
+        sntApi.getMe().then(user => {
+          if (!user) return;
+          const fullnameInput = document.getElementById('fullname');
+          if (fullnameInput) fullnameInput.value = user.fullname;
+          const profileName = document.getElementById('profileName');
+          if (profileName) profileName.textContent = user.fullname;
+          const emailInput = document.getElementById('acad-email');
+          if (emailInput) emailInput.value = user.email;
+          const profileEmail = document.getElementById('profileEmail');
+          if (profileEmail) profileEmail.textContent = '✉ ' + user.email;
+          const profileAvatar = document.getElementById('profileAvatar');
+          if (profileAvatar) {
+            const initials = user.fullname.trim().split(/\s+/).map(w => w[0].toUpperCase()).join('').slice(0, 2);
+            profileAvatar.textContent = initials;
+          }
+        }).catch(err => {
+          console.warn('Could not fetch user from backend:', err);
+        });
       }
     </script>
     <script src="./js/nav.js"></script>

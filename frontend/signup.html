@@ -25,6 +25,8 @@
           <p class="auth-subtitle">Start using Indian Sign Language detection in seconds</p>
 
           <form id="signup-form" onsubmit="handleSignUp(event)">
+            <div id="signup-error" style="display:none;background:#FEE2E2;border:1px solid #EF4444;color:#B91C1C;padding:10px 14px;border-radius:8px;font-size:13px;font-weight:600;margin-bottom:14px;"></div>
+
             <div class="form-group">
               <label class="form-label" for="fullname">Full Name</label>
               <input class="form-input" type="text" id="fullname" placeholder="Enter a Full Name" autocomplete="name" required />
@@ -78,27 +80,61 @@
       </div>
     </main>
 
+    <script src="./js/api.js"></script>
     <script>
       function togglePwd(id) {
         const inp = document.getElementById(id);
         inp.type = inp.type === 'password' ? 'text' : 'password';
       }
-      function handleSignUp(e) {
+      async function handleSignUp(e) {
         e.preventDefault();
         const fullname = document.getElementById('fullname').value.trim();
         const email = document.getElementById('email').value.trim();
         const pwd = document.getElementById('password').value;
         const confirm = document.getElementById('confirm').value;
-
-        if (pwd !== confirm) { alert('Passwords do not match.'); return; }
-
-        if (fullname) localStorage.setItem('snt_fullname', fullname);
-        if (email) localStorage.setItem('snt_email', email);
-
         const btn = document.getElementById('signup-btn');
+        const errBox = document.getElementById('signup-error');
+
+        if (errBox) errBox.style.display = 'none';
+
+        if (pwd !== confirm) {
+          if (errBox) {
+            errBox.textContent = 'Passwords do not match.';
+            errBox.style.display = 'block';
+          } else {
+            alert('Passwords do not match.');
+          }
+          return;
+        }
+
+        if (pwd.length < 6) {
+          if (errBox) {
+            errBox.textContent = 'Password must be at least 6 characters.';
+            errBox.style.display = 'block';
+          } else {
+            alert('Password must be at least 6 characters.');
+          }
+          return;
+        }
+
         btn.textContent = 'Creating account…';
         btn.disabled = true;
-        setTimeout(() => { window.location.href = './dashboard.html'; }, 900);
+
+        try {
+          await sntApi.signup({ fullname, email, password: pwd });
+          btn.textContent = 'Account Created! Redirecting…';
+          btn.style.background = 'var(--green)';
+          setTimeout(() => { window.location.href = './dashboard.html'; }, 600);
+        } catch (err) {
+          btn.textContent = 'Create account →';
+          btn.disabled = false;
+          if (errBox) {
+            errBox.textContent = err.message || 'Failed to create account. Please try again.';
+            errBox.style.display = 'block';
+          } else {
+            alert(err.message || 'Failed to create account.');
+          }
+        }
       }
     </script>
     <script src="./js/googleAuthModal.js"></script>

@@ -11,8 +11,22 @@ if str(backend_dir) not in sys.path:
     sys.path.insert(0, str(backend_dir))
 
 from app.model_inference import ModelPredictor
+from app.database import engine, Base, check_db_health
+from app import models
+from app.routers import auth, history
+
+# Automatically initialize database tables
+try:
+    Base.metadata.create_all(bind=engine)
+    print("Database tables initialized successfully.")
+except Exception as e:
+    print(f"Warning: Could not auto-create database tables on startup: {e}")
 
 app = FastAPI(title="SignNodeTogether API")
+
+# Register API routers
+app.include_router(auth.router)
+app.include_router(history.router)
 
 ALLOWED_ORIGINS = [
     "https://signnodetogether-frontend.vercel.app",
@@ -59,6 +73,10 @@ def read_root():
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+@app.get("/api/db-status")
+def db_status():
+    return check_db_health()
 
 @app.websocket("/ws/interpreter")
 async def websocket_endpoint(websocket: WebSocket):

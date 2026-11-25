@@ -1,6 +1,34 @@
 # Backend
 
-FastAPI owns frame validation and ISL inference. The model is intentionally optional in the scaffold; set `ISL_MODEL_PATH` after a trained bundle is available.
+FastAPI owns frame validation, ISL inference, and MySQL database management.
+
+## Database (MySQL)
+
+SignNodeTogether uses a MySQL database with SQLAlchemy ORM and PyMySQL.
+
+### Tables:
+- `users`: User authentication, profile info, and academic institution. Passwords hashed using `bcrypt`.
+- `user_settings`: User accessibility preferences (`tts_enabled`, `landmarks_enabled`, `high_contrast`).
+- `call_history`: Real-time WebRTC call sessions and durations.
+
+### Setup Instructions:
+
+1. **Import Schema (Optional / Standalone MySQL):**
+   ```bash
+   mysql -u root -p < backend/schema.sql
+   ```
+   *(Note: FastAPI also automatically initializes and creates missing tables on startup via SQLAlchemy `create_all`)*
+
+2. **Configure Environment Variables (`.env`):**
+   Copy `.env.example` to `.env`:
+   ```bash
+   cp backend/.env.example backend/.env
+   ```
+   Set your connection string:
+   ```env
+   DATABASE_URL=mysql+pymysql://username:password@hostname:3306/signnodetogether
+   ```
+   *(If MySQL is not available locally or in dev, the server gracefully falls back to local SQLite to ensure zero-downtime execution)*
 
 ## Run
 
@@ -11,9 +39,17 @@ pip install -r backend\requirements.txt
 python -m uvicorn backend.app.main:app --reload --port 8000
 ```
 
-Endpoints:
+## API Endpoints:
 
-- `GET /health`
-- `WS /ws/interpreter`
+- `GET /health` - Service health check
+- `GET /api/db-status` - Database health & table diagnostics
+- `POST /api/auth/signup` - Register a new user account
+- `POST /api/auth/signin` - Authenticate user & get JWT token
+- `GET /api/auth/me` - Get current authenticated user profile
+- `PUT /api/auth/profile` - Update profile details
+- `PUT /api/auth/password` - Change password
+- `PUT /api/auth/settings` - Update accessibility preferences
+- `GET /api/history/calls` - Retrieve call history
+- `POST /api/history/calls` - Record completed call
+- `WS /ws/interpreter` - Real-time ISL WebSocket inference
 
-The shared feature contract is exactly 126 numeric values: two ordered hands, 21 landmarks per hand, and x/y/z coordinates.

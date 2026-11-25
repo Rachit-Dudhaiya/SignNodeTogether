@@ -95,6 +95,18 @@
     if (localStorage.getItem('snt_high_contrast') === 'true') {
       document.body.classList.add('high-contrast');
     }
+
+    // Update user profile representation in navbar if logged in
+    const userName = localStorage.getItem('snt_fullname');
+    const userTier = localStorage.getItem('snt_tier');
+    if (userName) {
+      const initials = userName.trim().split(/\s+/).map(w => w[0].toUpperCase()).join('').slice(0, 2);
+      document.querySelectorAll('.nav-user-name').forEach(el => el.textContent = userName);
+      document.querySelectorAll('.nav-avatar').forEach(el => el.textContent = initials);
+      if (userTier) {
+        document.querySelectorAll('.nav-user-tier').forEach(el => el.textContent = userTier);
+      }
+    }
   }
 
   if (document.readyState === 'loading') {

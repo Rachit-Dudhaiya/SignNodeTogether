@@ -13,6 +13,8 @@ npm-debug.log*
 .env
 .env.*
 !.env.example
+*.db
+*.sqlite3
 
 # Datasets (large files stay local)
 backend/data/*

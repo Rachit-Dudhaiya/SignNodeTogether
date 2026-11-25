@@ -141,7 +141,7 @@
     label.style.color     = lvl.color;
   };
 
-  window.cpSubmit = function () {
+  window.cpSubmit = async function () {
     var cur  = document.getElementById('cpCurrentPassword').value.trim();
     var nw   = document.getElementById('cpNewPassword').value;
     var conf = document.getElementById('cpConfirmPassword').value;
@@ -149,16 +149,27 @@
 
     cpHideError();
     if (!cur)           { cpShowError('Please enter your current password.'); return; }
-    if (nw.length < 8)  { cpShowError('New password must be at least 8 characters.'); return; }
+    if (nw.length < 6)  { cpShowError('New password must be at least 6 characters.'); return; }
     if (nw !== conf)    { cpShowError('Passwords do not match. Please try again.'); return; }
 
     btn.textContent = 'Updating…';
     btn.disabled = true;
-    setTimeout(function () {
+
+    try {
+      if (window.sntApi && window.sntApi.getToken()) {
+        await window.sntApi.changePassword({
+          current_password: cur,
+          new_password: nw
+        });
+      }
       btn.textContent    = '✓ Password Updated';
       btn.style.background = 'var(--green)';
       setTimeout(function () { closeChangePasswordModal(); }, 1200);
-    }, 1200);
+    } catch (err) {
+      btn.textContent = 'Update Password';
+      btn.disabled = false;
+      cpShowError(err.message || 'Failed to update password. Please check your current password.');
+    }
   };
 
   function cpShowError(msg) {
