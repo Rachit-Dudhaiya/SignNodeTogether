@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Live Video Call – SignNodeTogether</title>
     <meta name="description" content="Peer-to-peer encrypted WebRTC video call with real-time ISL detection, subtitles, and sign language transcription." />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./style.css?v=3" />
   </head>
   <body>
 
@@ -43,7 +43,7 @@
         <!-- VIDEO AREA -->
         <div class="video-stage">
           <div class="video-tile remote-tile">
-            <div class="tile-label">Remote signer</div>
+            <div class="tile-label" id="remoteTileLabel">Remote signer</div>
             <div class="empty-video" id="remotePlaceholder">Waiting for a second person to join</div>
             <video id="remoteVideo" autoplay playsinline webkit-playsinline></video>
             <div class="subtitle" id="subtitle">No prediction yet</div>
@@ -52,6 +52,7 @@
             <div class="tile-label">You</div>
             <video id="localVideo" autoplay muted playsinline webkit-playsinline></video>
             <canvas id="landmarkCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;transform:scaleX(-1);"></canvas>
+            <div class="subtitle local-subtitle" id="localSubtitle" style="display:none;">Ready</div>
             <div class="camera-message" id="cameraMessage">Camera is off</div>
           </div>
         </div>
@@ -88,9 +89,9 @@
       </section>
     </main>
 
-    <script src="./js/socket.io.js?v=2"></script>
+    <script src="./js/socket.io.js?v=3"></script>
     <script src="./js/api.js"></script>
-    <script src="./js/main.js?v=2"></script>
+    <script src="./js/main.js?v=3"></script>
     <script src="./js/nav.js"></script>
     <script src="./js/changePasswordModal.js"></script>
     <script src="./js/ytModal.js"></script>

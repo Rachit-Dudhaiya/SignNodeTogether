@@ -58,6 +58,101 @@ let caller = [];
 
 let interpreterSocket;
 let interpreterInterval;
+let dataChannel = null;
+let lastSpokenRemoteGesture = null;
+let remoteGestureDebounceTimer = null;
+
+function setupDataChannel(channel) {
+    if (!channel) return;
+    dataChannel = channel;
+    dataChannel.onopen = () => {
+        console.log("RTCDataChannel open for real-time ISL subtitles");
+    };
+    dataChannel.onmessage = (event) => {
+        try {
+            const data = JSON.parse(event.data);
+            if (data.type === "sign-detected") {
+                onPeerSignReceived(data);
+            }
+        } catch (e) {
+            console.error("DataChannel parse error:", e);
+        }
+    };
+    dataChannel.onclose = () => {
+        console.log("RTCDataChannel closed");
+    };
+    dataChannel.onerror = (err) => {
+        console.warn("RTCDataChannel error:", err);
+    };
+}
+
+function onPeerSignReceived({ from, gesture, hands_detected }) {
+    const subtitle = document.getElementById("subtitle");
+    if (!subtitle) return;
+
+    if (gesture && gesture !== "Model not trained yet" && gesture !== "Unrecognized") {
+        subtitle.textContent = `${from || "Remote"}: ${gesture}`;
+        subtitle.style.borderLeftColor = "var(--green)";
+        subtitle.style.display = "block";
+
+        // Speak remote peer's sign if TTS setting is enabled on this client
+        const ttsEnabled = localStorage.getItem('snt_tts') !== 'false';
+        if (ttsEnabled && gesture !== lastSpokenRemoteGesture) {
+            if (remoteGestureDebounceTimer) clearTimeout(remoteGestureDebounceTimer);
+            remoteGestureDebounceTimer = setTimeout(() => {
+                lastSpokenRemoteGesture = gesture;
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(gesture);
+                    utterance.rate = 1.0;
+                    utterance.pitch = 1.0;
+                    window.speechSynthesis.speak(utterance);
+                }
+            }, 500);
+        }
+    } else if (hands_detected > 0) {
+        subtitle.textContent = `${from || "Remote"} is signing...`;
+        subtitle.style.borderLeftColor = "var(--blue)";
+    } else {
+        subtitle.textContent = "No hand detected";
+        subtitle.style.borderLeftColor = "var(--blue)";
+        if (lastSpokenRemoteGesture !== null) {
+            lastSpokenRemoteGesture = null;
+            if (remoteGestureDebounceTimer) clearTimeout(remoteGestureDebounceTimer);
+        }
+    }
+}
+
+function broadcastSignToPeer(gesture, hands_detected) {
+    if (!caller || caller.length < 2) return;
+    const remoteUser = (caller[0] === username.value ? caller[1] : caller[0]);
+    if (!remoteUser) return;
+
+    const payload = {
+        type: "sign-detected",
+        from: username.value,
+        gesture: gesture || "",
+        hands_detected: hands_detected || 0
+    };
+
+    // 1. Direct peer-to-peer RTCDataChannel (Ultra low latency)
+    if (dataChannel && dataChannel.readyState === "open") {
+        try {
+            dataChannel.send(JSON.stringify(payload));
+        } catch (e) {
+            // fallback to socket relay
+        }
+    }
+
+    // 2. Socket.IO relay (Guaranteed fallback delivery)
+    if (socket && socket.connected) {
+        socket.emit("sign-detected", {
+            from: username.value,
+            to: remoteUser,
+            gesture: gesture || "",
+            hands_detected: hands_detected || 0
+        });
+    }
+}
 
 // Single Method for peer connection
 const PeerConnection = (function () {
@@ -72,6 +167,12 @@ const PeerConnection = (function () {
             ]
         };
         peerConnection = new RTCPeerConnection(config);
+
+        // Listen for RTCDataChannel created by the caller
+        peerConnection.ondatachannel = function (event) {
+            console.log("Received remote RTCDataChannel:", event.channel.label);
+            setupDataChannel(event.channel);
+        };
 
         // add local stream to peer connection
         if (localStream) {
@@ -244,6 +345,11 @@ socket.on("offer", async ({ from, to, offer }) => {
     socket.emit("answer", { from, to, answer: pc.localDescription });
     caller = [from, to];
     endCallBtn.style.display = 'block';
+
+    const remoteLabel = document.getElementById("remoteTileLabel");
+    if (remoteLabel) remoteLabel.textContent = `Remote: ${from}`;
+    const subtitle = document.getElementById("subtitle");
+    if (subtitle) subtitle.textContent = `Connected with ${from}`;
 });
 
 socket.on("answer", async ({ from, to, answer }) => {
@@ -253,6 +359,12 @@ socket.on("answer", async ({ from, to, answer }) => {
     endCallBtn.style.display = 'block';
     socket.emit("end-call", { from, to });
     caller = [from, to];
+
+    const remoteUser = (caller[0] === username.value ? caller[1] : caller[0]);
+    const remoteLabel = document.getElementById("remoteTileLabel");
+    if (remoteLabel && remoteUser) remoteLabel.textContent = `Remote: ${remoteUser}`;
+    const subtitle = document.getElementById("subtitle");
+    if (subtitle) subtitle.textContent = `Connected with ${remoteUser}`;
 });
 
 socket.on("icecandidate", async candidate => {
@@ -276,14 +388,27 @@ socket.on("busy", ({ to }) => {
     endCall();
 });
 
+// Real-time peer gesture received over Socket.IO signaling relay
+socket.on("peer-sign-detected", ({ from, gesture, hands_detected }) => {
+    onPeerSignReceived({ from, gesture, hands_detected });
+});
 
 // start call method
 const startCall = async (user) => {
     if (detailStatus) detailStatus.textContent = `Calling ${user}...`;
-    console.log({ user })
+    console.log({ user });
     const pc = PeerConnection.getInstance();
+
+    // Create RTCDataChannel on caller side
+    try {
+        const dc = pc.createDataChannel("isl-channel", { ordered: true });
+        setupDataChannel(dc);
+    } catch (e) {
+        console.warn("Could not create RTCDataChannel:", e);
+    }
+
     const offer = await pc.createOffer();
-    console.log({ offer })
+    console.log({ offer });
     await pc.setLocalDescription(offer);
     socket.emit("offer", { from: username.value, to: user, offer: pc.localDescription });
 }
@@ -294,6 +419,19 @@ const endCall = () => {
     if (remoteVideo) remoteVideo.srcObject = null;
     const placeholder = document.getElementById("remotePlaceholder");
     if (placeholder) placeholder.style.display = 'block';
+
+    const remoteLabel = document.getElementById("remoteTileLabel");
+    if (remoteLabel) remoteLabel.textContent = "Remote signer";
+    const subtitle = document.getElementById("subtitle");
+    if (subtitle) subtitle.textContent = "Waiting for a second person to join";
+    const localSub = document.getElementById("localSubtitle");
+    if (localSub) localSub.textContent = "Camera ready";
+
+    if (dataChannel) {
+        try { dataChannel.close(); } catch (e) {}
+        dataChannel = null;
+    }
+    caller = [];
 
     if (interpreterReconnectTimer) {
         clearTimeout(interpreterReconnectTimer);
@@ -415,47 +553,78 @@ async function connectInterpreter() {
             console.log("Recognition result:", event.data);
             try {
                 const message = JSON.parse(event.data);
-                const subtitle = document.getElementById("subtitle");
+                const localSub = document.getElementById("localSubtitle");
+                const remoteSub = document.getElementById("subtitle");
+                const isCallActive = Boolean(caller && caller.length === 2);
 
-                if (subtitle) {
-                    if (message.status === 'success') {
-                        // Draw landmarks skeleton overlay
-                        drawLandmarks(message.landmarks);
+                if (message.status === 'success') {
+                    // Draw landmarks skeleton overlay
+                    drawLandmarks(message.landmarks);
 
-                        if (message.gesture) {
-                            subtitle.textContent = `Gesture: ${message.gesture}`;
-                            
-                            // Text-to-Speech Logic (Respect setting toggle)
-                            const ttsEnabled = localStorage.getItem('snt_tts') !== 'false';
+                    if (message.gesture) {
+                        // 1. Show live feedback on your own video tile
+                        if (localSub) {
+                            localSub.style.display = 'block';
+                            localSub.textContent = `You: ${message.gesture}`;
+                            localSub.style.borderLeftColor = 'var(--orange)';
+                        }
 
-                            if (ttsEnabled && message.gesture !== lastSpokenGesture && message.gesture !== "Model not trained yet" && message.gesture !== "Unrecognized") {
-                                // If they change gesture, clear the timer
-                                if (gestureDebounceTimer) clearTimeout(gestureDebounceTimer);
-                                
-                                // Only speak if they hold the sign steady for 800ms
-                                gestureDebounceTimer = setTimeout(() => {
-                                    lastSpokenGesture = message.gesture;
-                                    if ('speechSynthesis' in window) {
-                                        const utterance = new SpeechSynthesisUtterance(message.gesture);
-                                        utterance.rate = 1.0;
-                                        utterance.pitch = 1.0;
-                                        window.speechSynthesis.speak(utterance);
-                                    }
-                                }, 800);
-                            }
-                        } else if (message.hands_detected > 0) {
-                            subtitle.textContent = `Hands Detected: ${message.hands_detected}`;
-                        } else {
-                            subtitle.textContent = "No hand detected";
-                            // Reset spoken gesture if no hand is detected
-                            if (lastSpokenGesture !== null) {
-                                lastSpokenGesture = null;
-                                if (gestureDebounceTimer) clearTimeout(gestureDebounceTimer);
-                            }
+                        // 2. If not currently in a call, also show in preview screen
+                        if (!isCallActive && remoteSub) {
+                            remoteSub.textContent = `Gesture: ${message.gesture}`;
+                            remoteSub.style.borderLeftColor = 'var(--blue)';
+                        }
+
+                        // 3. CRITICAL: When in a call, send gesture in real time to the other person!
+                        if (isCallActive) {
+                            broadcastSignToPeer(message.gesture, message.hands_detected);
+                        }
+
+                        // Text-to-Speech Logic for local signing (when not in call)
+                        const ttsEnabled = localStorage.getItem('snt_tts') !== 'false';
+                        if (!isCallActive && ttsEnabled && message.gesture !== lastSpokenGesture && message.gesture !== "Model not trained yet" && message.gesture !== "Unrecognized") {
+                            if (gestureDebounceTimer) clearTimeout(gestureDebounceTimer);
+                            gestureDebounceTimer = setTimeout(() => {
+                                lastSpokenGesture = message.gesture;
+                                if ('speechSynthesis' in window) {
+                                    const utterance = new SpeechSynthesisUtterance(message.gesture);
+                                    utterance.rate = 1.0;
+                                    utterance.pitch = 1.0;
+                                    window.speechSynthesis.speak(utterance);
+                                }
+                            }, 800);
+                        }
+                    } else if (message.hands_detected > 0) {
+                        if (localSub) {
+                            localSub.style.display = 'block';
+                            localSub.textContent = `Hands: ${message.hands_detected}`;
+                            localSub.style.borderLeftColor = 'var(--blue)';
+                        }
+                        if (!isCallActive && remoteSub) {
+                            remoteSub.textContent = `Hands Detected: ${message.hands_detected}`;
+                        }
+                        if (isCallActive) {
+                            broadcastSignToPeer("", message.hands_detected);
                         }
                     } else {
-                        subtitle.textContent = `Error: ${message.message}`;
+                        if (localSub) {
+                            localSub.textContent = "No hand detected";
+                            localSub.style.borderLeftColor = '#64748B';
+                        }
+                        if (!isCallActive && remoteSub) {
+                            remoteSub.textContent = "No hand detected";
+                        }
+                        if (isCallActive) {
+                            broadcastSignToPeer("", 0);
+                        }
+                        if (lastSpokenGesture !== null) {
+                            lastSpokenGesture = null;
+                            if (gestureDebounceTimer) clearTimeout(gestureDebounceTimer);
+                        }
                     }
+                } else {
+                    if (localSub) localSub.textContent = `Error: ${message.message}`;
+                    if (!isCallActive && remoteSub) remoteSub.textContent = `Error: ${message.message}`;
                 }
             } catch (e) {
                 console.error("Interpreter message error:", e);

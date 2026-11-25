@@ -153,6 +153,13 @@ io.on("connection", (socket) => {
         socket.broadcast.emit("icecandidate", candidate);
     });
 
+    // Real-time ISL gesture relay between calling peers
+    socket.on("sign-detected", ({ from, to, gesture, hands_detected }) => {
+        if (to && allusers[to]) {
+            io.to(allusers[to].id).emit("peer-sign-detected", { from, gesture, hands_detected });
+        }
+    });
+
     socket.on("disconnect", () => {
         let disconnectedUsername = null;
         for (const username in allusers) {

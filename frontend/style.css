@@ -1860,6 +1860,27 @@ button {
   backdrop-filter: blur(8px);
 }
 
+.local-subtitle {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.94);
+  border-left: 3px solid var(--orange);
+  color: #FFFFFF;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 0 6px 6px 0;
+  max-width: 90%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
 .dash-status-dot {
   width: 8px;
   height: 8px;
@@ -2307,6 +2328,27 @@ video { display: block; height: 100%; width: 100%; object-fit: contain; object-p
   box-shadow: var(--shadow-xl);
   font-weight: 600;
   backdrop-filter: blur(8px);
+}
+
+.local-subtitle {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.94);
+  border-left: 3px solid var(--orange);
+  color: #FFFFFF;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 0 6px 6px 0;
+  max-width: 90%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .control-panel {
