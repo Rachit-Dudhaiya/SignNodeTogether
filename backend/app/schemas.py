@@ -12,30 +12,46 @@ def validate_email_str(value: str) -> str:
 
 
 # ------------------------------------------------------------------------------
-# User Settings Schemas
+# Profile Schemas
 # ------------------------------------------------------------------------------
-class UserSettingsBase(BaseModel):
+class ProfileBase(BaseModel):
+    fullname: str
+    institution: str = "Indian Institute of Technology"
+    tier: str = "Student Tier"
+    bio: Optional[str] = None
+    avatar: Optional[str] = None
+    two_factor_enabled: bool = True
     tts_enabled: bool = True
     landmarks_enabled: bool = True
     high_contrast: bool = False
 
 
-class UserSettingsUpdate(BaseModel):
+class ProfileUpdate(BaseModel):
+    fullname: Optional[str] = Field(None, min_length=2, max_length=120)
+    institution: Optional[str] = Field(None, max_length=200)
+    tier: Optional[str] = Field(None, max_length=50)
+    bio: Optional[str] = None
+    avatar: Optional[str] = None
+    two_factor_enabled: Optional[bool] = None
+
+
+class SettingsUpdate(BaseModel):
     tts_enabled: Optional[bool] = None
     landmarks_enabled: Optional[bool] = None
     high_contrast: Optional[bool] = None
 
 
-class UserSettingsResponse(UserSettingsBase):
+class ProfileResponse(ProfileBase):
     id: int
     user_id: int
+    updated_at: datetime
 
     class Config:
         from_attributes = True
 
 
 # ------------------------------------------------------------------------------
-# User Schemas
+# User Authentication Schemas
 # ------------------------------------------------------------------------------
 class UserCreate(BaseModel):
     fullname: str = Field(..., min_length=2, max_length=120)
@@ -58,13 +74,6 @@ class UserLogin(BaseModel):
         return validate_email_str(v)
 
 
-class UserUpdate(BaseModel):
-    fullname: Optional[str] = Field(None, min_length=2, max_length=120)
-    institution: Optional[str] = Field(None, max_length=200)
-    tier: Optional[str] = Field(None, max_length=50)
-    two_factor_enabled: Optional[bool] = None
-
-
 class PasswordChange(BaseModel):
     current_password: str
     new_password: str = Field(..., min_length=6, max_length=100)
@@ -72,14 +81,11 @@ class PasswordChange(BaseModel):
 
 class UserResponse(BaseModel):
     id: int
-    fullname: str
     email: str
     role: str
-    tier: str
-    institution: str
-    two_factor_enabled: bool
+    is_active: bool
     created_at: datetime
-    settings: Optional[UserSettingsResponse] = None
+    profile: Optional[ProfileResponse] = None
 
     class Config:
         from_attributes = True
@@ -92,19 +98,50 @@ class Token(BaseModel):
 
 
 # ------------------------------------------------------------------------------
-# Call History Schemas
+# Video Call Schemas
 # ------------------------------------------------------------------------------
-class CallHistoryCreate(BaseModel):
+class VideoCallCreate(BaseModel):
     room_id: str
-    peer_username: Optional[str] = None
+    peer_name: Optional[str] = None
     duration_seconds: int = 0
+    status: str = "completed"
 
 
-class CallHistoryResponse(BaseModel):
+class VideoCallResponse(BaseModel):
     id: int
+    user_id: int
     room_id: str
-    peer_username: Optional[str]
+    peer_name: Optional[str]
     duration_seconds: int
+    status: str
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+# ------------------------------------------------------------------------------
+# Educational Video Schemas
+# ------------------------------------------------------------------------------
+class VideoCreate(BaseModel):
+    title: str = Field(..., min_length=2, max_length=200)
+    category: str = Field(..., min_length=2, max_length=100)
+    youtube_id: str
+    video_url: str
+    description: Optional[str] = None
+    duration: Optional[str] = None
+    thumbnail_url: Optional[str] = None
+
+
+class VideoResponse(BaseModel):
+    id: int
+    title: str
+    category: str
+    youtube_id: str
+    video_url: str
+    description: Optional[str]
+    duration: Optional[str]
+    thumbnail_url: Optional[str]
     created_at: datetime
 
     class Config:

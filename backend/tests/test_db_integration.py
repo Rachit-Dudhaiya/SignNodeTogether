@@ -11,90 +11,104 @@ from app.database import engine, Base
 
 client = TestClient(app)
 
-print("--- Testing API & Database Integration ---")
+print("--- Testing Database & Strict Authentication (users, profiles, video_calls, videos) ---")
 
-# 1. Health & Root
-r = client.get("/")
-assert r.status_code == 200, f"Root failed: {r.text}"
-print("✓ Root endpoint:", r.json())
-
+# 1. Health & DB Status
 r = client.get("/health")
 assert r.status_code == 200
-print("✓ Health endpoint:", r.json())
+print("✓ Health endpoint OK")
 
-# 2. Database Status
 r = client.get("/api/db-status")
 assert r.status_code == 200
-print("✓ DB Status:", r.json())
+db_stat = r.json()
+print("✓ Database Status:", db_stat)
+assert "users" in db_stat["tables"]
+assert "profiles" in db_stat["tables"]
+assert "video_calls" in db_stat["tables"]
+assert "videos" in db_stat["tables"]
+print("✓ All 4 tables verified in database:", db_stat["tables"])
 
-# 3. Signup a test user
-test_email = "tester@signnode.org"
-signup_data = {
-    "fullname": "Test Signer",
+# 2. Strict Authentication Test: Random uncreated credentials MUST fail with 401
+r = client.post("/api/auth/signin", json={"email": "nonexistent_user_999@test.com", "password": "randomPassword"})
+assert r.status_code == 401, f"Expected 401 for non-existent user, got {r.status_code}"
+print("✓ Non-existent user correctly rejected (401 Unauthorized)")
+
+# 3. Signup a new user (creates user in 'users' and profile in 'profiles')
+test_email = "auth_strict_tester@signnode.org"
+test_pwd = "myStrictPassword999"
+
+signup_payload = {
+    "fullname": "Strict Auth Signer",
     "email": test_email,
-    "password": "securePassword123"
+    "password": test_pwd
 }
-
-r = client.post("/api/auth/signup", json=signup_data)
+r = client.post("/api/auth/signup", json=signup_payload)
 if r.status_code == 400 and "already exists" in r.text:
-    print("User already exists, proceeding to signin...")
+    print("User already exists from previous run, proceeding...")
 else:
     assert r.status_code == 201, f"Signup failed: {r.status_code} {r.text}"
-    print("✓ Signup succeeded:", r.json()["user"]["fullname"])
+    user_res = r.json()["user"]
+    print("✓ Signup created user in 'users' and profile in 'profiles':", user_res["email"], user_res["profile"]["fullname"])
 
-# 4. Signin
-signin_data = {
-    "email": test_email,
-    "password": "securePassword123"
-}
-r = client.post("/api/auth/signin", json=signin_data)
+# 4. Strict Authentication Test: Wrong password for registered user MUST fail with 401
+r = client.post("/api/auth/signin", json={"email": test_email, "password": "WRONG_PASSWORD_ABC"})
+assert r.status_code == 401, f"Expected 401 for wrong password, got {r.status_code}"
+print("✓ Wrong password correctly rejected (401 Unauthorized)")
+
+# 5. Signin with correct credentials MUST succeed (200)
+r = client.post("/api/auth/signin", json={"email": test_email, "password": test_pwd})
 assert r.status_code == 200, f"Signin failed: {r.status_code} {r.text}"
-token_data = r.json()
-token = token_data["access_token"]
-print("✓ Signin succeeded. Token generated:", token[:25] + "...")
+token = r.json()["access_token"]
+print("✓ Signin succeeded with valid credentials. Access token issued.")
 
-# 5. Authenticated Profile (GET /api/auth/me)
 headers = {"Authorization": f"Bearer {token}"}
+
+# 6. Verify Profile Table (GET /api/auth/me and PUT /api/auth/profile)
 r = client.get("/api/auth/me", headers=headers)
-assert r.status_code == 200, f"Get /me failed: {r.text}"
-user_profile = r.json()
-print("✓ Authenticated profile:", user_profile["fullname"], user_profile["email"], user_profile["settings"])
-
-# 6. Update Profile (PUT /api/auth/profile)
-r = client.put("/api/auth/profile", json={"fullname": "Updated Test Signer", "institution": "IIT Bombay"}, headers=headers)
 assert r.status_code == 200
-assert r.json()["fullname"] == "Updated Test Signer"
-print("✓ Profile updated:", r.json()["fullname"], r.json()["institution"])
+profile_data = r.json()["profile"]
+assert profile_data["fullname"] == "Strict Auth Signer"
+print("✓ 'profiles' table record verified:", profile_data["fullname"], profile_data["institution"], profile_data["tier"])
 
-# 7. Update Settings (PUT /api/auth/settings)
-r = client.put("/api/auth/settings", json={"high_contrast": True, "tts_enabled": True}, headers=headers)
+r = client.put("/api/auth/profile", json={"institution": "IIT Delhi", "tier": "Pro Student"}, headers=headers)
 assert r.status_code == 200
-assert r.json()["high_contrast"] is True
-print("✓ Settings updated:", r.json())
+assert r.json()["institution"] == "IIT Delhi"
+print("✓ 'profiles' table updated successfully.")
 
-# 8. Call History (POST /api/history/calls & GET /api/history/calls)
-r = client.post("/api/history/calls", json={"room_id": "test_room_101", "peer_username": "PeerUser", "duration_seconds": 120}, headers=headers)
+# 7. Verify Video Calls Table (POST /api/video-calls and GET /api/video-calls)
+r = client.post("/api/video-calls", json={"room_id": "room_xyz_777", "peer_name": "Rohan Sharma", "duration_seconds": 250}, headers=headers)
 assert r.status_code == 201
-print("✓ Call history recorded:", r.json()["room_id"])
+print("✓ 'video_calls' table record saved:", r.json()["room_id"], r.json()["peer_name"], r.json()["duration_seconds"])
 
-r = client.get("/api/history/calls", headers=headers)
+r = client.get("/api/video-calls", headers=headers)
 assert r.status_code == 200
-assert len(r.json()) >= 1
-print("✓ Call history retrieved:", len(r.json()), "calls found.")
+calls_list = r.json()
+assert len(calls_list) >= 1
+print("✓ 'video_calls' history retrieved:", len(calls_list), "calls found.")
 
-# 9. Change Password (PUT /api/auth/password)
-r = client.put("/api/auth/password", json={"current_password": "securePassword123", "new_password": "newSecurePassword456"}, headers=headers)
+# 8. Verify Videos Table (GET /api/videos)
+r = client.get("/api/videos")
 assert r.status_code == 200
-print("✓ Password change succeeded:", r.json())
+videos_list = r.json()
+assert len(videos_list) >= 4, f"Expected at least 4 seeded videos, found {len(videos_list)}"
+print(f"✓ 'videos' library verified with {len(videos_list)} tutorials:")
+for vid in videos_list:
+    print(f"   [{vid['category'].upper()}] {vid['title']} (YT: {vid['youtube_id']})")
 
-# Verify old password rejected
-r = client.post("/api/auth/signin", json={"email": test_email, "password": "securePassword123"})
+# 9. Password Change Verification
+new_pwd = "brandNewPassword123"
+r = client.put("/api/auth/password", json={"current_password": test_pwd, "new_password": new_pwd}, headers=headers)
+assert r.status_code == 200
+print("✓ Password successfully updated.")
+
+# Old password now rejected
+r = client.post("/api/auth/signin", json={"email": test_email, "password": test_pwd})
 assert r.status_code == 401
-print("✓ Old password successfully rejected (401).")
+print("✓ Old password rejected (401).")
 
-# Verify new password accepted
-r = client.post("/api/auth/signin", json={"email": test_email, "password": "newSecurePassword456"})
+# New password accepted
+r = client.post("/api/auth/signin", json={"email": test_email, "password": new_pwd})
 assert r.status_code == 200
-print("✓ New password successfully verified.")
+print("✓ New password accepted (200).")
 
-print("\n--- ALL TESTS PASSED SUCCESSFULLY! ---")
+print("\n--- ALL TESTS PASSED: STRICT AUTH & 4 TABLES VERIFIED! ---")

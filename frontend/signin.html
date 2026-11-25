@@ -93,19 +93,15 @@
         btn.disabled = true;
 
         try {
-          const res = await sntApi.signin({ email, password });
-          if (res && res.isOffline) {
-            btn.textContent = 'Signed in (Local)! Redirecting…';
-          } else {
-            btn.textContent = 'Success! Redirecting…';
-          }
+          await sntApi.signin({ email, password });
+          btn.textContent = 'Success! Redirecting…';
           btn.style.background = 'var(--green)';
           setTimeout(() => { window.location.href = './' + redirectTo; }, 600);
         } catch (err) {
           btn.textContent = 'Sign in →';
           btn.disabled = false;
           if (errBox) {
-            errBox.textContent = err.message || 'Invalid email or password. Please try again.';
+            errBox.textContent = err.message || 'Invalid email or password. Please verify your credentials.';
             errBox.style.display = 'block';
           } else {
             alert(err.message || 'Invalid email or password.');

@@ -1,7 +1,7 @@
 /**
  * api.js - Backend API client for SignNodeTogether
- * Connects frontend to FastAPI + MySQL backend service.
- * Includes graceful offline fallback when local backend is not yet started.
+ * Connects frontend to FastAPI + MySQL database service.
+ * Performs strict authentication (User, Profile, VideoCall, Videos).
  */
 
 (function (window) {
@@ -45,24 +45,22 @@
     setUser(user) {
       if (user) {
         localStorage.setItem(USER_KEY, JSON.stringify(user));
-        // Keep flat keys synced for backwards compatibility
-        if (user.fullname) localStorage.setItem("snt_fullname", user.fullname);
+        const prof = user.profile || user;
+        if (prof.fullname) localStorage.setItem("snt_fullname", prof.fullname);
         if (user.email) localStorage.setItem("snt_email", user.email);
-        if (user.tier) localStorage.setItem("snt_tier", user.tier);
-        if (user.institution) localStorage.setItem("snt_institution", user.institution);
-        if (user.two_factor_enabled !== undefined) {
-          localStorage.setItem("snt_2fa", user.two_factor_enabled ? "true" : "false");
+        if (prof.tier) localStorage.setItem("snt_tier", prof.tier);
+        if (prof.institution) localStorage.setItem("snt_institution", prof.institution);
+        if (prof.two_factor_enabled !== undefined) {
+          localStorage.setItem("snt_2fa", prof.two_factor_enabled ? "true" : "false");
         }
-        if (user.settings) {
-          if (user.settings.tts_enabled !== undefined) {
-            localStorage.setItem("snt_tts", user.settings.tts_enabled ? "true" : "false");
-          }
-          if (user.settings.landmarks_enabled !== undefined) {
-            localStorage.setItem("snt_landmarks", user.settings.landmarks_enabled ? "true" : "false");
-          }
-          if (user.settings.high_contrast !== undefined) {
-            localStorage.setItem("snt_high_contrast", user.settings.high_contrast ? "true" : "false");
-          }
+        if (prof.tts_enabled !== undefined) {
+          localStorage.setItem("snt_tts", prof.tts_enabled ? "true" : "false");
+        }
+        if (prof.landmarks_enabled !== undefined) {
+          localStorage.setItem("snt_landmarks", prof.landmarks_enabled ? "true" : "false");
+        }
+        if (prof.high_contrast !== undefined) {
+          localStorage.setItem("snt_high_contrast", prof.high_contrast ? "true" : "false");
         }
       } else {
         localStorage.removeItem(USER_KEY);
@@ -94,8 +92,9 @@
           headers,
         });
       } catch (networkErr) {
-        // Network connection error (e.g. backend server not running / ERR_CONNECTION_REFUSED)
-        const error = new Error("Backend server is not reachable (" + networkErr.message + ").");
+        const error = new Error(
+          "Cannot connect to the backend server. Please verify your internet or ensure the backend server is running."
+        );
         error.isNetworkError = true;
         throw error;
       }
@@ -122,184 +121,101 @@
     },
 
     // --------------------------------------------------------------------------
-    // Auth endpoints (with resilient offline/local dev fallback)
+    // Strict Authentication & Profile (Users & Profiles tables)
     // --------------------------------------------------------------------------
     async signup(payload) {
-      try {
-        const data = await this.request("/api/auth/signup", {
-          method: "POST",
-          body: JSON.stringify(payload),
-        });
-        if (data.access_token) {
-          this.setToken(data.access_token);
-          this.setUser(data.user);
-        }
-        return data;
-      } catch (err) {
-        // If backend server is offline or not running locally, seamlessly fallback to local profile
-        if (err.isNetworkError) {
-          console.warn("FastAPI backend offline. Creating local account session.");
-          const fallbackUser = {
-            id: Date.now(),
-            fullname: payload.fullname,
-            email: payload.email,
-            role: "student",
-            tier: "Student Tier",
-            institution: "Indian Institute of Technology",
-            two_factor_enabled: true,
-            settings: {
-              tts_enabled: true,
-              landmarks_enabled: true,
-              high_contrast: false,
-            },
-          };
-          const fallbackToken = "local_dev_token_" + Date.now();
-          this.setToken(fallbackToken);
-          this.setUser(fallbackUser);
-          return {
-            access_token: fallbackToken,
-            token_type: "bearer",
-            user: fallbackUser,
-            isOffline: true,
-          };
-        }
-        throw err;
+      const data = await this.request("/api/auth/signup", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+      if (data.access_token) {
+        this.setToken(data.access_token);
+        this.setUser(data.user);
       }
+      return data;
     },
 
     async signin(payload) {
-      try {
-        const data = await this.request("/api/auth/signin", {
-          method: "POST",
-          body: JSON.stringify(payload),
-        });
-        if (data.access_token) {
-          this.setToken(data.access_token);
-          this.setUser(data.user);
-        }
-        return data;
-      } catch (err) {
-        if (err.isNetworkError) {
-          console.warn("FastAPI backend offline. Signing in with local credentials.");
-          const savedUser = this.getUser();
-          const fallbackUser =
-            savedUser && savedUser.email && savedUser.email.toLowerCase() === payload.email.toLowerCase()
-              ? savedUser
-              : {
-                  id: 1,
-                  fullname: payload.email.split("@")[0] || "Student Signer",
-                  email: payload.email,
-                  role: "student",
-                  tier: "Student Tier",
-                  institution: "Indian Institute of Technology",
-                  two_factor_enabled: true,
-                  settings: {
-                    tts_enabled: true,
-                    landmarks_enabled: true,
-                    high_contrast: false,
-                  },
-                };
-          const fallbackToken = "local_dev_token_" + Date.now();
-          this.setToken(fallbackToken);
-          this.setUser(fallbackUser);
-          return {
-            access_token: fallbackToken,
-            token_type: "bearer",
-            user: fallbackUser,
-            isOffline: true,
-          };
-        }
-        throw err;
+      const data = await this.request("/api/auth/signin", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+      if (data.access_token) {
+        this.setToken(data.access_token);
+        this.setUser(data.user);
       }
+      return data;
     },
 
     async getMe() {
-      try {
-        const user = await this.request("/api/auth/me", { method: "GET" });
-        this.setUser(user);
-        return user;
-      } catch (err) {
-        return this.getUser();
-      }
+      const user = await this.request("/api/auth/me", { method: "GET" });
+      this.setUser(user);
+      return user;
     },
 
     async updateProfile(payload) {
-      try {
-        const updatedUser = await this.request("/api/auth/profile", {
-          method: "PUT",
-          body: JSON.stringify(payload),
-        });
-        this.setUser(updatedUser);
-        return updatedUser;
-      } catch (err) {
-        const current = this.getUser() || {};
-        const merged = { ...current, ...payload };
-        this.setUser(merged);
-        return merged;
+      const updatedProfile = await this.request("/api/auth/profile", {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      });
+      const currentUser = this.getUser();
+      if (currentUser) {
+        currentUser.profile = updatedProfile;
+        this.setUser(currentUser);
       }
+      return updatedProfile;
     },
 
     async changePassword(payload) {
-      try {
-        return await this.request("/api/auth/password", {
-          method: "PUT",
-          body: JSON.stringify(payload),
-        });
-      } catch (err) {
-        if (err.isNetworkError) {
-          return { status: "success", message: "Password updated in local storage (Offline mode)." };
-        }
-        throw err;
-      }
+      return await this.request("/api/auth/password", {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      });
     },
 
     async updateSettings(payload) {
-      try {
-        const updatedSettings = await this.request("/api/auth/settings", {
-          method: "PUT",
-          body: JSON.stringify(payload),
-        });
-        const currentUser = this.getUser();
-        if (currentUser) {
-          currentUser.settings = updatedSettings;
-          this.setUser(currentUser);
-        }
-        return updatedSettings;
-      } catch (err) {
-        const current = this.getUser() || {};
-        current.settings = { ...(current.settings || {}), ...payload };
-        this.setUser(current);
-        return current.settings;
+      const updatedProfile = await this.request("/api/auth/settings", {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      });
+      const currentUser = this.getUser();
+      if (currentUser) {
+        currentUser.profile = updatedProfile;
+        this.setUser(currentUser);
       }
+      return updatedProfile;
     },
 
     // --------------------------------------------------------------------------
-    // Call history
+    // Video Calls (video_calls table)
     // --------------------------------------------------------------------------
     async recordCall(payload) {
-      try {
-        return await this.request("/api/history/calls", {
-          method: "POST",
-          body: JSON.stringify(payload),
-        });
-      } catch (err) {
-        console.warn("Could not record call session to backend:", err.message);
-        return null;
-      }
+      return await this.request("/api/video-calls", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
     },
 
-    async getCallHistory(limit = 10) {
-      try {
-        return await this.request(`/api/history/calls?limit=${limit}`, {
-          method: "GET",
-        });
-      } catch (err) {
-        return [];
-      }
+    async getCallHistory(limit = 20) {
+      return await this.request(`/api/video-calls?limit=${limit}`, {
+        method: "GET",
+      });
     },
 
     // --------------------------------------------------------------------------
-    // Diagnostics
+    // Educational Videos (videos table)
+    // --------------------------------------------------------------------------
+    async getVideos(category) {
+      const query = category ? `?category=${encodeURIComponent(category)}` : "";
+      return await this.request(`/api/videos${query}`, { method: "GET" });
+    },
+
+    async getVideoById(videoId) {
+      return await this.request(`/api/videos/${videoId}`, { method: "GET" });
+    },
+
+    // --------------------------------------------------------------------------
+    // Database Health Diagnostics
     // --------------------------------------------------------------------------
     async checkDbStatus() {
       return await this.request("/api/db-status", { method: "GET" });

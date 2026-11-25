@@ -372,17 +372,19 @@
       if (window.sntApi && sntApi.getToken()) {
         sntApi.getMe().then(user => {
           if (!user) return;
+          const prof = user.profile || user;
+          const fullname = prof.fullname || user.email;
           const fullnameInput = document.getElementById('fullname');
-          if (fullnameInput) fullnameInput.value = user.fullname;
+          if (fullnameInput) fullnameInput.value = fullname;
           const profileName = document.getElementById('profileName');
-          if (profileName) profileName.textContent = user.fullname;
+          if (profileName) profileName.textContent = fullname;
           const emailInput = document.getElementById('acad-email');
           if (emailInput) emailInput.value = user.email;
           const profileEmail = document.getElementById('profileEmail');
           if (profileEmail) profileEmail.textContent = '✉ ' + user.email;
           const profileAvatar = document.getElementById('profileAvatar');
           if (profileAvatar) {
-            const initials = user.fullname.trim().split(/\s+/).map(w => w[0].toUpperCase()).join('').slice(0, 2);
+            const initials = fullname.trim().split(/\s+/).map(w => w[0].toUpperCase()).join('').slice(0, 2);
             profileAvatar.textContent = initials;
           }
         }).catch(err => {

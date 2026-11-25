@@ -15,9 +15,11 @@ router = APIRouter(prefix="/api/auth", tags=["Authentication & User Management"]
 
 @router.post("/signup", response_model=schemas.Token, status_code=status.HTTP_201_CREATED)
 def signup(user_data: schemas.UserCreate, db: Session = Depends(get_db)):
-    """Register a new user in MySQL and return an access token."""
+    """Register a new user in the database and return an access token."""
+    clean_email = user_data.email.lower().strip()
+    
     # Check if email is already registered
-    existing_user = db.query(models.User).filter(models.User.email == user_data.email.lower()).first()
+    existing_user = db.query(models.User).filter(models.User.email == clean_email).first()
     if existing_user:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -27,28 +29,29 @@ def signup(user_data: schemas.UserCreate, db: Session = Depends(get_db)):
     # Hash the password with bcrypt
     hashed_pwd = hash_password(user_data.password)
 
-    # Create new user record
+    # Create new User in 'users' table
     new_user = models.User(
-        fullname=user_data.fullname.strip(),
-        email=user_data.email.lower().strip(),
+        email=clean_email,
         password_hash=hashed_pwd,
         role="student",
-        tier="Student Tier",
-        institution="Indian Institute of Technology",
-        two_factor_enabled=True
+        is_active=True
     )
     db.add(new_user)
     db.commit()
     db.refresh(new_user)
 
-    # Create default settings for user
-    default_settings = models.UserSettings(
+    # Create linked Profile in 'profiles' table
+    new_profile = models.Profile(
         user_id=new_user.id,
+        fullname=user_data.fullname.strip(),
+        institution="Indian Institute of Technology",
+        tier="Student Tier",
+        two_factor_enabled=True,
         tts_enabled=True,
         landmarks_enabled=True,
         high_contrast=False
     )
-    db.add(default_settings)
+    db.add(new_profile)
     db.commit()
     db.refresh(new_user)
 
@@ -65,12 +68,22 @@ def signup(user_data: schemas.UserCreate, db: Session = Depends(get_db)):
 @router.post("/signin", response_model=schemas.Token)
 @router.post("/login", response_model=schemas.Token)
 def signin(login_data: schemas.UserLogin, db: Session = Depends(get_db)):
-    """Authenticate user with email and password from MySQL."""
-    user = db.query(models.User).filter(models.User.email == login_data.email.lower().strip()).first()
+    """Strictly authenticate user credentials against the 'users' table.
+    Rejects any unverified email or invalid password with HTTP 401."""
+    clean_email = login_data.email.lower().strip()
+    user = db.query(models.User).filter(models.User.email == clean_email).first()
+
+    # Strict verification: must exist and password hash must match
     if not user or not verify_password(login_data.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password. Please verify your credentials."
+        )
+
+    if not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This account has been deactivated."
         )
 
     access_token = create_access_token(data={"sub": str(user.id), "email": user.email})
@@ -84,29 +97,38 @@ def signin(login_data: schemas.UserLogin, db: Session = Depends(get_db)):
 
 @router.get("/me", response_model=schemas.UserResponse)
 def get_current_user_profile(current_user: models.User = Depends(get_current_user)):
-    """Get the currently authenticated user's profile and settings."""
+    """Get the currently authenticated user's profile from the database."""
     return current_user
 
 
-@router.put("/profile", response_model=schemas.UserResponse)
+@router.put("/profile", response_model=schemas.ProfileResponse)
 def update_profile(
-    profile_data: schemas.UserUpdate,
+    profile_data: schemas.ProfileUpdate,
     current_user: models.User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    """Update user's name, institution, tier, or two-factor auth status."""
+    """Update user's profile details in the 'profiles' table."""
+    profile = current_user.profile
+    if not profile:
+        profile = models.Profile(user_id=current_user.id, fullname="User")
+        db.add(profile)
+
     if profile_data.fullname is not None:
-        current_user.fullname = profile_data.fullname.strip()
+        profile.fullname = profile_data.fullname.strip()
     if profile_data.institution is not None:
-        current_user.institution = profile_data.institution.strip()
+        profile.institution = profile_data.institution.strip()
     if profile_data.tier is not None:
-        current_user.tier = profile_data.tier.strip()
+        profile.tier = profile_data.tier.strip()
+    if profile_data.bio is not None:
+        profile.bio = profile_data.bio
+    if profile_data.avatar is not None:
+        profile.avatar = profile_data.avatar
     if profile_data.two_factor_enabled is not None:
-        current_user.two_factor_enabled = profile_data.two_factor_enabled
+        profile.two_factor_enabled = profile_data.two_factor_enabled
 
     db.commit()
-    db.refresh(current_user)
-    return current_user
+    db.refresh(profile)
+    return profile
 
 
 @router.put("/password")
@@ -115,7 +137,7 @@ def change_password(
     current_user: models.User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    """Change user password after verifying the existing password."""
+    """Change user password after strictly verifying the existing password."""
     if not verify_password(pwd_data.current_password, current_user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -127,25 +149,25 @@ def change_password(
     return {"status": "success", "message": "Password updated successfully."}
 
 
-@router.put("/settings", response_model=schemas.UserSettingsResponse)
+@router.put("/settings", response_model=schemas.ProfileResponse)
 def update_settings(
-    settings_data: schemas.UserSettingsUpdate,
+    settings_data: schemas.SettingsUpdate,
     current_user: models.User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Update user's accessibility preferences (TTS, Landmarks, High-Contrast)."""
-    settings = current_user.settings
-    if not settings:
-        settings = models.UserSettings(user_id=current_user.id)
-        db.add(settings)
+    profile = current_user.profile
+    if not profile:
+        profile = models.Profile(user_id=current_user.id, fullname="User")
+        db.add(profile)
 
     if settings_data.tts_enabled is not None:
-        settings.tts_enabled = settings_data.tts_enabled
+        profile.tts_enabled = settings_data.tts_enabled
     if settings_data.landmarks_enabled is not None:
-        settings.landmarks_enabled = settings_data.landmarks_enabled
+        profile.landmarks_enabled = settings_data.landmarks_enabled
     if settings_data.high_contrast is not None:
-        settings.high_contrast = settings_data.high_contrast
+        profile.high_contrast = settings_data.high_contrast
 
     db.commit()
-    db.refresh(settings)
-    return settings
+    db.refresh(profile)
+    return profile

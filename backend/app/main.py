@@ -11,14 +11,65 @@ if str(backend_dir) not in sys.path:
     sys.path.insert(0, str(backend_dir))
 
 from app.model_inference import ModelPredictor
-from app.database import engine, Base, check_db_health
+from app.database import engine, Base, check_db_health, SessionLocal
 from app import models
-from app.routers import auth, history
+from app.routers import auth, calls, videos, history
 
 # Automatically initialize database tables
 try:
     Base.metadata.create_all(bind=engine)
     print("Database tables initialized successfully.")
+    
+    # Pre-seed default educational videos if table is empty
+    db = SessionLocal()
+    try:
+        if db.query(models.Video).count() == 0:
+            default_videos = [
+                models.Video(
+                    title="Greetings & Common Everyday Signs in ISL",
+                    category="greetings",
+                    youtube_id="5vHmvYA8Z6Q",
+                    video_url="https://youtu.be/5vHmvYA8Z6Q",
+                    description="Essential Indian Sign Language greetings, daily polite expressions, and introductory phrases.",
+                    duration="08:45",
+                    thumbnail_url="https://img.youtube.com/vi/5vHmvYA8Z6Q/hqdefault.jpg"
+                ),
+                models.Video(
+                    title="Complete A to Z Two-Handed ISL Alphabet",
+                    category="alphabets",
+                    youtube_id="rSdMIbicwgs",
+                    video_url="https://youtu.be/rSdMIbicwgs",
+                    description="Comprehensive tutorial on fingerspelling English alphabets A through Z in standard two-handed Indian Sign Language.",
+                    duration="12:20",
+                    thumbnail_url="https://img.youtube.com/vi/rSdMIbicwgs/hqdefault.jpg"
+                ),
+                models.Video(
+                    title="Time Greetings, Days & Daily Routine Vocabulary",
+                    category="phrases",
+                    youtube_id="YWQusITLYyE",
+                    video_url="https://youtu.be/YWQusITLYyE",
+                    description="How to sign good morning, afternoon, evening, days of the week, and common conversational dialogue.",
+                    duration="10:15",
+                    thumbnail_url="https://img.youtube.com/vi/YWQusITLYyE/hqdefault.jpg"
+                ),
+                models.Video(
+                    title="Emergency, Medical & Healthcare Assistance Signs",
+                    category="emergency",
+                    youtube_id="7V2e2RXZX8Y",
+                    video_url="https://youtu.be/7V2e2RXZX8Y",
+                    description="Vital emergency, ambulance, hospital, doctor, medicine, and pain communication signs in ISL.",
+                    duration="09:30",
+                    thumbnail_url="https://img.youtube.com/vi/7V2e2RXZX8Y/hqdefault.jpg"
+                ),
+            ]
+            db.add_all(default_videos)
+            db.commit()
+            print("Seeded default ISL tutorial videos into the database.")
+    except Exception as e:
+        print(f"Warning: Could not seed default videos: {e}")
+    finally:
+        db.close()
+
 except Exception as e:
     print(f"Warning: Could not auto-create database tables on startup: {e}")
 
@@ -26,6 +77,8 @@ app = FastAPI(title="SignNodeTogether API")
 
 # Register API routers
 app.include_router(auth.router)
+app.include_router(calls.router)
+app.include_router(videos.router)
 app.include_router(history.router)
 
 ALLOWED_ORIGINS = [

@@ -121,12 +121,8 @@
         btn.disabled = true;
 
         try {
-          const res = await sntApi.signup({ fullname, email, password: pwd });
-          if (res && res.isOffline) {
-            btn.textContent = 'Account Ready (Local)! Redirecting…';
-          } else {
-            btn.textContent = 'Account Created! Redirecting…';
-          }
+          await sntApi.signup({ fullname, email, password: pwd });
+          btn.textContent = 'Account Created! Redirecting…';
           btn.style.background = 'var(--green)';
           setTimeout(() => { window.location.href = './dashboard.html'; }, 600);
         } catch (err) {
