@@ -93,8 +93,12 @@
         btn.disabled = true;
 
         try {
-          await sntApi.signin({ email, password });
-          btn.textContent = 'Success! Redirecting…';
+          const res = await sntApi.signin({ email, password });
+          if (res && res.isOffline) {
+            btn.textContent = 'Signed in (Local)! Redirecting…';
+          } else {
+            btn.textContent = 'Success! Redirecting…';
+          }
           btn.style.background = 'var(--green)';
           setTimeout(() => { window.location.href = './' + redirectTo; }, 600);
         } catch (err) {
